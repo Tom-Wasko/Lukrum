@@ -7,16 +7,16 @@ dokończenie mapy (ikona lokalu, OSM, billboardy), wydarzenia dla filii, szybsze
 nazwy w UPRP.
 
 ## Kryteria sukcesu
-- [ ] Pokrętła radia kręcą się i działają
-- [ ] Szum tylko między stacjami
-- [ ] Radio obok portmonetki, linki dyskretne
+- [x] Pokrętła radia kręcą się i działają
+- [x] Szum tylko między stacjami
+- [x] Radio obok portmonetki, linki dyskretne
 - [x] Ikona Wydarzeń: kartka z pinezką
 - [ ] Ceny na rysunkach wnętrz z danych (Z55)
 - [ ] `parki.yaml` neutralne płciowo (Z54)
-- [ ] Ikona lokalu wybrana, podgląd usunięty (Z7)
-- [ ] Punkty i billboardy sprawdzone w OSM (Z7, Z53)
-- [ ] Wydarzenia przypisane do filii (Z14)
-- [ ] Opis „popytu z mapy” z wariantami (Z14)
+- [x] Ikona lokalu wybrana, podgląd usunięty (Z7)
+- [ ] Punkty i billboardy sprawdzone w OSM (Z7, Z53) – częściowo: KUL, Thatcher; reszta → Z59
+- [x] Wydarzenia przypisane do filii (Z14)
+- [x] Opis „popytu z mapy” z wariantami (Z14)
 - [ ] Czas wczytania zmierzony, paczka działa (Z39)
 - [x] Raport UPRP (Z24)
 - [ ] Pełne testy zielone, `ruff` czysty

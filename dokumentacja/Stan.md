@@ -8,14 +8,14 @@ Tryb: komp od 17:17
 ## Wątki
 | Wątek | Sesja | Gałąź | Stan |
 |---|---|---|---|
-| 05/radio | wyko | worktree-podroz-05-radio | start |
+| 05/radio | wyko | main | scalone 30.11 |
 | 05/wnetrza | wyko | worktree-podroz-05-wnetrza | start |
-| 05/mapa | wyko | worktree-podroz-05-mapa | start |
-| 05/filie | wyko | worktree-podroz-05-filie | start |
+| 05/mapa | wyko | main | scalone 30.11 (OSM częściowo → Z59) |
+| 05/filie | wyko | main | scalone 30.11 (bez zrzutów → Z59) |
 | Z58, Z24 | Archi | main | scalone 30.11 |
 
 ## Czeka na szefa
-- Radio jako lampowy odbiornik PRL obok banknotów (25.11, Archi); do obejrzenia w grze.
+- Radio (Z57): posłuchać w grze, czy szum między stacjami i przejście na stację brzmią dobrze (pasmo w `dane/radio.yaml` → `strojenie`).
 - Z24: przed publikacją poza szkołą sprawdzić „LUKRUM” i „LUCRUM” w bazie UPRP/TMview (Lucrum Games, branża gier); raport `wiedza/analizy/uprp-lukrum.md`.
 - Notki prawne w INSTRUKCJI (04/prawo, rozdz. „Prawo za mechanikami”) sprawdzone w serwisach prawnych i gov.pl, nie w Dz.U.; pokazać prawnikowi przed pokazem.
 
