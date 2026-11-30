@@ -34,4 +34,31 @@
 - **Dokumenty:** `gra/AGENTS.md`, `gra/dokumentacja/STACK.md`, README tylko jeśli zmienia się uruchamianie.
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
+**Stan: zablokowane na budowie paczki.** Zrobione i scommitowane (część niezależna od esbuild); brak pliku
+`static/paczka/app.min.js`, pomiarów i zrzutów.
+
+### Blokada
+`npx --yes esbuild@0.25.5` wymaga pobrania z npm (sieć). Polecenie zostało zablokowane przez klasyfikator
+uprawnień; sesja w tle nie ma zgody na sieć, a esbuild nie jest zainstalowany ani w cache npx. Nie szukałem obejścia.
+Pomiary „przed” przez link `hostuj` też wymagają sieci (tunel Cloudflare), więc nie ruszałem ich.
+**Potrzebne od szefa/Archiego:** albo zgoda na pobranie esbuild (np. `npx --yes esbuild@0.25.5 --version` raz
+uruchomione ręcznie wypełnia cache, wtedy zbuduję paczkę offline), albo ktoś uruchamia
+`python -X utf8 narzedzia/paczka.py` z `gra/`. Potem dokończę pomiary, zrzuty i pełne testy.
+
+### Zrobione
+- `panel_gracza/paczka.py`: znacznik źródeł (skrót `static/**/*.js` bez `paczka/`, `vendor/`), odczyt znacznika z pierwszej
+  linii paczki, `adres_paczki` (paczka tylko gdy plik istnieje, znacznik zgodny, nie `DEBUG`, nie `?paczka=0`).
+- `panel_gracza/widoki.py` + `gra.html`: z aktualną paczką jeden `<script type=module>` bez `modulepreload`,
+  inaczej `app.js` i preload jak dotąd.
+- `narzedzia/paczka.py`: budowa przez `npx esbuild@0.25.5` (ESM, minifikacja, `--target=es2022`), `--sprawdz`.
+  `import.meta.url` (tylko `mapa/lublin.js` i `swiat/swiat.js`) zamieniany w kopii roboczej na adres liczony od korzenia
+  `static/`, żeby paczka w `paczka/` ładowała pliki z właściwych miejsc; modułów JS w repo nie zmieniałem.
+  Dynamiczne `import()` scen wnętrz esbuild wciąga do paczki (jeden plik, zgodnie z briefem).
+- `AGENTS.md` (Polecenia), `dokumentacja/STACK.md` (sekcja „Paczka panelu”), `.gitignore` (`paczka/*.map`).
+- `testy/aplikacja/test_paczka.py`: 4 testy przechodzą (znacznik, aktualność, wybór w szablonie), a
+  `test_paczka_w_repo_jest_aktualna` **celowo pada**, dopóki paczka nie jest zbudowana.
+```
+pytest testy/aplikacja/test_paczka.py → 1 failed, 4 passed   (failed = brak paczki)
+ruff check . → All checks passed (po --fix importów)
+```
+Nie uruchamiałem pełnych testów (pada jeden, opisany wyżej).
