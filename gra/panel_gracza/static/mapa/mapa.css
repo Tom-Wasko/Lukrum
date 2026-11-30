@@ -126,7 +126,6 @@
 .zt .c { fill: var(--g-czern); }
 .zt .f { fill: var(--firma, var(--akcent)); }
 .zt .x { fill: none; }
-.zt .t { fill: var(--firma, var(--akcent)); stroke: none; font: 7.5px var(--font-gruby); text-anchor: middle; letter-spacing: .3px; }
 /* barwa tektury wg rodzaju miejsca; stany (mój, wybrany, zielony) nadpisują ją niżej */
 .zt[data-k="pieniadze"] .zf { fill: color-mix(in srgb, #3f6fb5 38%, var(--g-biel)); }
 .zt[data-k="urzedy"] .zf { fill: color-mix(in srgb, #8a8f98 42%, var(--g-biel)); }

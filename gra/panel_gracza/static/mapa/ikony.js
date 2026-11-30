@@ -108,14 +108,7 @@ const Z = {
   szklarnia: D("M6 35V22a14 14 0 0 1 28 0v13z", "w") + D("M20 8v27M6 24h28M12.500 11.500v23.500M27.500 11.500v23.500") + D("M20 20c-3-5-7-4-7-4c0 4 3 6 7 4zM20 20c3-5 7-4 7-4c0 4-3 6-7 4z", "z"),
   woda: D("M9 26h22l-4 5H13z", "k") + D("M20 26V6") + P("21.5,8 21.5,23 32,23", "j") + P("18.5,11 18.5,23 11,23", "d") + D("M4 34.500c2.700-2 5.300-2 8 0s5.300 2 8 0s5.300-2 8 0s5.300 2 8 0"),
   // lokale drużyn
-  lokal: R(7, 18, 26, 17, "m") + P("4,18 8,10 32,10 36,18", "f") + D("M13 10l-2 8M20 10v8M27 10l2 8") + R(10, 21, 13, 8, "w") + D("M16.500 21.500v7") + P("14,23 19,23 17.6,28 15.4,28", "k") + R(25, 22, 6, 13, "c"),
-  // warianty ikony lokalu do wyboru (podgląd: static/mapa/podglad_lokali.html); na mapie używany jest IKONA_LOKALU
-  lokal_pita: D("M5 20a15 15 0 0 0 30 0z", "u") + D("M7 20c1.500-5 5-6.500 8-3c2-5.500 6.500-5.500 8.500-1c3-4 7.500-2 9.500 4z", "z") + C(13.5, 17.5, 3, "d") + C(27, 17, 3, "d")
-    + P("17,20 18.500,10 23,11 22,20", "b") + D("M9 25c3 2.500 7 4 11 4M5 20h30"),
-  lokal_rozen: R(30, 9, 4, 20, "n") + D("M32 12v14") + R(9, 31, 22, 4, "c") + D("M20 3.500V31") + P("12.5,9 27.5,9 24,29 16,29", "b") + D("M13.500 14h13M14.500 19h11M15.300 24h9.400") + C(20, 4.5, 1.6, "c"),
-  lokal_okienko: R(5, 9, 30, 26, "m") + P("3,15 6,8 34,8 37,15", "f") + D("M12 8l-1.500 7M20 8v7M28 8l1.500 7") + R(9, 18, 22, 9, "c") + P("18,19 22,19 21.300,26 18.700,26", "b") + R(7, 27, 26, 3, "k") + D("M11 33h18"),
-  lokal_neon: R(6, 17, 28, 18, "m") + R(3, 5, 34, 12, "c", 2) + `<text x="20" y="14" class="t">KEBAB</text>` + R(9, 22, 6, 6, "w") + R(25, 22, 6, 6, "w") + R(16.5, 25, 7, 10, "c"),
-  lokal_rolka: D("M10 30L24.500 8a5 5 0 0 1 8.500 5.500L18.500 35.500z", "u") + C(27, 9.5, 2.3, "z") + C(30.8, 12.3, 2, "d") + D("M10 30l5.500-8.300l8.500 5.500l-5.500 8.300z", "j") + D("M14 26.500l8.500 5.500M21 15l8 5.200"),
+  lokal: R(30, 9, 4, 20, "n") + D("M32 12v14") + R(9, 31, 22, 4, "c") + D("M20 3.500V31") + P("12.5,9 27.5,9 24,29 16,29", "b") + D("M13.500 14h13M14.500 19h11M15.300 24h9.400") + C(20, 4.5, 1.6, "c"),
   dzialka: D("M3 34h34M7 34V24M13 34V24M19 34V24M25 34V24M5 27h22M5 31h22M33 34V15") + R(24, 9, 14, 8, "j") + D("M27 13h8"),
   // punkty charakterystyczne Lublina
   zamek: P("4,35 4,17 8,17 8,20 12,20 12,17 16,17 16,20 24,20 24,17 28,17 28,20 32,20 32,17 36,17 36,35", "m")
@@ -151,15 +144,10 @@ const WG_ID = { kamienica_bankowa: "monety", biurowiec_zana: "wiezowiec", kamien
   kul: "uczelnia", politechnika_lubelska: "uczelnia", dworzec_metropolitalny: "dworzec_bus", arena: "stadion", lotnisko: "lotnisko", gorki_czechowskie: "gorki",
   trybunal: "trybunal", katedra: "katedra", brama_grodzka: "brama_grodzka", nowy_ratusz: "ratusz", teatr: "teatr", centrum_kultury: "klasztor", skansen: "wiatrak",
   dworzec_glowny: "dworzec_pkp", most: "most", kosciol_czwartek: "kosciol", cmentarz_lipowa: "cmentarz" };
-const WG_RODZAJU = { bank: "monety", urzad: "pieczatka", poczta: "koperta", biuro: "kalkulator", nieruchomosci: "klucz", praca: "czapka", dostawca: "koszyk",
+const WG_RODZAJU = { lokal: "lokal", bank: "monety", urzad: "pieczatka", poczta: "koperta", biuro: "kalkulator", nieruchomosci: "klucz", praca: "czapka", dostawca: "koszyk",
   sklep: "frytki", szkola: "dyplom", reklama: "megafon", uczelnia: "biret", media: "gazeta", lichwiarz: "worek", ubezpieczenia: "parasol", detektyw: "lupa",
   gielda: "wykres", park: "park", woda: "woda", dzialka: "dzialka" };
 
-// ikona lokalu: sześć wariantów do wyboru; IKONA_LOKALU to ten, który rysuje mapa
-export const WARIANTY_LOKALU = { lokal: "Budka z markizą", lokal_pita: "Kebab w bułce", lokal_rozen: "Rożen z mięsem", lokal_okienko: "Okienko z ladą",
-  lokal_neon: "Neon nad wejściem", lokal_rolka: "Kebab zawijany" };
-export const IKONA_LOKALU = "lokal_rozen";   // wybór z 15.11 (na ten moment): wariant 3, rożen z mięsem
-WG_RODZAJU.lokal = IKONA_LOKALU;
 
 // kształt tektury: kwadrat, koło (lokale drużyn, parki), przedmiot (budynki: sam przedmiot z cieniem na planszy),
 // brak (punkty orientacyjne nadrukowane na planszy)
