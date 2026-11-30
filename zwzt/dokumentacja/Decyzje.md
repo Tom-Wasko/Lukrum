@@ -12,7 +12,10 @@
 - 2026-11-30 · Rywalizacja o nagrody: zmieniamy na „chcemy rywalizować” (Z8).
 - 2026-11-30 · Liczba beneficjentów 100 (zmiana z 60: minimum dla projektu technologicznego wg Poradnika); cel SMART i WBS na 100.
 - 2026-11-30 · Rywalizacja potwierdzona po sprawdzeniu warunków (Wilki: progi punktów, film do 3 min).
+- 2026-11-30 · Nowe logo LUKRUM (Z10): znak L▲ (zysk) + napis jak szyld, klimat neonów; bez kebaba; kolory z palety gry (dopasowanie do branży).
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
 - 2026-11-30 · Temat w formularzu: „Społeczeństwo obywatelskie” (rada mentorki); szef potwierdza przy wysyłce.
+- 2026-11-30 · Regulaminy ZwzT 2026/27 (PDF od szefa) w `materialy/regulaminy/`; potwierdzają min. 100 beneficjentów dla projektu technologicznego (§120, tabela pól).
+- 2026-11-30 · Propozycje logo jako strona z wariantami: `materialy/logo/propozycje.html` (artefakt https://claude.ai/artifact/7M9bSndtVCoBMmFZfmLgwf).
