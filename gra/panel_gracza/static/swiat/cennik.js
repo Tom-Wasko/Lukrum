@@ -1,0 +1,138 @@
+// Ceny i oferty na rysunkach wnętrz z danych gry (podróż 05/wnetrza): zamiast liczb przepisanych z makiet sceny czytają
+// /api/katalogi (c.kat) i widok drużyny (c.v), które wnetrze.js podaje w R.gra.kat i R.gra.v przed rysowaniem i liczeniem
+// punktów. Bez danych (np. scena wczytana, zanim przyszły katalogi) funkcje zwracają „–”, a nie liczby z makiet.
+const FMT = new Map();
+const fmt = (min, max) => {
+  const k = `${min}-${max}`;
+  if (!FMT.has(k)) FMT.set(k, new Intl.NumberFormat("pl-PL", { minimumFractionDigits: min, maximumFractionDigits: max, useGrouping: false }));
+  return FMT.get(k);
+};
+/** Liczba z polskim przecinkiem i twardą spacją co trzy cyfry: 3100 → „3 100”, 18.39 → „18,39”. */
+export const liczba = (x, min = 0, max = 0) => {
+  if (x == null || Number.isNaN(Number(x))) return "–";
+  const [c, u] = fmt(min, max).format(x).split(",");
+  return c.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (u ? `,${u}` : "");
+};
+
+/** Kwota w złotych bez groszy: „8 000 zł”, „35 zł”. */
+export const zl = (x) => (x == null ? "–" : `${liczba(x)} zł`);
+/** Kwota w złotych z groszami, gdy są: „5,50 zł”, „690 zł”. */
+export const zlGr = (x) => (x == null ? "–" : `${liczba(x, Number.isInteger(x) ? 0 : 2, 2)} zł`);
+/** Ułamek jako procent: 0.149 → „14,9%”, 0.0079 → „0,79%”, 0.15 → „15,0%” (min/max – miejsca po przecinku). */
+export const proc = (x, min = 1, max = 2) => (x == null ? "–" : `${fmt(min, max).format(x * 100)}%`);
+/** Liczba tygodni słownie: „1 tydzień”, „4 tygodnie”, „13 tygodni”. */
+export const tygodnie = (n) => `${n} ${n === 1 ? "tydzień" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "tygodnie" : "tygodni"}`;
+const wartosc = (x) => (x && typeof x === "object" && "wartosc" in x ? x.wartosc : x);
+
+/** Katalogi gry (albo pusty obiekt). */
+export const katalogi = (R) => R.gra?.kat || {};
+/** Widok drużyny (albo pusty obiekt). */
+export const widok = (R) => R.gra?.v || {};
+
+// ---- banki (dane/mapa/banki.yaml) ----
+
+/** Bank z `dane/mapa/banki.yaml` po nazwie, z gotowymi napisami do tablic i okienek; null, gdy brak danych. */
+export function bank(R, nazwa) {
+  const d = katalogi(R).mapa?.banki, b = d?.banki?.find((x) => x.nazwa === nazwa);
+  if (!b) return null;
+  const kredyt = (produkt) => (b.kredyty || []).find((k) => k.produkt === produkt) || null;
+  const lokata = (n) => b.lokaty?.[n] ?? b.lokaty?.[String(n)];
+  return {
+    nazwa: b.nazwa, kredyt, lokata,
+    konto: zl(b.konto),
+    terminal: `${zl(b.terminal?.abonament)} + ${proc(b.terminal?.prowizja)}`,
+    prowizja: proc(b.terminal?.prowizja),
+    abonament: zl(b.terminal?.abonament),
+    debet: zl(b.debet?.limit),
+    debetKoszt: `${zl(b.debet?.oplata)} + ${proc(b.debet?.oprocentowanie, 0, 1)}`,
+    bezZgody: `opłata ${zl(d.oplata_debet_bez_zgody)} i ${proc(d.stopa_karna, 0, 1)}`,
+    lokaty: Object.keys(b.lokaty || {}).map(Number).sort((a, c) => a - c).map((n) => [n, proc(lokata(n))]),
+    najlepszaLokata: Object.values(b.lokaty || {}).reduce((m, x) => Math.max(m, x), 0),
+    kredyty: (b.kredyty || []).map((k) => ({ ...k, procent: proc(k.oprocentowanie) })),
+    leasing: b.leasing ? { ...b.leasing, procent: proc(b.leasing.oprocentowanie), wplataProc: proc(b.leasing.wplata, 0, 1),
+      wykupProc: proc(b.leasing.wykup, 0, 1), okres: [b.leasing.rund.slice(0, -1).join(", "), tygodnie(b.leasing.rund.at(-1))].filter(Boolean).join(" albo ") } : null,
+  };
+}
+
+/** Bank konta firmowego drużyny (stan gry) albo null. */
+export const bankFirmy = (R) => widok(R).stan?.bank || null;
+
+// ---- biura rachunkowe (dane/mapa/biura.yaml) ----
+
+/** Biuro po id (z napisami do cennika, kadr i ryzyka) albo null. */
+export function biuro(R, id) {
+  const b = katalogi(R).mapa?.biura?.biura?.find((x) => x.id === id);
+  if (!b) return null;
+  const pak = (p) => b.pakiety?.[p];
+  const doplaty = ["S", "M", "L"].map((p) => pak(p)?.doplata).filter((x) => x != null);
+  const cennik = ["S", "M", "L"].map((p) => [`${p} · ${b.bez_limitu ? "BEZ LIMITU" : `${pak(p)?.dokumenty} DOK.`}`, zl(pak(p)?.cena).toUpperCase()]);
+  cennik.push(b.bez_limitu ? ["DOPŁATY", "ŻADNYCH"] : b.zamkniete_w_swieta ? ["W ŚWIĘTA", "ZAMKNIĘTE"]
+    : b.zmiana_pakietu_po ? ["ZMIANA PAKIETU", `${b.zmiana_pakietu_po} TYG.`] : ["DOPŁATA ZA DOK.", `OD ${liczba(Math.min(...doplaty), 2, 2)}`]);
+  const k = b.kadry || {};
+  const pomylki = b.ryzyko_bledu ? `pomyłka w ${Math.round(b.ryzyko_bledu * 100)} tygodniach na 100` : "nie myli się";
+  return {
+    id: b.id, nazwa: b.nazwa, cennik, oc: !!b.oc,
+    kadry: `${k.w_cenie ? `do ${k.w_cenie} osób w cenie, potem ` : ""}${zlGr(k.etat)} za etat`,
+    ryzyko: `${pomylki}; ${b.oc ? "ubezpieczenie OC" : "bez OC, mandat płaci firma"}`,
+    pomylki, pakiet: (p) => ({ cena: zl(pak(p)?.cena), dokumenty: pak(p)?.dokumenty, doplata: zlGr(pak(p)?.doplata) }),
+    pod: `pakiet S ${zl(pak("S")?.cena)}${b.oc ? " · OC" : ""}`,
+    mandat: zl(katalogi(R).mapa?.biura?.kara_bledu_biura),
+    dokumenty: pak(pakietDomyslny(R))?.dokumenty,
+  };
+}
+const pakietDomyslny = (R) => katalogi(R).mapa?.biura?.pakiet_domyslny || "M";
+/** Id biura firmy (stan gry) albo null. */
+export const biuroFirmy = (R) => widok(R).stan?.biuro || null;
+/** Czy `id` to biuro firmy. */
+export const mojeBiuro = (R, id) => !!id && biuroFirmy(R) === id;
+
+// ---- pożyczka u Harpagona (dane/mapa/harpagon.yaml) ----
+
+/** Warunki pożyczki od ręki, gotowe napisy; null, gdy brak danych. */
+export function harpagon(R) {
+  const h = katalogi(R).mapa?.harpagon;
+  if (!h) return null;
+  return {
+    min: zl(h.min_kwota), maks: zl(h.maks_kwota), zakres: `od ${zl(h.min_kwota)} do ${zl(h.maks_kwota)}`,
+    procent: proc(h.oprocentowanie_rundy, 0, 1), karne: proc(h.odsetki_karne_rundy, 0, 1), termin: tygodnie(h.termin_rund),
+    // dług po terminie od kwoty k: odsetki co tydzień od całego długu (składane)
+    oddac: (k) => zl(Math.round(k * (1 + h.oprocentowanie_rundy) ** h.termin_rund)),
+  };
+}
+
+// ---- oferty z katalog.yaml (udogodnienia, wyposażenie) i dekor ----
+
+/** Pozycja katalogu (rodzaj: udogodnienia | wyposazenie) po początku nazwy; null, gdy brak. */
+export function pozycja(R, rodzaj, poczatek) {
+  const p = katalogi(R).oferty?.[rodzaj]?.pozycje?.find((x) => x.nazwa.toLowerCase().startsWith(poczatek.toLowerCase()));
+  return p ? { nazwa: p.nazwa, cena: p.cena, utrzymanie: p.utrzymanie, napis: zl(p.cena), liczba: liczba(p.cena) } : null;
+}
+/** Wiersz teczki dla pozycji katalogu: [nazwa, cena, „utrzymanie … miesięcznie”]; bez danych „–”. */
+export function pole(R, rodzaj, poczatek) {
+  const p = pozycja(R, rodzaj, poczatek);
+  if (!p) return [poczatek, "–"];
+  return p.utrzymanie > 0 ? [p.nazwa, p.napis, `utrzymanie ${zl(p.utrzymanie)} miesięcznie`] : [p.nazwa, p.napis];
+}
+/** Napis na cenówkę: „OGRÓDEK 6 000” (skrót z makiety + cena z katalogu); bez danych sam skrót z „–”. */
+export const cenowkaPozycji = (R, rodzaj, poczatek, skrot) => `${skrot} ${pozycja(R, rodzaj, poczatek)?.liczba ?? "–"}`;
+/** Cena grupy dekoru (sciany | szyld | dodatki | meble) albo null. */
+export const dekorGrupa = (R, grupa) => {
+  const g = katalogi(R).mapa?.dekor?.grupy?.[grupa];
+  return g ? { nazwa: g.nazwa, cena: wartosc(g.cena), napis: zl(wartosc(g.cena)) } : null;
+};
+
+// ---- dostawcy (ceny i gazetka rundy z widoku drużyny: v.ceny_dostawcow, v.gazetki) ----
+
+/** Cena opakowania składnika u dostawcy w tej rundzie (jakość 1–3) albo null (np. runda 1: ceny jeszcze nie ma). */
+export const cenaDostawcy = (R, dostawca, zasob, jakosc = 2) => widok(R).ceny_dostawcow?.[dostawca]?.[zasob]?.[jakosc] ?? null;
+/** Cena z groszami do napisu na cenówce („42,32”) albo „–”. */
+export const cenaNapis = (x) => (x == null ? "–" : liczba(x, 2, 2));
+/** Najniższa cena (wszystkie jakości) wśród składników u dostawcy albo null. */
+export function najnizszaCena(R, dostawca, zasoby) {
+  const w = zasoby.flatMap((z) => Object.values(widok(R).ceny_dostawcow?.[dostawca]?.[z] || {}));
+  return w.length ? Math.min(...w) : null;
+}
+/** Gazetka dostawcy: [[składnik, rabat 0–1], …] od największego rabatu. */
+export const gazetkaDostawcy = (R, dostawca) => Object.entries(widok(R).gazetki?.[dostawca] || {}).sort((a, b) => b[1] - a[1]);
+/** Rabat jako napis z minusem: 0.25 → „−25%”; bez rabatu „–”. */
+export const rabatNapis = (r) => (r == null ? "–" : `−${Math.round(r * 100)}%`);

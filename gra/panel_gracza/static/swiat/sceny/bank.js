@@ -3,29 +3,54 @@
 // KOLEJNOSC: 11
 // SYMBOLE: wnetrze-rozen-2
 // Sala operacyjna: tablica z literkami (oprocentowanie), okienko KASA (konto, terminal, debet), okienko KREDYTY (doradca),
-// skarbiec (lokaty) i jeden rekwizyt banku. Liczby: dane/mapa/banki.yaml.
+// skarbiec (lokaty) i jeden rekwizyt banku. Liczby: dane/mapa/banki.yaml (przez swiat/cennik.js), nie z makiet.
+import { bank, bankFirmy, proc, tygodnie, zl } from "../cennik.js";
+
 export default function (R) {
+  // Wygląd, tablica (jakie wiersze) i doradca – z makiety; liczby – z dane/mapa/banki.yaml przez cennik.js (oferta()).
+  // Wiersz tablicy: [napis, co] – co: start | inwestycyjny | obrotowy (kredyt), lok1 | lok4 | lok13, konto, abonament,
+  // prowizja, debet, leasing, wplata.
   const B = {
-    kmicic: { nazwa: "Kmicic", znak: "K", marka: "var(--akcent)", tk: "var(--papier)", ksztalt: "wstega", lamp: "color-mix(in srgb, var(--akcent) 30%, var(--g-sciana2))", konto: "35 zł", term: "59 zł + 1,3%", debet: "8 000 zł", debOpl: "40 zł + 15%",
-      tab: [["KREDYT NA START", "14,9%"], ["LOKATA 1 TYDZ.", "0,8%"], ["LOKATA 4 TYG.", "1,5%"], ["LOKATA 13 TYG.", "2,0%"], ["KONTO / MIES.", "35 ZŁ"]], kredyty: [["Kredyt na start (bez historii firmy)", "14,9%", "prowizja 1%, do 60 000 zł, spłata do 52 tygodni"]], lok: ["0,8%", "1,5%", "2,0%"],
+    kmicic: { nazwa: "Kmicic", znak: "K", marka: "var(--akcent)", tk: "var(--papier)", ksztalt: "wstega", lamp: "color-mix(in srgb, var(--akcent) 30%, var(--g-sciana2))",
+      tab: [["KREDYT NA START", "start"], ["LOKATA 1 TYDZ.", "lok1"], ["LOKATA 4 TYG.", "lok4"], ["LOKATA 13 TYG.", "lok13"], ["KONTO / MIES.", "konto"]],
       doradca: "Kredyt? Od ręki. O historię firmy nie pytam, ale tanio nie będzie." },
-    wokulski: { nazwa: "Wokulski i S-ka", znak: "W", marka: "var(--g-tablica)", ksztalt: "prostokat", lamp: "var(--g-drewno2)", konto: "25 zł", term: "49 zł + 1,2%", debet: "10 000 zł", debOpl: "45 zł + 14%",
-      tab: [["KREDYT INWESTYCYJNY", "6,9%"], ["KREDYT OBROTOWY", "10,9%"], ["LOKATA 4 TYG.", "2,0%"], ["LOKATA 13 TYG.", "2,5%"], ["KONTO / MIES.", "25 ZŁ"]], kredyty: [["Kredyt inwestycyjny pod zastaw lokalu albo sprzętu", "6,9%", "prowizja 1,5%, do 400 000 zł, do 104 tygodni, zastaw liczony po 70% wartości"], ["Kredyt obrotowy (firma z historią 4 tygodni)", "10,9%", "prowizja 2%, do 40 000 zł"]], lok: ["1,0%", "2,0%", "2,5%"],
+    wokulski: { nazwa: "Wokulski i S-ka", znak: "W", marka: "var(--g-tablica)", ksztalt: "prostokat", lamp: "var(--g-drewno2)",
+      tab: [["KREDYT INWESTYCYJNY", "inwestycyjny"], ["KREDYT OBROTOWY", "obrotowy"], ["LOKATA 4 TYG.", "lok4"], ["LOKATA 13 TYG.", "lok13"], ["KONTO / MIES.", "konto"]],
       doradca: "Duży interes wymaga dużego kapitału. Proszę pokazać, co dają Państwo w zastaw." },
-    ziemia: { nazwa: "Ziemia Obiecana", znak: "Z", marka: "var(--g-drewno)", ksztalt: "luk", lamp: "color-mix(in srgb, var(--g-mieso) 40%, var(--g-sciana2))", konto: "25 zł", term: "49 zł + 1,2%", debet: "10 000 zł", debOpl: "50 zł + 15%",
-      tab: [["LEASING SPRZĘTU", "7,5%"], ["WPŁATA WŁASNA", "5%"], ["KREDYT OBROTOWY", "11,5%"], ["LOKATA 13 TYG.", "2,4%"], ["KONTO / MIES.", "25 ZŁ"]], kredyty: [["Kredyt obrotowy (firma z historią 4 tygodni)", "11,5%", "prowizja 2%, do 40 000 zł"]], lok: ["0,9%", "1,9%", "2,4%"], leasing: true,
+    ziemia: { nazwa: "Ziemia Obiecana", znak: "Z", marka: "var(--g-drewno)", ksztalt: "luk", lamp: "color-mix(in srgb, var(--g-mieso) 40%, var(--g-sciana2))",
+      tab: [["LEASING SPRZĘTU", "leasing"], ["WPŁATA WŁASNA", "wplata"], ["KREDYT OBROTOWY", "obrotowy"], ["LOKATA 13 TYG.", "lok13"], ["KONTO / MIES.", "konto"]],
       doradca: "Nie mają Państwo nic? To razem mamy akurat tyle, żeby wziąć rożen w leasing." },
-    rzecki: { nazwa: "Oszczędności Rzeckiego", znak: "R", marka: "var(--akcent-2)", tk: "var(--papier)", ksztalt: "owal", lamp: "color-mix(in srgb, var(--akcent-2) 28%, var(--g-sciana2))", konto: "20 zł", term: "59 zł + 1,3%", debet: "5 000 zł", debOpl: "55 zł + 15%",
-      tab: [["LOKATA 1 TYDZ.", "2,0%"], ["LOKATA 4 TYG.", "3,6%"], ["LOKATA 13 TYG.", "4,2%"], ["KREDYT OBROTOWY", "11,2%"], ["KONTO / MIES.", "20 ZŁ"]], kredyty: [["Kredyt obrotowy (firma z historią 4 tygodni)", "11,2%", "prowizja 2%, do 40 000 zł"]], lok: ["2,0%", "3,6%", "4,2%"],
+    rzecki: { nazwa: "Oszczędności Rzeckiego", znak: "R", marka: "var(--akcent-2)", tk: "var(--papier)", ksztalt: "owal", lamp: "color-mix(in srgb, var(--akcent-2) 28%, var(--g-sciana2))",
+      tab: [["LOKATA 1 TYDZ.", "lok1"], ["LOKATA 4 TYG.", "lok4"], ["LOKATA 13 TYG.", "lok13"], ["KREDYT OBROTOWY", "obrotowy"], ["KONTO / MIES.", "konto"]],
       doradca: "Grosz do grosza. Co tydzień odłożone to co tydzień policzone." },
-    soplicowo: { nazwa: "Soplicowo", znak: "S", marka: "var(--g-zielen2)", ksztalt: "prostokat", lamp: "color-mix(in srgb, var(--g-zielen) 40%, var(--g-sciana2))", konto: "0 zł", term: "0 zł + 0,79%", debet: "20 000 zł", debOpl: "80 zł + 15%",
-      tab: [["KONTO / MIES.", "0 ZŁ"], ["TERMINAL / MIES.", "0 ZŁ"], ["PROWIZJA OD KART", "0,79%"], ["DEBET DO", "20 000 ZŁ"], ["KREDYT OBROTOWY", "11,8%"]], kredyty: [["Kredyt obrotowy (firma z historią 4 tygodni)", "11,8%", "prowizja 2,5%, do 40 000 zł"]], lok: ["0,8%", "1,8%", "2,2%"],
+    soplicowo: { nazwa: "Soplicowo", znak: "S", marka: "var(--g-zielen2)", ksztalt: "prostokat", lamp: "color-mix(in srgb, var(--g-zielen) 40%, var(--g-sciana2))",
+      tab: [["KONTO / MIES.", "konto"], ["TERMINAL / MIES.", "abonament"], ["PROWIZJA OD KART", "prowizja"], ["DEBET DO", "debet"], ["KREDYT OBROTOWY", "obrotowy"]],
       doradca: "Gość w dom, konto bez opłat. A zabraknie grosza? Zastaw się, a postaw się – tylko każdy tydzień na minusie kosztuje." },
   };
   const id = B[R.q.get("b")] ? R.q.get("b") : "kmicic", b = B[id];
+  const KREDYT = { start: "Kredyt na start (bez historii firmy)", inwestycyjny: "Kredyt inwestycyjny pod zastaw lokalu albo sprzętu",
+    obrotowy: "Kredyt obrotowy (firma z historią)" };
+  // oferta banku z danych gry: wiersze tablicy, okienka i teczki; liczona przy każdym rysowaniu (R.gra z wnetrze.js)
+  const oferta = () => {
+    const o = bank(R, b.nazwa), konto = bankFirmy(R), moje = konto === b.nazwa;
+    const wartosc = (co) => {
+      if (!o) return "–";
+      if (co.startsWith("lok")) return proc(o.lokata(Number(co.slice(3))));
+      const k = o.kredyt(co);
+      if (k) return proc(k.oprocentowanie);
+      return { konto: o.konto, abonament: o.abonament, prowizja: o.prowizja, debet: o.debet, leasing: o.leasing?.procent, wplata: o.leasing?.wplataProc }[co] ?? "–";
+    };
+    return {
+      o, moje, konto,
+      tab: b.tab.map(([napis, co]) => [napis, wartosc(co).toUpperCase()]),
+      kredyty: (o?.kredyty || []).map((k) => [KREDYT[k.produkt] || k.nazwa, k.procent,
+        `prowizja ${proc(k.prowizja, 0, 1)}, do ${zl(k.maks_kwota)}, spłata do ${tygodnie(k.maks_rund)}${k.zastaw ? `, zastaw liczony po ${proc(k.zastaw, 0)} wartości` : ""}`]),
+      lok: [1, 4, 13].map((n) => (o ? proc(o.lokata(n)) : "–")),
+    };
+  };
   const rekwizyt = () => id === "kmicic" ? R.plakat(990, 420, 150, 150, ["KREDYT", "w 5 minut", "bez pytań"]) + `<path class="k bez" d="M1000 570l-14 36M1130 570l14 36" stroke-width="4"/>` + `<path class="k" d="M60 30q130-26 250 4l-4 8q-120-26-244-4z" fill="var(--g-metal)"/><path class="k" d="M52 26l14 14-6 6-14-14z" fill="var(--uwaga)"/>`
     : id === "wokulski" ? `<circle class="k3" cx="1060" cy="470" r="46" fill="var(--g-szklo)"/><path class="k1" d="M1030 450q20-16 40 0t26 8M1024 484q30 12 60-4" fill="none" stroke="var(--g-zielen2)" stroke-width="5"/><path class="k bez" d="M1060 416v-10M1060 516v40M1030 600l30-44 30 44" stroke-width="4"/><path class="k bez" d="M1012 470a48 48 0 0 0 96 0" stroke-width="3"/>` + R.waga(600, 330)
-    : id === "ziemia" ? `<rect class="k" x="960" y="560" width="200" height="30" fill="var(--g-metal2)"/>` + R.u("wnetrze-rozen-2", 1004, 410, 0.78) + R.kartka(1096, 470, 76, 44, ["W LEASINGU", "od 5% wpłaty"], 6, 11)
+    : id === "ziemia" ? `<rect class="k" x="960" y="560" width="200" height="30" fill="var(--g-metal2)"/>` + R.u("wnetrze-rozen-2", 1004, 410, 0.78) + R.kartka(1096, 470, 76, 44, ["W LEASINGU", `od ${bank(R, b.nazwa)?.leasing?.wplataProc ?? "–"} wpłaty`], 6, 11)
     : id === "rzecki" ? `<path class="k" d="M1010 600v-70h70v70" fill="none" stroke-width="4"/><path class="k" d="M1026 540v-90M1046 536v-70M1064 540v-84" stroke-width="4"/><path class="k" d="M1016 452q10-14 20 0M1054 458q10-14 20 0" fill="none" stroke-width="4"/>`
       + `<ellipse class="k" cx="610" cy="314" rx="26" ry="17" fill="var(--g-skora)"/><circle cx="628" cy="308" r="2.5" fill="var(--g-czern)"/><path class="k" d="M604 297h12" stroke-width="3"/><path class="k" d="M596 328v6M622 328v6"/>`
     : `<rect class="k" x="990" y="520" width="150" height="12" fill="var(--g-drewno)"/><path class="k" d="M1004 532v70M1126 532v70" stroke-width="5"/><path class="k" d="M1040 520v-22h-10q-6-40 34-44q40 4 34 44h-10v22z" fill="var(--uwaga)"/><rect class="k" x="1052" y="436" width="24" height="18" fill="var(--uwaga)"/><path class="k" d="M1098 500h14v8"/>`
@@ -44,7 +69,7 @@ export default function (R) {
         soplicowo: () => R.sciana("var(--g-sciana2)") + R.podloga("wykladzina", 400) + R.swietlowka(200, 14, 300) + R.swietlowka(720, 14, 300),
       };
       let s = tla[id]();
-      s += R.literki(40, 56, 300, 178, "OPROCENTOWANIE", b.tab, 15) + R.zegar(388, 96, 30, 10, 12);
+      s += R.literki(40, 56, 300, 178, "OPROCENTOWANIE", oferta().tab, 15) + R.zegar(388, 96, 30, 10, 12);
       s += R.szyld(660, 44, 400, 62, b.nazwa, { tlo: b.marka, tekst: b.tk, ksztalt: b.ksztalt, znak: b.znak });
       // skarbiec
       s += `<rect class="k3" x="940" y="130" width="240" height="270" fill="var(--g-sciana2)"/>` + R.sejf(960, 150, 200, 250) + R.tabliczka(1060, 96, 150, "Skarbiec", "lokaty");
@@ -64,15 +89,15 @@ export default function (R) {
       s += dolBanku[id]();
       return s + rekwizyt();
     },
-    punkty: () => [
-      { x: 404, y: 124, w: 192, h: 220, et: "Konto i debet", teczka: { tytul: `Konto firmowe w banku „${b.nazwa}”`, okruszek: "okienko Kasa", zakladki: ["Konto", "Terminal", "Debet"], wstep: b.moje ? "Tu jest konto Twojej firmy." : "Konto Twojej firmy jest w banku „Ziemia Obiecana”. Możesz je przenieść tutaj.",
-        pola: [["Opłata za konto", `${b.konto} miesięcznie`], ["Terminal płatniczy", b.term, "abonament miesięczny + prowizja od płatności kartą"], ["Zgoda na debet", "nie ▾", `limit ${b.debet}; za tydzień na minusie: ${b.debOpl} rocznie. Bez zgody: opłata 120 zł i 19%.`], [b.moje ? "Bank konta" : "Przenieś konto do tego banku", b.moje ? "ten ✓" : "Przenieś"]], decyzje: ["bank", "debet"], ekran: "bank" } },
-      { x: 684, y: 124, w: 192, h: 220, et: "Kredyty", stan: b.moje ? "!" : "", opisStanu: "rata w tym tygodniu", teczka: { tytul: "Kredyty", okruszek: "okienko Kredyty", zakladki: b.leasing ? ["Weź kredyt", "Twoje kredyty", "Leasing"] : ["Weź kredyt", "Twoje kredyty"], wstep: b.moje ? "" : "<b class=\"uwaga\">! Kredyt weźmiesz tylko w banku, w którym masz konto.</b> Najpierw przenieś konto (okienko Kasa).",
-        pola: b.kredyty.concat([["Kwota", "20 000 zł"], ["Spłata", "26 tygodni", "rata co tydzień: ok. 800 zł"]]), decyzje: ["kredyty_wez", "kredyty_splac"].concat(b.leasing ? ["leasing_wez"] : []), ekran: "bank" } },
-      { x: 950, y: 144, w: 220, h: 262, et: "Lokaty", gdzie: "gora", teczka: { tytul: "Lokaty", okruszek: "skarbiec", wstep: "Wolna gotówka może pracować. Zerwanie lokaty przed terminem oznacza utratę odsetek.", pola: [["Lokata na 1 tydzień", b.lok[0]], ["Lokata na 4 tygodnie", b.lok[1]], ["Lokata na 13 tygodni", b.lok[2]], ["Kwota nowej lokaty", "5 000 zł"]], decyzje: ["lokaty_zaloz", "lokaty_zerwij"], ekran: "bank" } },
+    punkty: () => { const f = oferta(), o = f.o; return [
+      { x: 404, y: 124, w: 192, h: 220, et: "Konto i debet", teczka: { tytul: `Konto firmowe w banku „${b.nazwa}”`, okruszek: "okienko Kasa", zakladki: ["Konto", "Terminal", "Debet"], wstep: f.moje ? "Tu jest konto Twojej firmy." : f.konto ? `Konto Twojej firmy jest w banku „${f.konto}”. Możesz je przenieść tutaj.` : "Firma nie ma jeszcze konta firmowego. Można je założyć tutaj.",
+        pola: [["Opłata za konto", `${o?.konto ?? "–"} miesięcznie`], ["Terminal płatniczy", o?.terminal ?? "–", "abonament miesięczny + prowizja od płatności kartą"], ["Zgoda na debet", "nie ▾", `limit ${o?.debet ?? "–"}; za tydzień na minusie: ${o?.debetKoszt ?? "–"} rocznie. Bez zgody: ${o?.bezZgody ?? "–"}.`], [f.moje ? "Bank konta" : "Przenieś konto do tego banku", f.moje ? "ten ✓" : "Przenieś"]], decyzje: ["bank", "debet"], ekran: "bank" } },
+      { x: 684, y: 124, w: 192, h: 220, et: "Kredyty", stan: f.moje ? "!" : "", opisStanu: "rata w tym tygodniu", teczka: { tytul: "Kredyty", okruszek: "okienko Kredyty", zakladki: o?.leasing ? ["Weź kredyt", "Twoje kredyty", "Leasing"] : ["Weź kredyt", "Twoje kredyty"], wstep: f.moje ? "" : "<b class=\"uwaga\">! Kredyt weźmiesz tylko w banku, w którym masz konto.</b> Najpierw przenieś konto (okienko Kasa).",
+        pola: f.kredyty.concat([["Kwota", "wpisz ▾"], ["Spłata", "wybierz ▾", "rata co tydzień: liczy gra"]]), decyzje: ["kredyty_wez", "kredyty_splac"].concat(o?.leasing ? ["leasing_wez"] : []), ekran: "bank" } },
+      { x: 950, y: 144, w: 220, h: 262, et: "Lokaty", gdzie: "gora", teczka: { tytul: "Lokaty", okruszek: "skarbiec", wstep: "Wolna gotówka może pracować. Zerwanie lokaty przed terminem oznacza utratę odsetek.", pola: [["Lokata na 1 tydzień", f.lok[0]], ["Lokata na 4 tygodnie", f.lok[1]], ["Lokata na 13 tygodni", f.lok[2]], ["Kwota nowej lokaty", "wpisz ▾"]], decyzje: ["lokaty_zaloz", "lokaty_zerwij"], ekran: "bank" } },
       { x: 34, y: 50, w: 312, h: 190, et: "Porównaj banki", gdzie: "dol", wejscie: "pierzeja_bankowa.html" },
-    ].concat(b.leasing ? [{ x: 960, y: 414, w: 220, h: 190, et: "Leasing sprzętu", gdzie: "wewn", teczka: { tytul: "Leasing sprzętu", okruszek: "stoisko leasingu", wstep: "Sprzęt kuchenny w ratach. Raty idą w koszty, a po ostatniej wykup za 1% ceny.", pola: [["Wpłata własna", "5%"], ["Oprocentowanie", "7,5%"], ["Okres", "26 albo 52 tygodnie"], ["Sprzęt", "Rożen ★★ ▾", "wybór z katalogu Parku handlowego"]], decyzje: ["leasing_wez"], ekran: "bank" } }] : []),
+    ].concat(o?.leasing ? [{ x: 960, y: 414, w: 220, h: 190, et: "Leasing sprzętu", gdzie: "wewn", teczka: { tytul: "Leasing sprzętu", okruszek: "stoisko leasingu", wstep: `Sprzęt kuchenny w ratach. Raty idą w koszty, a po ostatniej wykup za ${o.leasing.wykupProc} ceny.`, pola: [["Wpłata własna", o.leasing.wplataProc], ["Oprocentowanie", o.leasing.procent], ["Okres", o.leasing.okres], ["Sprzęt", "wybierz ▾", "wybór z katalogu Parku handlowego"]], decyzje: ["leasing_wez"], ekran: "bank" } }] : []); },
     osoby: [{ x: 780, stopy: 452, s: 1.05, h: 140, imie: "Doradca", tekst: b.doradca, powitanie: true, strona: "prawo" }],
-    plakietki: [{ x: 20, y: 548, html: b.moje ? "<b>✓ Masz tu konto firmowe.</b>" : "Konto firmy: <b>„Ziemia Obiecana”</b> (dwie kamienice dalej)." }],
+    plakietki: [{ x: 20, y: 548, html: "Konto firmy: okienko <b>Kasa</b>." }],
   };
 }

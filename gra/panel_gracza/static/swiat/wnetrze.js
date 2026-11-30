@@ -45,7 +45,8 @@ const lista = (w, R_) => (typeof w === "function" ? w(R_) : w || []);
 export const ekranPunktu = (p) => { const k = String(p.teczka?.ekran || "").split(/[^a-z0-9_]/i)[0]; return k || null; };
 
 /** Dane gry dla rysunku sceny (np. „od tygodnia N” na drzwiach): ustawiane przed rysowaniem i przed liczeniem punktów. */
-const ustawGre = (c) => { R.gra = { tydzien: c.v.runda, odRundy: (k) => c.odRundy(k) }; };
+// kat (katalogi z cenami) i v (widok drużyny) – dla cen i szyldów z danych (swiat/cennik.js), nie z makiet
+const ustawGre = (c) => { R.gra = { tydzien: c.v.runda, odRundy: (k) => c.odRundy(k), kat: c.kat || {}, v: c.v }; };
 
 /** Punkty sceny z naniesionym stanem z gry. Zwraca tablicę opisów { p (punkt z makiety), ekran, et, stan, klasa, zablokowane, ogon }. */
 export function punktySceny(c, def, nazwaWidoku) {
