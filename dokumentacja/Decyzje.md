@@ -319,3 +319,16 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - Partner projektu na razie tylko NLO Altum (bez opiekuna, drukarni i mediów w tabeli).
 - Zasięg „strona”: osobna strona o projekcie z Google Analytics; gra uczniów bez śledzenia. Strategia marketingu do obmyślenia (Z56).
 - 2026-11-30 · ZwzT, organizacja lekcji i promocja to osobny projekt `zwzt/` (własny Archi); Archi lukrum zostaje od rozwoju technicznego gry. Z20 i Z56 przeniesione tam.
+
+## Decyzje szefa 30.11 (start podróży 05)
+- Podróż 05 obejmuje wszystkie nieodłożone zadania; Z27 (telefon) odłożone.
+- Radio (Z57): pokrętła głośności i strojenia kręcą się (mysz, palec, kółko, strzałki); strojenie płynne po MHz, im bliżej stacji, tym mniej szumu, między stacjami sam szum; stacji „szum” nie ma. Pod odbiornikiem jeden dyskretny wiersz drobnych linków (głos prowadzącego, licencje), bez „Następne nagranie”. Ikona radia na dole: na lewo od portmonetki, na prawo od legendy (portmonetkę wolno przesunąć).
+- Ikona „Wydarzenia” (Tablica ogłoszeń, Z58): kartka z pinezką.
+- Z7: galeria 6 ikon lokalu i wybór w tej podróży, potem usunięcie podglądu; punkty mapy w OSM.
+- Z14: wydarzenia dla filii; „popyt z mapy” najpierw jako przegląd z wariantami (decyzja szefa potem).
+- Z39: zmierzyć czas wczytania przez link i od razu zrobić paczkę (jeden plik JS).
+- Z24: sprawdzić „LUKRUM” w bazie UPRP, koszt i kroki; nic nie zgłaszać.
+
+## Decyzje Archiego 30.11 (podróż 05)
+- Wątki: 05/radio, 05/wnetrza (Z55 + Z54), 05/mapa (Z7 + Z53), 05/filie (Z14) równolegle; Z39 jako kontynuacja wyko po scaleniu reszty (paczka dotyka ładowania wszystkich modułów); Z58 i Z24 Archi sam.
+- Paczka: plik wynikowy commitowany do repo, żeby serwer szkoły nie potrzebował node; gra działa też bez paczki (tryb deweloperski).

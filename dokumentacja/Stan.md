@@ -1,9 +1,18 @@
 # Stan
-Archi żył: 2026-11-30 18:25
+Archi żył: 2026-11-30 18:55
 Tryb: komp od 17:17
 
 ## Podróż
-Brak podróży w toku. Ostatnia zamknięta: 04-wyglad-i-dzwiek (26.11, podsumowanie w `podroze/04-wyglad-i-dzwiek/plan.md`).
+05-radio-i-porzadki (start 30.11, komp): `podroze/05-radio-i-porzadki/plan.md`.
+
+## Wątki
+| Wątek | Sesja | Gałąź | Stan |
+|---|---|---|---|
+| 05/radio | wyko | worktree-podroz-05-radio | start |
+| 05/wnetrza | wyko | worktree-podroz-05-wnetrza | start |
+| 05/mapa | wyko | worktree-podroz-05-mapa | start |
+| 05/filie | wyko | worktree-podroz-05-filie | start |
+| Z58, Z24 | Archi | main | w toku |
 
 ## Czeka na szefa
 - Radio jako lampowy odbiornik PRL obok banknotów (25.11, Archi); do obejrzenia w grze.
