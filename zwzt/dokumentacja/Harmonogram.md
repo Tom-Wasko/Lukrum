@@ -12,7 +12,7 @@ dla 100 uczniów i uczennic, a test wiedzy przed i po grze pokaże wzrost średn
 | ✓ | Zadanie | Partner | Termin | Uwagi |
 |---|---|---|---|---|
 | ☐ | Ustalenie z dyrekcją klas i terminów lekcji | NLO ALTUM | 2026-12-03 |  |
-| ☐ | Założenie profilu projektu na Facebooku |  | 2026-12-04 | nowe |
+| ☐ | Założenie profilu projektu na Facebooku |  | 2026-12-06 | nowe |
 | ☐ | Rozpoczęcie drogi do rozpowszechniania Lukrum w innych szkołach |  | 2026-12-04 |  |
 | ☐ | Hosting gry dla szkoły | NLO ALTUM | 2026-12-06 |  |
 | ☐ | Przygotowanie gry do lekcji: poprawki, instrukcje, test wiedzy |  | 2026-12-06 |  |
@@ -20,7 +20,7 @@ dla 100 uczniów i uczennic, a test wiedzy przed i po grze pokaże wzrost średn
 | ☐ | Test wiedzy przed grą | NLO ALTUM | 2026-12-07 | nowe |
 | ☐ | Ankieta z opiniami uczniów po pilotażu |  | 2026-12-08 | nowe |
 | ☐ | Zebranie wkładu własnego na druk i domenę |  | 2026-12-10 | nowe |
-| ☐ | Uruchomienie strony projektu z Google Analytics |  | 2026-12-12 | nowe, 50 zł |
+| ☐ | Uruchomienie strony projektu z Google Analytics |  | 2026-12-13 | nowe, 50 zł |
 | ☐ | Poprawki po lekcji pilotażowej |  | 2026-12-13 |  |
 | ☐ | Druk kart drużyn, instrukcji i plakatów | NLO ALTUM | 2026-12-18 | 130 zł |
 | ☐ | Cykl lekcji z Lukrum na WOS | NLO ALTUM | 2026-12-18 |  |
