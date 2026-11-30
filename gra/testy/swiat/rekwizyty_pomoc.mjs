@@ -19,10 +19,13 @@ for (const n of REKWIZYTY) {
 }
 // sceny jako moduły .mjs w katalogu tymczasowym (importują ./rysunek.js tylko przez R z argumentu)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sceny-"));
+fs.mkdirSync(path.join(tmp, "sceny"));
+fs.copyFileSync(path.join(swiat, "cennik.js"), path.join(tmp, "cennik.js"));
+fs.writeFileSync(path.join(tmp, "package.json"), '{"type":"module"}');
 const sceny = {}, banki = {}, biura = {};
 const ustaw = (q) => { R.q = new URLSearchParams(q); };
 for (const f of fs.readdirSync(path.join(swiat, "sceny")).filter((x) => x.endsWith(".js") && x !== "index.js")) {
-  const id = f.slice(0, -3), kopia = path.join(tmp, id + ".mjs");
+  const id = f.slice(0, -3), kopia = path.join(tmp, "sceny", id + ".mjs");
   fs.copyFileSync(path.join(swiat, "sceny", f), kopia);
   const warianty = { bank: ["b=kmicic", "b=wokulski", "b=ziemia", "b=rzecki", "b=soplicowo"], park: ["p=ogrod_saski", "p=blonia", "p=zalew"],
     biuro_rachunkowe: ["f=jks", "f=jozef_k", "f=scrooge"] }[id] || [""];
