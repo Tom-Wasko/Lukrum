@@ -36,7 +36,7 @@ def test_strona_gry_ma_preload(client):
                                  "firmy": [{"nazwa": "Moja firma", "bot": None}]},
                     content_type="application/json")
     assert r.status_code == 200, r.json()
-    html = client.get(f"/gra/{r.json()['id']}/Moja firma").content.decode()
+    html = client.get(f"/gra/{r.json()['id']}/Moja firma?paczka=0").content.decode()  # bez paczki: moduły
     adresy = re.findall(r'<link rel="modulepreload" href="/static/v[0-9a-f]+/([^"]+)"', html)
     assert adresy == moduly.lista()
     assert "app.js" in adresy

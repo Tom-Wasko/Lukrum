@@ -315,7 +315,7 @@ function decyzjeKsiegowosci({ v, edycja }) {
   const K = v.ksiegowosc, d = v.decyzje || {}, wybrane = d.biuro || v.stan.biuro, S = K.samodzielna;
   const tanie = K.oferty.reduce((a, b) => (!a || b.szacunki[b.najlepszy_pakiet].razem < a.szacunki[a.najlepszy_pakiet].razem ? b : a), null);   // obok mandatu
   const wyr = wyroznienia(K.oferty);
-  const html = `<div class="banki-siatka">${K.oferty.map((b, i) => kartaBiuraMarki(b, i, wybrane, edycja, K, wyr(b))).join("")}${kartySamodzielnie(S, tanie, wybrane, edycja)}</div>`
+  let html = `<div class="banki-siatka">${K.oferty.map((b, i) => kartaBiuraMarki(b, i, wybrane, edycja, K, wyr(b))).join("")}${kartySamodzielnie(S, tanie, wybrane, edycja)}</div>`
     + wyborNiskocennych(v, d, edycja);
   const nowe = K.oferty.find((b) => b.id === wybrane), oplata = nowe ? oplataZmiany(K, nowe, d.pakiet) : 0;
   if (oplata > 0) html += `<div class="komunikat"><p class="znak-uwaga">Zmiana biura na ${esc(nowe.nazwa)}: jednorazowa opłata ${zl2(oplata)} (tydzień pakietu nowego biura), zapłacona razem z fakturą za rundę.</p></div>`;
