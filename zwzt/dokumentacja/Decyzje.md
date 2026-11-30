@@ -3,14 +3,15 @@
 ## Szefa
 - 2026-11-26 · Teksty formularzy tylko o naszej szkole, bez obietnic o innych szkołach i bez liczby osób w tekstach.
 - 2026-11-26 · Hosting gry na serwerze szkoły (koszt 0).
-- 2026-11-30 · Liczba beneficjentów 60 (mniej, bezpieczniej); cel SMART z tą liczbą.
+- 2026-11-30 · Liczba beneficjentów 60 (mniej, bezpieczniej); cel SMART z tą liczbą. (Zmienione tego dnia na 100, niżej.)
 - 2026-11-30 · Partner na razie tylko NLO Altum.
 - 2026-11-30 · Kanał „strona”: osobna strona o projekcie z Google Analytics; w grze uczniów bez śledzenia.
 - 2026-11-30 · ZwzT to osobny projekt w folderze `zwzt/` repo lukrum, z własnym Archim; tu też organizacja
   lekcji LUKRUM i podobne sprawy. Archi lukrum zostaje od rozwoju technicznego gry.
 - 2026-11-30 · W repo trzymamy też PDF-y i zrzuty z platformy ZwzT (`materialy/platforma/`).
 - 2026-11-30 · Rywalizacja o nagrody: zmieniamy na „chcemy rywalizować” (Z8).
-- 2026-11-30 · Liczbę beneficjentów 60 szef wpisuje na platformie przy poprawkach Z1.
+- 2026-11-30 · Liczba beneficjentów 100 (zmiana z 60: minimum dla projektu technologicznego wg Poradnika); cel SMART i WBS na 100.
+- 2026-11-30 · Rywalizacja potwierdzona po sprawdzeniu warunków (Wilki: progi punktów, film do 3 min).
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.

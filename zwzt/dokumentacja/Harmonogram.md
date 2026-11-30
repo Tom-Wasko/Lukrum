@@ -4,7 +4,7 @@ Etapy (z platformy): 16.11 utworzenie projektu · 01.12 zespół · 16.12 pierws
 i Zakończenia · 15.04.2027 koniec projektu.
 
 Cel SMART: Do 31 marca 2027 r. przeprowadzimy w NLO Altum w Lublinie cykl lekcji WOS z grą ekonomiczną LUKRUM
-dla 60 uczniów i uczennic, a test wiedzy przed i po grze pokaże wzrost średniego wyniku o co najmniej 20%.
+dla 100 uczniów i uczennic, a test wiedzy przed i po grze pokaże wzrost średniego wyniku o co najmniej 20%.
 
 ## Zadania z formularza (WBS: `../materialy/wbs/lukrum-wbs-2.png`), budżet 180 zł
 | ✓ | Zadanie | Obszar | Partner | Termin | Koszt |

@@ -83,7 +83,7 @@ Komunikacja zewnętrzna (kanały: nazwa, zasięg, sposób liczenia; liczba wzmia
 Teksty w odpowiedzi Archiego z 26.11 22:5x; zasada: lekcje z LUKRUM w naszej szkole na WOS z nauczycielem, bez liczby uczniów w tekstach.
 
 ## Poprawki po uwagach mentorki (28.11, Weronika), przygotowane 30.11
-Zaakceptowane: Inicjacja 6/9, Planowanie 4/9. Liczba beneficjentów: 60 (szef 30.11). Partner: tylko NLO Altum.
+Zaakceptowane: Inicjacja 6/9, Planowanie 4/9. Liczba beneficjentów: 100 (szef 30.11, wcześniej 60). Do wklejenia: `zwzt-do-wklejenia.md`. Partner: tylko NLO Altum.
 Pliki: `Downloads/lukrum-logo-z-nazwa.png`, `Downloads/lukrum-wbs-2.png` (cel SMART + 5 obszarów, 27 zadań).
 
 ### Temat (Inicjacja)

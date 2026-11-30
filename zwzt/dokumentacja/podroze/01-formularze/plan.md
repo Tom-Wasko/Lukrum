@@ -4,11 +4,11 @@ Zadania: Z1, Z8
 
 ## Cel
 Poprawić formularze ZwzT po uwagach mentorki i wysłać Planowanie ponownie (termin 16.12), z rywalizacją „chcemy”
-i liczbą beneficjentów 60.
+i liczbą beneficjentów 100.
 
 ## Kryteria sukcesu (zatwierdzone przez szefa)
-- [ ] Rywalizacja sprawdzona w regulaminie
-- [ ] Lista do wklejenia: znaki w limitach
+- [x] Rywalizacja sprawdzona w regulaminie
+- [x] Lista do wklejenia: znaki w limitach
 - [ ] Formularze wysłane ponownie (szef)
 
 ## Wątki
