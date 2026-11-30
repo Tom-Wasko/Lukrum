@@ -137,3 +137,17 @@ export function najnizszaCena(R, dostawca, zasoby) {
 export const gazetkaDostawcy = (R, dostawca) => Object.entries(widok(R).gazetki?.[dostawca] || {}).sort((a, b) => b[1] - a[1]);
 /** Rabat jako napis z minusem: 0.25 → „−25%”; bez rabatu „–”. */
 export const rabatNapis = (r) => (r == null ? "–" : `−${Math.round(r * 100)}%`);
+
+// ---- ubezpieczenia (widok drużyny: v.ubezpieczenia, z dane/zdarzenia/losowe.yaml) ----
+
+/** Polisa (lokal | sprzet | oc) z oferty ubezpieczyciela: pokrycie, franszyza, składka za tydzień; null, gdy brak oferty. */
+export function polisa(R, rodzaj) {
+  const p = widok(R).ubezpieczenia?.oferta?.find((x) => x.rodzaj === rodzaj);
+  return p ? { nazwa: p.nazwa, pokrycie: proc(p.pokrycie, 0, 0), franszyza: zl(p.franszyza), skladka: zlGr(p.skladka),
+    opis: `składka ${zlGr(p.skladka)} za tydzień · pokrywa ${proc(p.pokrycie, 0, 0)} ponad ${zl(p.franszyza)}` } : null;
+}
+/** Polisy firmy: { posiadane: [[rodzaj, od rundy]…], wyplaty: napis } albo null. */
+export function polisyFirmy(R) {
+  const u = widok(R).ubezpieczenia;
+  return u ? { posiadane: Object.entries(u.posiadane || {}), wyplaty: zlGr(u.odszkodowania_razem) } : null;
+}
