@@ -31,3 +31,15 @@ nazwy w UPRP.
 | 05/filie2 | wyko | Z59 (waga lokalu wypadku, zrzuty z filią) | `watek-filie2.md` |
 | 05/paczka | kontynuacja wyko 05/wnetrza po scaleniu | Z39 | `watek-paczka.md` |
 | Archi | sam | Z58, Z24 | ten plik |
+
+## Podsumowanie (zamknięta 2026-11-30)
+- **Zrobione:** Z57 radio (pokrętła, szum między stacjami), Z58 ikona Wydarzeń, Z55 ceny na rysunkach wnętrz,
+  Z54 `parki.yaml` neutralne płciowo, Z7 ikona lokalu (rożen), Z53 billboardy, Z14 wydarzenia w filiach + raport
+  „popyt z mapy”, Z59 mapa zgodna z OSM, lokal wypadku ważony ruchem, `gra_pokazowa --filia`, Z39 paczka JS
+  (lokalnie 1,27 → 0,86 s), Z24 raport UPRP.
+- **Odłożone:** Z27 (wersja na telefon). Do następnej podróży: Z60 (liczby we wnętrzach ze źródłami), Z61 (grafiki,
+  kompresja, pomiar przez link).
+- **Testy:** pełne 1086 passed, `ruff` czysty.
+- **Koszt** (`zuzycie.py --od 2026-11-30`, tokeny ważone): Archi 8,5 mln, wyko 7,3 mln (wnetrza+paczka 3,8; radio 1,1;
+  filie2 0,9; mapa 0,9; filie 0,6); razem ok. 15,9 mln.
+

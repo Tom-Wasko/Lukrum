@@ -11,20 +11,10 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 Podróż 05-radio-i-porzadki (start 30.11):
 
 ## Zrobione w tej podróży
-- Z59 · mapa zgodna z OSM (raport `osm-z59.md`), lokal wypadku ważony ruchem, `gra_pokazowa --filia`, zrzuty z filią
-- Z39 · paczka panelu `static/paczka/app.min.js` (esbuild): wczytanie lokalnie 1,27 → 0,86 s, Fast 3G 14,8 → 13,3 s; gra działa też bez paczki ✓
-- Z55 · ceny na rysunkach wnętrz z danych gry (`swiat/cennik.js`, 24 sceny), test pilnuje braku kwot na sztywno ✓
-- Z54 · `parki.yaml` neutralne płciowo w zwrotach do gracza (6 poprawek) ✓
-- Z57 · radio: pokrętła głośności i strojenia (mysz, palec, kółko, strzałki), płynne strojenie z szumem między stacjami, bez stacji „szum” i „Następne nagranie”, ikona między Legendą a portfelem ✓
-- Z7 · ikona lokalu: rożen z mięsem (wybór szefa 30.11), podgląd usunięty ✓
-- Z53 · billboardy: zrodlo, niezależne od strefy (test), test debetu, CSS, mina, notatka funkcji; KUL i Thatcher zgodne z OSM (≤ 40 m) ✓
-- Z14 · wypadki i ich skutki w konkretnym lokalu (filii), nazwa lokalu w panelu; raport `wiedza/analizy/popyt-z-mapy.md` (3 warianty, do decyzji szefa) ✓
-- Z58 · ikona „Wydarzenia” (Tablica ogłoszeń): kartka z pinezką (szef 30.11) ✓
-- Z24 · nazwa w UPRP i znaki towarowe (zwłaszcza poza szkołami), publikacja za zgodą szefa ✓ (raport `wiedza/analizy/uprp-lukrum.md`)
 
 ## Zaplanowane
 - Z61 · szybsze wczytywanie przy słabej sieci: przy 3G dominuje rozmiar (ok. 2,4 MB grafik, fontów, stylów), nie liczba plików; odchudzić grafiki i włączyć kompresję odpowiedzi; zmierzyć przez link hostuj (nie był mierzony)
-- Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). Dodać do YAML ze `zrodlo`? (decyzja szefa)
+- Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). do YAML ze `zrodlo` (decyzja szefa 30.11: tak, ze źródłami)
 
 ### Lekkie poprawki
 
