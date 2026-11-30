@@ -34,7 +34,7 @@ const naglowek = (s) => `<h3>${esc(s.tytul)}</h3>`;
 let pokazana = null;
 
 const nazwaParku = (kat, id) => kat?.mapa?.budynki?.find((b) => b.id === id)?.nazwa || id;
-const gdzie = (s, kat) => s.park ? nazwaParku(kat, s.park) : s.wypadek ? "wypadek w lokalu" : "w lokalu";
+const gdzie = (s, kat) => s.park ? nazwaParku(kat, s.park) : (s.wypadek ? "wypadek w lokalu" : "w lokalu") + (s.lokal_nazwa ? `: ${s.lokal_nazwa}` : "");
 
 // stan sprawy: wybrana opcja, czy własny wybór i czy starcza na nią godzin (wolne godziny przed tą sprawą)
 function stanSprawy(s, wybor, edycja) {
@@ -129,7 +129,7 @@ function rozegranaHtml(w) {
 // sprawy w lokalu (wyniki): każda sprawa osobną kartą, żeby nie zlewały się w jedną całość
 function rozegranaKarta(w, i) {
   const wew = rozegranaHtml(w).replace(/^<div class="karta"><h3>.*?<\/h3>/, `<div class="zd-wynik-tresc">`);
-  return kartaMarki({ kolor: KOLORY[i % KOLORY.length], nazwa: w.tytul, rodzaj: w.wypadek ? "wypadek w lokalu" : "w lokalu", tresc: wew });
+  return kartaMarki({ kolor: KOLORY[i % KOLORY.length], nazwa: w.tytul, rodzaj: (w.wypadek ? "wypadek w lokalu" : "w lokalu") + (w.lokal_nazwa ? `: ${w.lokal_nazwa}` : ""), tresc: wew });
 }
 
 // skutki jeszcze trwające po zakończonym zdarzeniu (dopasowanie po opisie skutku; efekty drużyny nie znają parku)

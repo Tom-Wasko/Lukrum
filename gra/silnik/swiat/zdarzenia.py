@@ -99,7 +99,8 @@ def aktywne(dane: Dane, f: Firma, runda: int, ziarno) -> list[OtwartaHistoria]:
         b = mag.bank(dane)["historia"]
         wynik.append(OtwartaHistoria(historia=b["id"], scena=b["start"], runda=runda))
     if (wid := aw.startuje(dane, f, runda, ziarno)) and all(h.historia != wid for h in f.historie):
-        wynik.append(OtwartaHistoria(historia=wid, scena=historie(dane)[wid]["start"], runda=runda, zrodlo="wypadek"))
+        wynik.append(OtwartaHistoria(historia=wid, scena=historie(dane)[wid]["start"], runda=runda, zrodlo="wypadek",
+                                     lokal=aw.lokal_wypadku(f, runda, ziarno)))
     if (fid := fl.startuje(dane, f, runda, ziarno)) and all(h.historia != fid for h in f.historie):
         wynik.append(OtwartaHistoria(historia=fid, scena=historie(dane)[fid]["start"], runda=runda, zrodlo=fl.ZRODLO))
     return wynik
@@ -138,7 +139,7 @@ def rozegraj(dane: Dane, f: Firma, d: dict, runda: int, ziarno, ks: Ksiega, rach
         if oh.zrodlo == fl.ZRODLO and not podglad and f.bojka_falafel is None:
             f.bojka_falafel = runda
         wpis = {"historia": h["id"], "tytul": h["tytul"], "park": h["park"], "powazna": h["powazna"], "scena": oh.scena,
-                "wypadek": oh.zrodlo == "wypadek",
+                "wypadek": oh.zrodlo == "wypadek", **_lokal(dane, f, oh),
                 "tekst": _tekst(dane, f, runda, h, sc["tekst"]), "opcja": None, "domyslna": False, "wynik": None,
                 "koszt": None, "skutki": [],
                 "ciag_dalszy": None}
@@ -172,11 +173,11 @@ def rozegraj(dane: Dane, f: Firma, d: dict, runda: int, ziarno, ks: Ksiega, rach
         if not podglad:
             for i, s in enumerate(skutki):
                 if s["typ"] == "szkoda":
-                    sz = aw.szkoda(dane, f, s, h, runda, ks, rach)
+                    sz = aw.szkoda(dane, f, s, h, runda, ks, rach, oh.lokal)
                     wpis["skutki"][i].update(sz)
                     wynik["szkody"].append(sz)
                     continue
-                oddane = _skutek(f, s, h["id"], runda, ks, rach, wynik["kandydaci"], dane)
+                oddane = _skutek(f, s, h["id"], runda, ks, rach, wynik["kandydaci"], dane, oh.lokal)
                 if oddane:
                     wynik["oddane"].extend(oddane)
                     wpis["oddane"] = round(sum(x["wartosc"] for x in oddane), 2)
@@ -184,7 +185,7 @@ def rozegraj(dane: Dane, f: Firma, d: dict, runda: int, ziarno, ks: Ksiega, rach
             if n:
                 wpis["ciag_dalszy"] = runda + n["za_ile_rund"]
                 zostaja.append(OtwartaHistoria(historia=h["id"], scena=n["scena"], runda=runda + n["za_ile_rund"],
-                                               zrodlo=oh.zrodlo, sciezka=[*oh.sciezka, oh.scena]))
+                                               zrodlo=oh.zrodlo, sciezka=[*oh.sciezka, oh.scena], lokal=oh.lokal))
         wynik["sceny"].append(wpis)
     if not podglad:
         f.historie = zostaja
@@ -194,7 +195,7 @@ def rozegraj(dane: Dane, f: Firma, d: dict, runda: int, ziarno, ks: Ksiega, rach
 
 
 def _skutek(f: Firma, s: dict, hid: str, runda: int, ks: Ksiega, rach: Rachunek, kandydaci: list[dict],
-            dane: Dane | None = None) -> list[dict] | None:
+            dane: Dane | None = None, lokal: str | None = None) -> list[dict] | None:
     """Skutek opcji albo sceny; oddaj_zapas zwraca oddane partie (straty z powodem „bank”)."""
     if s["typ"] == "oddaj_zapas":
         return mag.oddaj(dane, f, runda)
@@ -205,7 +206,7 @@ def _skutek(f: Firma, s: dict, hid: str, runda: int, ks: Ksiega, rach: Rachunek,
             ksieguj(f, ks, rach, s["opis"], -s["kwota"], "pozostale", stawka=0)
     elif s["typ"] == "popyt":   # od tej rundy (sprzedaż jest po decyzjach)
         f.efekty.append(Efekt(typ="popyt", wartosc=s["mnoznik"], od_rundy=runda, do_rundy=runda + s["rund"] - 1,
-                              opis=s["opis"]))
+                              opis=s["opis"], lokal=lokal))
     elif s["typ"] == "czas":    # od następnej rundy (w tej czas jest już rozdzielony)
         f.efekty.append(Efekt(typ="czas", wartosc=s["godziny"], od_rundy=runda + 1, do_rundy=runda + s["rund"],
                               opis=s["opis"]))
@@ -217,12 +218,26 @@ def _skutek(f: Firma, s: dict, hid: str, runda: int, ks: Ksiega, rach: Rachunek,
     return None
 
 
-def mnoznik_popytu(f: Firma, runda: int) -> float:
+def mnoznik_popytu(f: Firma, runda: int, lokal: str | None = None) -> float:
+    """Mnożnik popytu z efektów: lokal=None – efekty całej firmy; lokal – tylko efekty tego lokalu (wypadek w filii)."""
     m = 1.0
     for e in f.efekty:
-        if e.typ == "popyt" and e.od_rundy <= runda <= e.do_rundy:
+        if e.typ == "popyt" and e.od_rundy <= runda <= e.do_rundy and e.lokal == lokal:
             m *= e.wartosc
     return m
+
+
+def mnozniki_lokali(f: Firma, runda: int) -> dict[str, float]:
+    """Mnożniki popytu z efektów przypisanych do konkretnego lokalu: {lokal: mnożnik}."""
+    return {lok: mnoznik_popytu(f, runda, lok) for lok in {e.lokal for e in f.efekty if e.lokal and e.typ == "popyt"}}
+
+
+def _lokal(dane: Dane, f: Firma, oh: OtwartaHistoria) -> dict:
+    """Lokal sprawy: id zawsze (gdy jest), nazwa tylko gdy drużyna ma kilka lokali (panel pokazuje ją przy wydarzeniu)."""
+    if not oh.lokal:
+        return {"lokal": None, "lokal_nazwa": None}
+    nazwa = (dane.lokale or {}).get(oh.lokal, {}).get("nazwa") if len(f.lokale) > 1 else None
+    return {"lokal": oh.lokal, "lokal_nazwa": nazwa}
 
 
 def efekty_czasu(f: Firma, runda: int) -> list[Efekt]:
@@ -250,14 +265,16 @@ def widok(dane: Dane, fp: Firma, runda: int, ziarno, wyniki: dict, firma: str) -
         if sc is None:
             continue
         akt.append({"historia": h["id"], "tytul": h["tytul"], "park": h["park"], "powazna": h["powazna"],
-                    "scena": oh.scena, "wypadek": oh.zrodlo == "wypadek", "tekst": _tekst(dane, fp, runda, h, sc["tekst"]), "domyslna": sc["domyslna"],
+                    "scena": oh.scena, "wypadek": oh.zrodlo == "wypadek", **_lokal(dane, fp, oh),
+                    "tekst": _tekst(dane, fp, runda, h, sc["tekst"]), "domyslna": sc["domyslna"],
                     "nowa": oh.scena == h["start"],
                     "opcje": [{"id": o["id"], "tekst": o["tekst"], "koszt": _koszt(o, kp)} for o in sc["opcje"]],
                     "skutki": [{k: v for k, v in s.items() if v is not None} for s in sc["skutki"]]})
     dziennik = [{**w, "runda": r} for r in sorted(wyniki) if r < runda
                 for w in ((wyniki[r].get(firma) or {}).get("zdarzenia") or {}).get("sceny", [])]
     return {"aktywne": akt, "koszt_porcji": kp, "od_rundy": zasady(dane)["od_rundy"],
-            "efekty": [{"typ": e.typ, "wartosc": e.wartosc, "od_rundy": e.od_rundy, "do_rundy": e.do_rundy, "opis": e.opis}
+            "efekty": [{"typ": e.typ, "wartosc": e.wartosc, "od_rundy": e.od_rundy, "do_rundy": e.do_rundy, "opis": e.opis,
+                        "lokal": e.lokal}
                        for e in fp.efekty if e.do_rundy >= runda],
             "oczekujace": [{"historia": h.historia, "tytul": hs[h.historia]["tytul"], "runda": h.runda,
                              "park": hs[h.historia]["park"]}

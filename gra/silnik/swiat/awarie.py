@@ -76,6 +76,15 @@ def startuje(dane: Dane, f: Firma, runda: int, ziarno) -> str | None:
     return kandydaci[int(los.integers(len(kandydaci)))]
 
 
+def lokal_wypadku(f: Firma, runda: int, ziarno) -> str | None:
+    """Lokal, w którym zaczyna się wypadek tej rundy: losowany spośród działających lokali (strumień „wypadki”
+    osobny od losowania samego wypadku); przy jednym lokalu – ten lokal, bez losowania."""
+    dzialajace = [lok.id for lok in f.lokale if lok.dziala_od <= runda]
+    if len(dzialajace) <= 1:
+        return dzialajace[0] if dzialajace else None
+    return dzialajace[int(strumien(ziarno, runda, "wypadki", f.nazwa, "lokal").integers(len(dzialajace)))]
+
+
 def skladka(dane: Dane, f: Firma, rodzaj: str) -> float:
     """Składka polisy za rundę dla firmy w obecnym stanie (lokale, majątek)."""
     p = ubezpieczyciel(dane)["polisy"][rodzaj]
@@ -118,10 +127,13 @@ def ustaw(dane: Dane, f: Firma, d: dict, runda: int, ks: Ksiega, rach: Rachunek)
     return info
 
 
-def szkoda(dane: Dane, f: Firma, s: dict, h: dict, runda: int, ks: Ksiega, rach: Rachunek) -> dict:
-    """Skutek szkoda: koszt (z limitem) i odszkodowanie, gdy polisa chroniła od rundy początku wypadku."""
+def szkoda(dane: Dane, f: Firma, s: dict, h: dict, runda: int, ks: Ksiega, rach: Rachunek,
+           lokal: str | None = None) -> dict:
+    """Skutek szkoda: koszt (z limitem) i odszkodowanie, gdy polisa chroniła od rundy początku wypadku.
+    lokal – lokal wypadku; przy kilku lokalach jego nazwa trafia do opisu księgowania."""
     kwota = round(min(s["kwota"], zasady(dane)["max_strata"]), 2)
-    ksieguj(f, ks, rach, f"Szkoda – {h['tytul']}: {s['opis']}", kwota, "pozostale", stawka=0)
+    gdzie = f" ({dane.lokale[lokal]['nazwa']})" if lokal and len(f.lokale) > 1 and lokal in dane.lokale else ""
+    ksieguj(f, ks, rach, f"Szkoda – {h['tytul']}{gdzie}: {s['opis']}", kwota, "pozostale", stawka=0)
     rodzaj, poczatek = s.get("polisa"), f.wypadki.get(h["id"], runda)
     U = ubezpieczyciel(dane)
     chroni = rodzaj is not None and rodzaj in f.polisy and f.polisy[rodzaj] <= poczatek
@@ -138,7 +150,7 @@ def szkoda(dane: Dane, f: Firma, s: dict, h: dict, runda: int, ks: Ksiega, rach:
         powod = f"brak polisy: {U['polisy'][rodzaj]['nazwa']}"
     elif not chroni:
         powod = f"{U['polisy'][rodzaj]['nazwa']} chroni dopiero od rundy {f.polisy[rodzaj]} (wypadek z rundy {poczatek})"
-    return {"historia": h["id"], "tytul": h["tytul"], "opis": s["opis"], "runda": runda, "kwota": kwota,
+    return {"historia": h["id"], "tytul": h["tytul"], "opis": s["opis"], "runda": runda, "kwota": kwota, "lokal": lokal,
             "polisa": rodzaj, "ubezpieczona": chroni, "odszkodowanie": odszk, "powod": powod}
 
 

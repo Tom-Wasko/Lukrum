@@ -336,6 +336,7 @@ class OtwartaHistoria(Model):
     runda: int
     zrodlo: str = "park"
     sciezka: list[str] = Field(default_factory=list)   # sceny rozegrane wcześniej
+    lokal: str | None = None      # lokal, którego dotyczy wypadek (id); None – cała firma (park, bank żywności)
 
 
 class Szkolenie(Model):
@@ -355,6 +356,7 @@ class Efekt(Model):
     od_rundy: int
     do_rundy: int
     opis: str = ""
+    lokal: str | None = None      # popyt tylko w tym lokalu (wypadek w filii); None – cała firma
 
 
 class Kampania(Model):

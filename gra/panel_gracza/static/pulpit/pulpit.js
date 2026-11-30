@@ -366,6 +366,10 @@ function wydarzenia(c) {
     <small>Park: ${esc(budynek(id)?.nazwa || id)} · ${sprawy.length === 1 ? "1 sprawa" : `${sprawy.length} ${sprawy.length < 5 ? "sprawy" : "spraw"}`} w tym tygodniu</small>
     <span class="pp-sz-akcje"><button type="button" class="pp-lnk" data-akcja="pp-pokaz" data-b="${esc(id)}">⌖ Pokaż na mapie</button>
     <button type="button" class="pp-lnk" data-akcja="zd-park" data-id="${esc(id)}">Otwórz i zareaguj</button></span></li>`);
+  // sprawy w lokalu (wypadki, bank żywności…): przy kilku lokalach z nazwą lokalu, którego dotyczą
+  const wLokalach = (Z && v.runda >= Z.od_rundy ? Z.aktywne : []).filter((x) => !x.park).map((s) => `<li class="pp-ogl pp-ogl-lokal">${pinezka("!", "wymaga reakcji")}<b>${esc(s.tytul)}</b>
+    <small>${s.wypadek ? "Wypadek" : "Sprawa"} w lokalu${s.lokal_nazwa ? `: ${esc(s.lokal_nazwa)}` : ""}</small>
+    <span class="pp-sz-akcje"><button type="button" class="pp-lnk" data-akcja="pp-zdarzenia">Otwórz i zareaguj</button></span></li>`);
   const dalej = (Z?.oczekujace || []).map((o) => `<li class="pp-ogl pp-sz-szare">${pinezka("…", "ciąg dalszy")}<b>${esc(o.tytul)}</b> <small>ciąg dalszy w tygodniu ${o.runda}${o.park ? `, park: ${esc(budynek(o.park)?.nazwa || o.park)}` : ""}</small></li>`);
   const trwa = (Z?.efekty || []).map((e) => `<li class="pp-ogl pp-sz-szare">${pinezka("…", "trwa")}<b>${esc(e.opis)}</b> <small>jeszcze trwa, do tygodnia ${e.do_rundy}</small></li>`);
   const strefy = (w) => Object.entries(w.strefy || {}).filter(([k]) => k !== "wszystkie").map(([k, m]) => {
@@ -383,6 +387,7 @@ function wydarzenia(c) {
     ? `<p><button type="button" class="pp-lnk" data-akcja="pp-kalendarz">Kalendarz miejski: cały miesiąc →</button></p>` : "";
   const html = `<div class="pp-sz-gora"><h2>Tablica ogłoszeń · wydarzenia tygodnia</h2><button type="button" class="pp-sz-x" data-akcja="pp-wydarzenia" aria-label="Zamknij wydarzenia">✕</button></div>
     <div class="pp-sz-kolumny"><section><h3>W parkach</h3>${lista(parki, "W tym tygodniu w parkach spokojnie.")}${dalej.length || trwa.length ? `<ul class="pp-sz-lista">${dalej.concat(trwa).join("")}</ul>` : ""}</section>
+    ${wLokalach.length ? `<section><h3>W lokalach</h3><ul class="pp-sz-lista">${wLokalach.join("")}</ul></section>` : ""}
     <section><h3>W mieście</h3>${lista(miasto, "W tym tygodniu nic szczególnego.")}${kal}</section></div>`;
   return { html, n: parki.length + miasto.length };
 }
@@ -483,6 +488,7 @@ export const AKCJE_PULPITU = {
     wejdzDoKroku(c, e.dataset.k);
   },
   "pp-kalendarz": (e, c) => { zamknijPodreczne(); c.idz("kalendarz"); },
+  "pp-zdarzenia": (e, c) => { zamknijPodreczne(); c.idz("sprawy"); },
   "pp-wydarzenia": (e, c) => {
     const sz = el("pp-szuflada"), otwieramy = sz.hidden;
     zamknijPodreczne();
