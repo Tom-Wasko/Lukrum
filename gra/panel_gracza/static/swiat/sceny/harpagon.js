@@ -1,10 +1,12 @@
 // Scena wnętrza „harpagon” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/harpagon.md.
 // TYTUL: Kantor „U Harpagona” (sień kamienicy, okienko z kratą, drzwi sutereny) | Lokale
 // KOLEJNOSC: 91
-// Pożyczka poza bankiem (dane/mapa/harpagon.yaml: od 500 do 20 000 zł, 5% za tydzień, termin 4 tygodnie, potem 10% karnych i wizyty).
+// Pożyczka poza bankiem (dane/mapa/harpagon.yaml: kwoty, oprocentowanie, termin i kara i wizyty).
 // Drzwi sutereny bez szyldu = „Nocna 13” (klub); widoczne dopiero po zaproszeniu (krytyka S3).
+import { bank, harpagon } from "../cennik.js";
 export default function (R) {
   const YP = 420;
+  const h = () => harpagon(R) || { procent: "–", karne: "–", termin: "–", zakres: "–" }; // warunki z dane/mapa/harpagon.yaml
   return {
     id: "harpagon", tytul: "Kantor „U Harpagona”", adres: "Stare Miasto, brama kamienicy", opis: "Sklepiona sień kamienicy: okienko kantoru z kratą i neonem, Harpagon liczy monety, obok Mistrz Jakub z księgą dłużników, w głębi schody do drzwi bez szyldu.",
     rysuj: (R) => {
@@ -23,11 +25,11 @@ export default function (R) {
       s += R.osoba("gosc-podrozny", 880, 606, 0.82, "zla");
       return s;
     },
-    punkty: [
-      { x: 330, y: 140, w: 440, h: 290, et: "Pożyczka od ręki", teczka: { tytul: "Pożyczka u Harpagona", okruszek: "okienko z kratą", zakladki: ["Weź", "Spłać"], wstep: "Pieniądze natychmiast, bez pytań i poza księgami. <b class=\"strata\">5% długu za każdy tydzień</b>, termin 4 tygodnie, potem 10% karnych i wizyty.",
-        pola: [["Kwota", "5 000 zł", "od 500 do 20 000 zł, jedna pożyczka naraz"], ["Do oddania po 4 tygodniach", "ok. 6 080 zł"], ["Spłata", "kwota"]], decyzje: ["harpagon_wez", "harpagon_splac"], ekran: "harpagon", funkcja: "harpagon" } },
+    punkty: () => [
+      { x: 330, y: 140, w: 440, h: 290, et: "Pożyczka od ręki", teczka: { tytul: "Pożyczka u Harpagona", okruszek: "okienko z kratą", zakladki: ["Weź", "Spłać"], wstep: `Pieniądze natychmiast, bez pytań i poza księgami. <b class="strata">${h().procent} długu za każdy tydzień</b>, termin ${h().termin}, potem ${h().karne} karnych i wizyty.`,
+        pola: [["Kwota", "wpisz ▾", `${h().zakres}, jedna pożyczka naraz`], [`Do oddania po ${h().termin}`, `kwota plus ${h().procent} za każdy tydzień`], ["Spłata", "kwota"]], decyzje: ["harpagon_wez", "harpagon_splac"], ekran: "harpagon", funkcja: "harpagon" } },
       { x: 90, y: 400, w: 190, h: 206, et: "Twój dług", gdzie: "gora", teczka: { tytul: "Księga dłużników", okruszek: "Mistrz Jakub", wstep: "Ile zostało, ile narosło i kiedy mija termin.", pola: [["Dług", "brak"], ["Termin", "–"]], ekran: "harpagon (stan długu)", funkcja: "harpagon" } },
-      { x: 780, y: 160, w: 190, h: 100, et: "Kredyt w banku", gdzie: "dol", odsyla: { kto: "Mistrz Jakub", tekst: "Taniej będzie w banku, jeśli Państwa tam zechcą. Kmicic pożycza firmom bez historii.", stan: "Kredyt na start u Kmicica: 14,9% rocznie", miejsce: "Pierzeja bankowa" } },
+      { x: 780, y: 160, w: 190, h: 100, et: "Kredyt w banku", gdzie: "dol", odsyla: { kto: "Mistrz Jakub", tekst: "Taniej będzie w banku, jeśli Państwa tam zechcą. Kmicic pożycza firmom bez historii.", stan: `Kredyt na start u Kmicica: ${bank(R, "Kmicic")?.kredyt("start")?.procent ?? "–"} rocznie`, miejsce: "Pierzeja bankowa" } },
       { x: 1000, y: 230, w: 190, h: 280, et: "Zapukaj", cichy: true, gdzie: "wewn", teczka: { tytul: "Nocna 13", okruszek: "drzwi bez szyldu", wstep: "Tu gra się za prywatne pieniądze właściciela. Wejście tylko po zaproszeniu.", pola: [["Stawka", "kwota z portfela właściciela"]], decyzje: ["kasyno"], ekran: "kasyno", funkcja: "po zaproszeniu" } },
     ],
     osoby: [{ x: 550, stopy: 470, s: 1.05, h: 130, imie: "Harpagon", tekst: "Pieniądze? Mam. Tylko potem proszę nie płakać nad procentem.", powitanie: true }],
