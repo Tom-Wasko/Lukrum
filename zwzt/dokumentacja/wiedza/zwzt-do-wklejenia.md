@@ -14,7 +14,7 @@ Młodzi ludzie kończą szkołę, nie rozumiejąc, jak działa firma, kredyt, po
 
 ## Planowanie
 - **Planowana liczba beneficjentów:** **100** (minimum dla projektu technologicznego wg Poradnika; decyzja 30.11)
-- **Struktura WBS:** wgraj `lukrum-wbs-2.png` (`materialy/wbs/`; cel SMART na górze, dla 100 osób)
+- **Struktura WBS:** wgraj `lukrum-wbs-3.png` (`materialy/wbs/`; cel SMART na górze, dla 100 osób)
 
 ### Cel SMART (zdanie na WBS i ewentualnie w opisie, 206 zn.)
 
@@ -28,8 +28,8 @@ Główna grupa to uczniowie i uczennice NLO Altum w Lublinie w wieku 15–19 lat
 
 Budżet projektu jest mały (ok. 180 zł: domena strony projektu, druk plakatów i kart drużyn), bo gra działa na darmowych narzędziach, a szkoła udostępnia swój serwer. Koszty pokryjemy z wkładu własnego zespołu. Głównym partnerem jest NLO Altum: udostępnia serwer, salę, sprzęt i czas lekcji WOS. Z dyrekcją spotkamy się osobiście, a ustalenia potwierdzimy mailowo. Kolejnych partnerów, np. lubelską drukarnię albo lokalne media, poszukamy, gdy gra będzie działać w szkole: wyślemy im maila z opisem projektu i linkiem do strony, potem zadzwonimy albo odwiedzimy ich osobiście. O projekcie dowiedzą się też z naszego profilu na Facebooku i strony projektu. W zamian oferujemy logo partnera na plakatach, kartach drużyn, stronie i w filmie podsumowującym, podziękowanie na pokazie dla szkoły i rodziców oraz wzmiankę w relacjach z lekcji.
 
-### Zadania (27, bez „-”, partner tylko NLO Altum, koszty razem 180 zł)
-Tabela do przepisania: `dokumentacja/Harmonogram.md`, sekcja „Zadania z formularza” (Zadanie / Partner / Termin / Koszt).
+### Zadania (20: 12 już na platformie + 8 nowych, koszty 180 zł)
+Na platformie zostaje 12 zadań szefa bez zmian. Dopisać 8 oznaczonych „nowe” z `dokumentacja/Harmonogram.md`; w „Druk kart drużyn, instrukcji i plakatów” koszt 130, w „Uruchomienie strony projektu z Google Analytics” koszt 50. Bez „-” w pustych polach.
 Puste pole partnera zostaw puste (nie wpisuj „-”).
 
 ### Kanały komunikacji (tylko własne kanały)

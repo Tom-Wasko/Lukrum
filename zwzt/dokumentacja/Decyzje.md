@@ -32,4 +32,4 @@
 - 2026-12-01 · Eksport logo: litery w polach (Alfa Slab One) i podpis (Oswald 600) zamienione na krzywe skryptem `materialy/logo/zrodla/eksport.py`; wersje ciemne z tłem, jasne przezroczyste.
 - 2026-12-01 · Favicona osobno: pełne czerwone L ze złotym cieniem na kremowym polu (konturowe L ginie w 16 px); `eksport/favicon.ico`, `lukrum-favicon*.png/svg`.
 - 2026-12-01 · Wszystkie duże L w logo (poziome, „Dwa piętra”, z nazwą) dostają złoty cień jak w małym znaku; nocą cień jako złoty neon.
-- 2026-12-01 · Zadania w Planowaniu: zostaje 27 z `Harmonogram.md` (zgodne z WBS 2), koszty 50 + 50 + 80 = 180 zł; lista 20 odrzucona.
+- 2026-12-01 · Zadania w Planowaniu: 12 zadań szefa z platformy (jego terminarz, XII 2026 – I 2027) bez zmian + 8 nowych = 20; koszty: druk 130 zł, strona 50 zł; WBS 3 z tymi 20 zadaniami (zastępuje 27 i WBS 2).
