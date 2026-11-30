@@ -2,15 +2,37 @@
 // TYTUL: Pierzeja bankowa (fasada 5 kamienic) | Banki i giełda
 // KOLEJNOSC: 10
 // Fasada: pięć wąskich kamienic przy Krakowskim Przedmieściu, każda to jeden bank. Klik w kamienicę = wejście do banku.
+import { bank, bankFirmy, zl, proc } from "../cennik.js";
 export default function (R) {
   // dane banków: dane/mapa/banki.yaml (nazwa, specjalizacja, konto, lokaty, debet, kredyty). Pięć banków (decyzja autora 18.11.2026: Solaris usunięty, debet ma Soplicowo).
   const BANKI = [
-    { id: "kmicic", nazwa: "Kmicic", haslo: "kredyt na start", znak: "K", mur: "color-mix(in srgb, var(--g-rudy) 55%, var(--g-sciana))", marka: "var(--akcent)", tk: "var(--papier)", szyld: "wstega", szczyt: "schodki", liczba: "kredyt 14,9%" },
-    { id: "wokulski", nazwa: "Wokulski i S-ka", haslo: "kredyt inwestycyjny", znak: "W", mur: "var(--g-biel)", marka: "var(--g-tablica)", szyld: "prostokat", szczyt: "attyka", liczba: "kredyt 6,9%" },
-    { id: "ziemia", nazwa: "Ziemia Obiecana", haslo: "leasing sprzętu", znak: "Z", mur: "color-mix(in srgb, var(--g-mieso) 50%, var(--g-sciana))", marka: "var(--g-drewno)", szyld: "luk", szczyt: "pila", liczba: "leasing 7,5%" },
-    { id: "rzecki", nazwa: "Oszczędności Rzeckiego", haslo: "najlepsze lokaty", znak: "R", mur: "var(--g-sciana2)", marka: "var(--akcent-2)", tk: "var(--papier)", szyld: "owal", szczyt: "trojkat", liczba: "lokata 4,2%" },
-    { id: "soplicowo", nazwa: "Soplicowo", haslo: "tanie konto, debet", znak: "S", mur: "color-mix(in srgb, var(--g-zielen) 35%, var(--g-biel))", marka: "var(--g-zielen2)", szyld: "prostokat", szczyt: "dworek", liczba: "konto 0 zł" },
+    { id: "kmicic", nazwa: "Kmicic", haslo: "kredyt na start", znak: "K", mur: "color-mix(in srgb, var(--g-rudy) 55%, var(--g-sciana))", marka: "var(--akcent)", tk: "var(--papier)", szyld: "wstega", szczyt: "schodki" },
+    { id: "wokulski", nazwa: "Wokulski i S-ka", haslo: "kredyt inwestycyjny", znak: "W", mur: "var(--g-biel)", marka: "var(--g-tablica)", szyld: "prostokat", szczyt: "attyka" },
+    { id: "ziemia", nazwa: "Ziemia Obiecana", haslo: "leasing sprzętu", znak: "Z", mur: "color-mix(in srgb, var(--g-mieso) 50%, var(--g-sciana))", marka: "var(--g-drewno)", szyld: "luk", szczyt: "pila" },
+    { id: "rzecki", nazwa: "Oszczędności Rzeckiego", haslo: "najlepsze lokaty", znak: "R", mur: "var(--g-sciana2)", marka: "var(--akcent-2)", tk: "var(--papier)", szyld: "owal", szczyt: "trojkat" },
+    { id: "soplicowo", nazwa: "Soplicowo", haslo: "tanie konto, debet", znak: "S", mur: "color-mix(in srgb, var(--g-zielen) 35%, var(--g-biel))", marka: "var(--g-zielen2)", szyld: "prostokat", szczyt: "dworek" },
   ];
+  // krótki napis na witrynie: jedna liczba, którą bank się wyróżnia (z dane/mapa/banki.yaml)
+  const liczbaBanku = (b) => {
+    const d = bank(R, b.nazwa);
+    if (!d) return "–";
+    if (b.id === "kmicic") return `kredyt ${d.kredyt("start")?.procent ?? "–"}`;
+    if (b.id === "wokulski") return `kredyt ${d.kredyt("inwestycyjny")?.procent ?? "–"}`;
+    if (b.id === "ziemia") return `leasing ${d.leasing?.procent ?? "–"}`;
+    if (b.id === "rzecki") return `lokata ${proc(d.najlepszaLokata)}`;
+    return `konto ${d.konto}`;
+  };
+  // wiersze spisu banków na słupie: oferta z dane/mapa/banki.yaml, bank konta firmy oznaczony gwiazdką
+  const spis = () => BANKI.map((b) => {
+    const d = bank(R, b.nazwa), moj = bankFirmy(R) === b.nazwa ? " ★ Twoje konto" : "";
+    if (!d) return [`${b.nazwa}: ${b.haslo}`, "–"];
+    const k = (p) => d.kredyt(p);
+    if (b.id === "kmicic") return [`${b.nazwa}: kredyt na start, bez historii firmy${moj}`, k("start")?.procent ?? "–", `do ${zl(k("start")?.maks_kwota)}, konto ${d.konto} miesięcznie`];
+    if (b.id === "wokulski") return [`${b.nazwa}: kredyt inwestycyjny pod zastaw${moj}`, k("inwestycyjny")?.procent ?? "–", `do ${zl(k("inwestycyjny")?.maks_kwota)}, konto ${d.konto}`];
+    if (b.id === "ziemia") return [`${b.nazwa}: leasing sprzętu${moj}`, d.leasing?.procent ?? "–", `wpłata własna ${d.leasing?.wplataProc ?? "–"}, konto ${d.konto}`];
+    if (b.id === "rzecki") return [`${b.nazwa}: lokata na 13 tygodni${moj}`, proc(d.lokata(13)), `lokata tygodniowa ${proc(d.lokata(1))}, konto ${d.konto}`];
+    return [`${b.nazwa}: konto firmowe i terminal${moj}`, d.konto, `prowizja od kart ${d.prowizja}, debet do ${d.debet}`];
+  });
   const X0 = 22, SZ = 235.2, ZIEMIA = 548;
   const top = [96, 62, 118, 84, 132];
   function szczyt(b, x, t, w) {
@@ -34,9 +56,9 @@ export default function (R) {
     s += R.szyld(cx, 374, w - 22, 54, b.nazwa, { tlo: b.marka, tekst: b.tk, ksztalt: b.szyld, t2: b.haslo, znak: b.znak });
     s += R.markiza(x + 16, 436, w - 32, b.marka, 22);
     s += `<rect class="k" x="${x + 16}" y="466" width="${w - 104}" height="${ZIEMIA - 478}" fill="var(--g-szklo)"/><path d="M${x + 28} ${ZIEMIA - 20}l26-44M${x + 48} ${ZIEMIA - 20}l16-28" stroke="var(--g-biel)" stroke-width="4" opacity=".55" class="efekt"/>`
-      + `<rect class="k" x="${x + 12}" y="${ZIEMIA - 12}" width="${w - 96}" height="12" fill="var(--g-sciana2)"/>` + R.t(x + 16 + (w - 104) / 2, 500, b.liczba, 17, { f: "gruby", w: w - 112, fill: "var(--g-czern)" });
+      + `<rect class="k" x="${x + 12}" y="${ZIEMIA - 12}" width="${w - 96}" height="12" fill="var(--g-sciana2)"/>` + R.t(x + 16 + (w - 104) / 2, 500, liczbaBanku(b), 17, { f: "gruby", w: w - 112, fill: "var(--g-czern)" });
     s += R.drzwi(x + w - 70, 462, 50, ZIEMIA - 462, { typ: "szklo", kolor: b.marka });
-    if (b.moje) s += `<path class="k" d="M${x + w - 20} 372v-58" stroke-width="3"/><path class="k" d="M${x + w - 20} 314h-112l8 12-8 12h112z" fill="var(--akcent)"/>` + R.t(x + w - 72, 331, "TU MASZ KONTO", 12.5, { fill: "var(--papier)", w: 96 });
+    if (bankFirmy(R) === b.nazwa) s += `<path class="k" d="M${x + w - 20} 372v-58" stroke-width="3"/><path class="k" d="M${x + w - 20} 314h-112l8 12-8 12h112z" fill="var(--akcent)"/>` + R.t(x + w - 72, 331, "TU MASZ KONTO", 12.5, { fill: "var(--papier)", w: 96 });
     return s;
   }
   return {
@@ -54,8 +76,7 @@ export default function (R) {
     },
     punkty: () => BANKI.map((b, i) => ({ x: X0 + i * SZ + 6, y: top[i] - 20, w: SZ - 12, h: ZIEMIA - top[i] + 20, et: "Wejdź", nazwa: `Bank „${b.nazwa}”`, cichy: true, gdzie: "wewn", wejscie: `bank.html?b=${b.id}` }))
       .concat([{ x: 548, y: ZIEMIA - 54, w: 124, h: 114, et: "Porównaj banki", gdzie: "srodek", teczka: { tytul: "Spis banków", okruszek: "słup ogłoszeniowy", wstep: "Jedna liczba na bank: to, czym się wyróżnia. Lokaty, kredyty i leasing bierze się tylko w banku, w którym firma ma konto.",
-        pola: [["Kmicic: kredyt na start, bez historii firmy", "14,9%", "do 60 000 zł, konto 35 zł miesięcznie"], ["Wokulski i S-ka: kredyt inwestycyjny pod zastaw", "6,9%", "do 400 000 zł, konto 25 zł"], ["Ziemia Obiecana: leasing sprzętu ★ Twoje konto", "7,5%", "wpłata własna 5%, konto 25 zł"],
-          ["Oszczędności Rzeckiego: lokata na 13 tygodni", "4,2%", "lokata tygodniowa 2,0%, konto 20 zł"], ["Soplicowo: konto firmowe i terminal", "0 zł", "prowizja od kart 0,79%, debet do 20 000 zł"]], ekran: "bank (porównanie)", decyzje: ["bank"] } }]),
+        pola: spis(), ekran: "bank (porównanie)", decyzje: ["bank"] } }]),
     osoby: [{ x: 918, stopy: 606, s: 0.62, imie: "Pan Ignacy", tekst: "Pieniądz lubi porządek. Proszę najpierw porównać, potem wchodzić." }],
   };
 }

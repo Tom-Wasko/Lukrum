@@ -48,7 +48,7 @@ historie:
     wizyta:
       tekst: >-
         Do lokalu wchodzi pan Zbyszek – ogolony, w wyprasowanej marynarce, z serwetką z parku. Na serwetce: Twój sos
-        z poprawkami naniesionymi drobnym pismem. „Przyszedłem oddać kebaba. W naturze. Zatrudni mnie Pan?”
+        z poprawkami naniesionymi drobnym pismem. „Przyszedłem oddać kebaba. W naturze. Zatrudnicie mnie?”
       domyslna: przepis
       opcje:
       - id: zatrudnij
@@ -157,7 +157,7 @@ historie:
         skutki:
         - {typ: popyt, mnoznik: 1.05, rund: 3, opis: Budka Gieni w Parku Ludowym}
       - id: przebranie
-        tekst: Kupujesz strój wiewiórki i sam tańczysz przy wejściu
+        tekst: Kupujesz strój wiewiórki i tańczysz przy wejściu osobiście
         koszt: {czas: 2, gotowka: 90}
         wynik: Strój jest za duży, ogon się ciągnie, ale entuzjazm masz ogromny. Ciąg dalszy za tydzień.
         nastepna:
@@ -319,7 +319,7 @@ historie:
     nagranie:
       tekst: >-
         W Parku Rury influencerka @lublin_na_talerzu (48 tys. obserwujących) nagrywa odcinek „Szukam najgorszego
-        kebaba w Lublinie”. Podchodzi do Ciebie z telefonem na kijku: „Możemy zacząć od Pana?”
+        kebaba w Lublinie”. Podchodzi do Ciebie z telefonem na kijku: „Możemy zacząć od Was?”
       domyslna: odmowa
       opcje:
       - id: zgoda
@@ -742,7 +742,7 @@ historie:
     konkurs:
       tekst: >-
         Hamulec okazał się niepotrzebny – wózek zatrzymał się na krawężniku, a Bożenka wygrała „Lubelskiego
-        Olbrzyma”. Pani Krystyna w wywiadzie dla radia dziękuje „temu panu od kebaba, który trzymał deskę”.
+        Olbrzyma”. Pani Krystyna w wywiadzie dla radia dziękuje „osobie od kebaba, która trzymała deskę”.
         Zamawia u Ciebie poczęstunek na jutrzejszy festyn dyniowy.
       skutki:
       - {typ: gotowka, kwota: 300, opis: Poczęstunek na festyn dyniowy}
@@ -765,7 +765,7 @@ historie:
       tekst: >-
         Na Błoniach pod Zamkiem wieje tak, że parasole zmieniają właścicieli. Student budownictwa Mateusz
         rozkłada latawiec o rozpiętości sześciu metrów – projekt zaliczeniowy z aerodynamiki. „Brakuje mi tylko
-        sponsora na sznurek i czegoś na płachtę. Może Pana logo?”
+        sponsora na sznurek i czegoś na płachtę. Może logo Waszej firmy?”
       domyslna: patrz
       opcje:
       - id: logo
@@ -868,7 +868,7 @@ historie:
     slam:
       tekst: >-
         W Parku Rury trwa jesienny slam poetycki. Poeta w szaliku długim na dwa metry ogłasza, że kolejny utwór
-        napisze „o czymś prawdziwym” – i patrzy na Twój kebab. „Pozwoli Pan, że go opiszę? Potrzebuję
+        napisze „o czymś prawdziwym” – i patrzy na Twój kebab. „Czy mogę go opisać? Potrzebuję
         tylko natchnienia. I może trochę sosu”.
       domyslna: idz
       opcje:

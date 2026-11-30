@@ -2,6 +2,7 @@
 // TYTUL: Park handlowy (pasaż: wyposażenie lokalu i „Meblościanka”) | Park handlowy
 // KOLEJNOSC: 60
 // Pasaż z dwiema witrynami i drogowskazem do hali ze sprzętem (jedyne miejsce kupna sprzętu): witryna = punkt, towar widać za szybą (krytyka P1). Stoliki i ogródek = wyposażenie, wystrój = dekor.
+import { cenowkaPozycji, dekorGrupa, pole } from "../cennik.js";
 export default function (R) {
   const YP = 420;
   const fotel = (x, y, kol) => `<path class="k" d="M${x} ${y}v-50q0-14 14-14h52q14 0 14 14v50z" fill="${kol}"/><rect class="k" x="${x - 10}" y="${y - 34}" width="18" height="34" rx="6" fill="${kol}"/><rect class="k" x="${x + 72}" y="${y - 34}" width="18" height="34" rx="6" fill="${kol}"/>`;
@@ -16,7 +17,7 @@ export default function (R) {
         + `<rect class="k" x="140" y="330" width="80" height="10" fill="var(--g-drewno2)"/><path class="k" d="M180 340v40" stroke-width="5"/>` + R.krzeslo(110, 384, 0.9, "var(--g-drewno2)") + R.krzeslo(250, 384, 0.9, "var(--g-drewno2)");
       s += `<rect class="k" x="320" y="150" width="130" height="78" rx="4" fill="var(--g-czern)"/><rect x="328" y="158" width="114" height="62" fill="var(--g-zielen)"/><circle cx="385" cy="189" r="12" fill="var(--g-biel)"/>` + R.t(385, 244, "MECZ MOTORU", 12, { op: .8 });
       s += `<rect class="k" x="320" y="262" width="130" height="36" rx="6" fill="var(--g-biel)"/><path d="M330 284h110M330 290h110" stroke="var(--g-czern)" opacity=".5"/>` + `<rect class="k" x="480" y="210" width="56" height="170" rx="4" fill="var(--g-metal2)"/><rect class="k1" x="488" y="220" width="40" height="64" fill="var(--g-szklo)"/>` + R.t(508, 310, "KIOSK", 11, { fill: "var(--g-biel)" });
-      s += R.cenowka(70, 140, "OGRÓDEK 6 000", 110) + R.cenowka(320, 316, "TV 2 900", 76) + R.cenowka(470, 150, "KIOSK 9 000", 86);
+      s += R.cenowka(70, 140, cenowkaPozycji(R, "wyposazenie", "Ogródek", "OGRÓDEK"), 110) + R.cenowka(320, 316, cenowkaPozycji(R, "wyposazenie", "Ekran z transmisją", "TV"), 76) + R.cenowka(470, 150, cenowkaPozycji(R, "wyposazenie", "Kiosk", "KIOSK"), 86);
       s += `<path class="efekt" d="M60 418h90l110-298h-60zM190 418h40l80-298h-30z" fill="var(--g-biel)" opacity=".1"/><rect class="k3 bez" x="40" y="118" width="520" height="302"/>`;
       // słup z drogowskazem
       s += `<rect class="k" x="576" y="60" width="68" height="360" fill="var(--g-sciana)"/>` + R.tabliczka(610, 200, 84, "Sprzęt", "hala obok ➜");
@@ -30,11 +31,11 @@ export default function (R) {
       s += R.lawka(500, 604, 150) + R.fikus(60, 590, 1.0) + R.osoba("sprzedawca", 1130, 606, 0.85) + R.osoba("gosc-sasiadka", 330, 606, 0.8, "zwykla");
       return s;
     },
-    punkty: [
+    punkty: () => [
       { x: 34, y: 86, w: 532, h: 340, et: "Stoliki i ogródek", teczka: { tytul: "Wyposażenie lokalu", okruszek: "witryna z lewej", zakladki: ["Kup", "Twoje wyposażenie"], wstep: "Rzeczy dla gości. Podnoszą atrakcyjność lokalu i ocenę. Część ma koszt miesięczny.",
-        pola: [["Stoły i ławy z jasnego drewna", "3 100 zł"], ["Ogródek z parasolami", "6 000 zł", "utrzymanie 120 zł miesięcznie"], ["Ekran z transmisją meczów Motoru Lublin", "2 900 zł", "utrzymanie 120 zł miesięcznie"], ["Kiosk do zamówień", "9 000 zł", "utrzymanie 150 zł miesięcznie"], ["Toaleta dla gości", "5 500 zł", "utrzymanie 80 zł miesięcznie"]], decyzje: ["wyposazenie_kup", "wyposazenie_sprzedaj"], ekran: "wyposazenie", funkcja: "wyposazenie" } },
+        pola: ["Stoły i ławy", "Ogródek", "Ekran z transmisją", "Kiosk", "Toaleta"].map((n) => pole(R, "wyposazenie", n)), decyzje: ["wyposazenie_kup", "wyposazenie_sprzedaj"], ekran: "wyposazenie", funkcja: "wyposazenie" } },
       { x: 654, y: 40, w: 532, h: 386, et: "Wystrój", teczka: { tytul: "Meblościanka: wystrój lokalu", okruszek: "witryna z prawej", zakladki: ["Ściany i podłoga", "Szyld i neon", "Dodatki", "Meble"], wstep: "Styl przyciąga określonych gości. Kupiony styl zostaje na zawsze, aktywny można zmieniać za darmo.",
-        pola: [["Ściany i podłoga: styl ▾", "2 400 zł"], ["Szyld i neon: styl ▾", "1 800 zł"], ["PRL", "turyści, imprezowicze"], ["Nowoczesny", "biurowi, podróżni"]], decyzje: ["dekor_kup", "dekor_ustaw"], ekran: "dekor", funkcja: "wyposazenie" } },
+        pola: [["Ściany i podłoga: styl ▾", dekorGrupa(R, "sciany")?.napis ?? "–"], ["Szyld i neon: styl ▾", dekorGrupa(R, "szyld")?.napis ?? "–"], ["PRL", "turyści, imprezowicze"], ["Nowoczesny", "biurowi, podróżni"]], decyzje: ["dekor_kup", "dekor_ustaw"], ekran: "dekor", funkcja: "wyposazenie" } },
       { x: 568, y: 150, w: 84, h: 276, et: "Sprzęt", gdzie: "wewn", cichy: true, nazwa: "Hala ze sprzętem gastronomicznym", wejscie: "sprzet_gastro.html" },
     ],
     osoby: [{ x: 1130, stopy: 606, s: 0.85, imie: "Sprzedawca", tekst: "Goście jedzą też oczami. Styl dobiera się do tych, którzy mają przychodzić.", powitanie: true, strona: "lewo" }],

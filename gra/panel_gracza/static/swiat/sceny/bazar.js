@@ -2,9 +2,9 @@
 // TYTUL: Bazar (stragany drużyn: giełda handlu) – propozycja nowego żetonu | Miasto
 // KOLEJNOSC: 96
 // Giełda handlu (decyzje `handel_wystaw`, `handel_licytuj`; funkcja handel; od tygodnia 6). Każdy stragan to ogłoszenie innej drużyny.
-// Limity z dane/zdarzenia/handel.yaml: najwyżej 5 ogłoszeń, cena wywoławcza 50–200% wartości, przebicie o 3%.
+// Limity z dane/zdarzenia/handel.yaml: najwyżej 5 ogłoszeń, cena wywoławcza i skok oferty wg zasad bazaru.
 export default function (R) {
-  const YP = 430, S = [["Rożen Express", "Tortilla ★★ × 3", "od 35 zł", "prowadzi: Pita Pany 41 zł"], ["Pita Pany", "Frytownica ★", "od 750 zł", "bez ofert"], ["Kebab u Koziołka", "Napój ★★ × 5", "od 150 zł", "! przebito Was: 171 zł"]];
+  const YP = 430, S = [["Rożen Express", "Tortilla ★★ × 3", "cena z ogłoszenia", "prowadzi najwyższa oferta"], ["Pita Pany", "Frytownica ★", "cena wywoławcza z ogłoszenia", "bez ofert"], ["Kebab u Koziołka", "Napój ★★ × 5", "cena wywoławcza z ogłoszenia", "! oferta przebita"]];
   const stragan = (x, i, [kto, co, od]) => `<path class="k" d="M${x + 110} ${YP - 10}v-190" stroke-width="5"/><path class="k3" d="M${x} ${YP - 196}q110-90 220 0z" fill="${R.KOL[i === 1 ? 4 : i]}"/>` + [0.25, 0.5, 0.75].map((f) => `<path d="M${x + 220 * f} ${YP - 196}q${(0.5 - f) * 60}-50 ${(0.5 - f) * 220}-66" fill="none" stroke="var(--papier)" stroke-width="3" opacity=".6"/>`).join("")
     + `<rect class="k3" x="${x + 10}" y="${YP - 80}" width="200" height="14" fill="var(--g-drewno2)"/><path class="k" d="M${x + 24} ${YP - 66}l-14 66M${x + 196} ${YP - 66}l14 66M${x + 60} ${YP - 66}l30 66M${x + 160} ${YP - 66}l-30 66" stroke-width="4"/>`
     + [0, 1, 2, 3].map((k) => `<rect class="k1" x="${x + 24 + k * 44}" y="${YP - 110 - (k % 2) * 8}" width="36" height="${30 + (k % 2) * 8}" fill="${R.KOL[(k + i) % 4]}"/>`).join("")
@@ -22,10 +22,10 @@ export default function (R) {
       return s;
     },
     punkty: [
-      { x: 44, y: 150, w: 790, h: 290, et: "Okazje", stan: "!", opisStanu: "ktoś przebił Waszą ofertę", teczka: { tytul: "Ogłoszenia innych drużyn", okruszek: "stragany", wstep: "Licytacja jest jawna i trwa cały tydzień. Kolejna oferta musi przebić prowadzącą o co najmniej 3%. Wygrywa najwyższa przy zamknięciu tygodnia.",
+      { x: 44, y: 150, w: 790, h: 290, et: "Okazje", stan: "!", opisStanu: "ktoś przebił Waszą ofertę", teczka: { tytul: "Ogłoszenia innych drużyn", okruszek: "stragany", wstep: "Licytacja jest jawna i trwa cały tydzień. Kolejna oferta musi przebić prowadzącą o minimalny skok z zasad licytacji. Wygrywa najwyższa przy zamknięciu tygodnia.",
         pola: S.map(([kto, co, od, stan]) => [`${kto}: ${co}`, od, stan]).concat([["Twoja oferta", "kwota"]]), decyzje: ["handel_licytuj"], ekran: "handel", funkcja: "handel" } },
-      { x: 854, y: 150, w: 232, h: 290, et: "Twój stragan", teczka: { tytul: "Wystaw towar albo sprzęt", okruszek: "własny stragan", wstep: "Najwyżej 5 ogłoszeń w tygodniu. Cena wywoławcza od 50% do 200% wartości. Licytacja w następnym tygodniu.", pola: [["Co", "Napój ★★ ▾"], ["Ile opakowań", "2"], ["Cena wywoławcza", "60 zł"]], decyzje: ["handel_wystaw"], ekran: "handel", funkcja: "handel" } },
-      { x: 1094, y: 190, w: 112, h: 150, et: "Zakończone", gdzie: "prawy-brzeg", teczka: { tytul: "Zakończone transakcje", okruszek: "tablica", wstep: "Co kto kupił i za ile. Obie strony dostały fakturę.", pola: [["Tydzień 6: Pita mrożona ★ × 2", "sprzedano za 71 zł"]], ekran: "handel (historia)", funkcja: "handel" } },
+      { x: 854, y: 150, w: 232, h: 290, et: "Twój stragan", teczka: { tytul: "Wystaw towar albo sprzęt", okruszek: "własny stragan", wstep: "Liczba ogłoszeń i widełki ceny wywoławczej wynikają z zasad bazaru. Licytacja w następnym tygodniu.", pola: [["Co", "Napój ★★ ▾"], ["Ile opakowań", "2"], ["Cena wywoławcza", "wpisz ▾"]], decyzje: ["handel_wystaw"], ekran: "handel", funkcja: "handel" } },
+      { x: 1094, y: 190, w: 112, h: 150, et: "Zakończone", gdzie: "prawy-brzeg", teczka: { tytul: "Zakończone transakcje", okruszek: "tablica", wstep: "Co kto kupił i za ile. Obie strony dostały fakturę.", pola: [["Tydzień 6: Pita mrożona ★ × 2", "sprzedano"]], ekran: "handel (historia)", funkcja: "handel" } },
     ],
     osoby: [{ x: 620, stopy: 606, s: 0.86, imie: "Licytator", tekst: "Kto da więcej? Nadwyżka u jednych to okazja dla drugich.", powitanie: true }],
   };

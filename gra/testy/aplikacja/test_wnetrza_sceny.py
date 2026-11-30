@@ -62,7 +62,11 @@ def test_sceny_nie_maja_kolorow_na_sztywno_ani_globalnych():
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="brak Node.js")
 def test_punkty_scen_prowadza_do_istniejacych_ekranow():
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as korzen:
+        tmp = str(Path(korzen) / "sceny")
+        Path(tmp).mkdir()
+        (Path(korzen) / "package.json").write_text('{"type":"module"}', encoding="utf-8")
+        shutil.copy(SCENY.parent / "cennik.js", Path(korzen) / "cennik.js")
         for plik in SCENY.glob("*.js"):
             (Path(tmp) / f"{plik.stem}.mjs").write_text(plik.read_text(encoding="utf-8"), encoding="utf-8")
         wyjscie = subprocess.run(["node", str(Path(__file__).with_name("wnetrza_punkty.mjs")), tmp],
@@ -126,7 +130,11 @@ def test_park_handlowy_prowadzi_do_hali_sprzetu_a_kebab_nie_do_parku():
 
 
 def _punkty_scen():
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as korzen:
+        tmp = str(Path(korzen) / "sceny")
+        Path(tmp).mkdir()
+        (Path(korzen) / "package.json").write_text('{"type":"module"}', encoding="utf-8")
+        shutil.copy(SCENY.parent / "cennik.js", Path(korzen) / "cennik.js")
         for plik in SCENY.glob("*.js"):
             (Path(tmp) / f"{plik.stem}.mjs").write_text(plik.read_text(encoding="utf-8"), encoding="utf-8")
         wyjscie = subprocess.run(["node", str(Path(__file__).with_name("wnetrza_punkty.mjs")), tmp],

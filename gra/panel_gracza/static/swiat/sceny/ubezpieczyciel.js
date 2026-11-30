@@ -2,6 +2,7 @@
 // TYTUL: TUW „Pod Koziołkiem” (parasol nad ladą, szafa na polisy) | Urzędy
 // KOLEJNOSC: 73
 // Polisy (decyzja `polisy`, funkcja urzedy; od tygodnia 4). Znak firmy: wielki parasol.
+import { polisa, polisyFirmy } from "../cennik.js";
 export default function (R) {
   const YP = 390;
   return {
@@ -9,7 +10,7 @@ export default function (R) {
     rysuj: (R) => {
       let s = R.sciana("color-mix(in srgb, var(--akcent-2) 14%, var(--g-sciana))") + Array.from({ length: 31 }, (_, i) => `<path d="M${i * 40 + 10} 0v290" stroke="var(--akcent-2)" opacity=".12" stroke-width="6" class="efekt"/>`).join("") + R.boazeria(290, YP) + R.podloga("parkiet", YP, "var(--g-podloga)");
       // tablica polis
-      s += R.literki(50, 60, 320, 200, "POLISY", [["NA LOKAL", "300 ZŁ/MIES."], ["NA SPRZĘT", "OD 400 ZŁ"], ["OC FIRMY", "60 ZŁ/MIES."], ["", ""], ["OCHRONA OD NAST. TYG.", ""]], 14.5);
+      s += R.literki(50, 60, 320, 200, "POLISY", [["NA LOKAL", "POKRYWA " + (polisa(R, "lokal")?.pokrycie ?? "–")], ["NA SPRZĘT", "POKRYWA " + (polisa(R, "sprzet")?.pokrycie ?? "–")], ["OC FIRMY", "POKRYWA " + (polisa(R, "oc")?.pokrycie ?? "–")], ["", ""], ["OCHRONA OD NAST. TYG.", ""]], 14.5);
       // parasol nad ladą
       s += `<path class="k3" d="M420 200q200-190 400 0q-50-24-100 0q-50-24-100 0q-50-24-100 0q-50-24-100 0z" fill="var(--akcent-2)"/><path class="k" d="M620 30v170" stroke-width="5"/><path d="M520 200q40-110 100-150M720 200q-40-110-100-150" fill="none" stroke="var(--papier)" stroke-width="3" opacity=".7"/>` + R.t(620, 186, "TUW „POD KOZIOŁKIEM”", 15, { fill: "var(--papier)", ls: 1.2, w: 300 });
       s += R.osobaZa("bywalec-dulska", 620, 334, 462, 1.0, "dobra") + R.lada(440, 330, 360, 110, { front: "var(--g-drewno)" }) + `<path class="k" d="M480 330q0-22 16-22t16 22z" fill="var(--uwaga)"/><circle class="k1" cx="496" cy="304" r="4" fill="var(--uwaga)"/>` + R.papiery(700, 330, 4) + R.stemple(560, 330);
@@ -21,11 +22,11 @@ export default function (R) {
       s += [300, 420].map((x) => `<path class="k" d="M${x} 600v-60q0-16 16-16h60q16 0 16 16v60z" fill="var(--akcent)"/><rect class="k" x="${x - 12}" y="556" width="20" height="44" rx="7" fill="var(--akcent)"/><rect class="k" x="${x + 84}" y="556" width="20" height="44" rx="7" fill="var(--akcent)"/>`).join("") + R.fikus(150, 600, 1.0) + R.osoba("bywalec-rzecki", 860, 606, 0.84, "zwykla");
       return s;
     },
-    punkty: [
-      { x: 430, y: 240, w: 380, h: 206, et: "Kup polisę", stan: "!", opisStanu: "lokal nie ma żadnej polisy", teczka: { tytul: "Polisy lokalu", okruszek: "lada agentki", wstep: "Trzy polisy. Składka liczona za miesiąc, płatna co tydzień. Polisa chroni od następnego tygodnia; ubezpieczyciel oddaje część szkody ponad franszyzę.",
-        pola: [["Polisa na lokal: mury, szyby, instalacje", "nie ▾", "300 zł mies. za lokal · pokrywa 90% ponad 300 zł"], ["Polisa na sprzęt: kradzież, przepięcia, zalanie", "tak ▾", "400 zł mies. + 0,2% wartości sprzętu · pokrywa 85% ponad 200 zł"], ["OC działalności: szkody wyrządzone innym", "nie ▾", "60 zł mies. · pokrywa całość ponad 100 zł"]], decyzje: ["polisy"], ekran: "ubezpieczenia", funkcja: "urzedy" } },
+    punkty: () => [
+      { x: 430, y: 240, w: 380, h: 206, et: "Kup polisę", stan: polisyFirmy(R)?.posiadane.length ? "" : "!", opisStanu: "firma nie ma żadnej polisy", teczka: { tytul: "Polisy lokalu", okruszek: "lada agentki", wstep: "Trzy polisy. Składka zależy od liczby lokali i wartości sprzętu, płatna co tydzień. Polisa chroni od następnego tygodnia; ubezpieczyciel oddaje część szkody ponad franszyzę.",
+        pola: [["Polisa na lokal: mury, szyby, instalacje", "nie ▾", (polisa(R, "lokal")?.opis ?? "–")], ["Polisa na sprzęt: kradzież, przepięcia, zalanie", "tak ▾", (polisa(R, "sprzet")?.opis ?? "–")], ["OC działalności: szkody wyrządzone innym", "nie ▾", (polisa(R, "oc")?.opis ?? "–")]], decyzje: ["polisy"], ekran: "ubezpieczenia", funkcja: "urzedy" } },
       { x: 44, y: 54, w: 332, h: 212, et: "Co grozi", teczka: { tytul: "Awarie i wypadki: ile kosztują bez polisy", okruszek: "tablica", wstep: "Zdarzenia losowe z ostatnich tygodni w mieście i ich koszt.", pola: [["Awaria rożna (tydz. 5, Rożen Express)", "naprawa bez polisy: cała kwota"], ["Zalanie lokalu (tydz. 4)", "lokal zamknięty 2 dni"]], ekran: "ubezpieczenia (informacja)", funkcja: "urzedy" } },
-      { x: 894, y: 124, w: 202, h: 272, et: "Twoje polisy", teczka: { tytul: "Polisy i wypłaty odszkodowań", okruszek: "szafa pancerna", wstep: "Co masz wykupione i co ubezpieczyciel już wypłacił.", pola: [["Awaria sprzętu", "aktywna od tyg. 4"], ["Wypłata: awaria frytownicy", "▲ 1 200 zł"]], ekran: "ubezpieczenia (historia)", funkcja: "urzedy" } },
+      { x: 894, y: 124, w: 202, h: 272, et: "Twoje polisy", teczka: { tytul: "Polisy i wypłaty odszkodowań", okruszek: "szafa pancerna", wstep: "Co masz wykupione i co ubezpieczyciel już wypłacił.", pola: [...(polisyFirmy(R)?.posiadane || []).map(([r, od]) => [polisa(R, r)?.nazwa ?? r, `aktywna od tyg. ${od}`]), ["Wypłacone odszkodowania razem", polisyFirmy(R)?.wyplaty ?? "–"]], ekran: "ubezpieczenia (historia)", funkcja: "urzedy" } },
     ],
     osoby: [{ x: 620, stopy: 462, s: 1.0, h: 120, imie: "Agentka", tekst: "Nieszczęścia chodzą po lokalach. Lepiej, żeby wtedy płacił ktoś inny.", powitanie: true }],
   };

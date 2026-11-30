@@ -1,7 +1,7 @@
 // Scena wnętrza „makro” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/makro.md.
 // TYTUL: Makro (hurtownia: regały paletowe, wózek widłowy, rampa) | Zaopatrzenie
 // KOLEJNOSC: 50
-// Hurt cash & carry: pełny asortyment ★–★★★, dowóz pon. i czw., 79 zł (darmowy od 1000 zł). Dane: dane/dostawcy.yaml → Makro.
+// Hurt cash & carry: pełny asortyment ★–★★★, dowóz pon. i czw., koszt i próg darmowego dowozu w danych. Dane: dane/dostawcy.yaml → Makro.
 export default function (R) {
   const ID = "makro", YP = 430;
   return {

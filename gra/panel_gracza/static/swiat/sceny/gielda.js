@@ -3,7 +3,7 @@
 // KOLEJNOSC: 12
 // Decyzja szefa 6: giełda to osobny budynek (żeton `gielda`). Funkcja `gielda`: prywatne pieniądze właściciela; w silniku jeszcze bez decyzji.
 export default function (R) {
-  const SPOLKI = [["KOZIOŁ SA", "41,20", "▲", "+2,1%"], ["BYSTRZYCA", "17,85", "▼", "−0,8%"], ["CEBULARZ", "9,40", "▲", "+5,6%"], ["TROLEJBUS", "63,00", "=", "0,0%"], ["WĄWÓZ", "22,15", "▼", "−3,2%"], ["OBLIGACJE 26 TYG.", "100,00", "=", "3,0%"]];
+  const SPOLKI = [["KOZIOŁ SA", "41,20", "▲", "–"], ["BYSTRZYCA", "17,85", "▼", "–"], ["CEBULARZ", "9,40", "▲", "–"], ["TROLEJBUS", "63,00", "=", "–"], ["WĄWÓZ", "22,15", "▼", "–"], ["OBLIGACJE 26 TYG.", "100,00", "=", "–"]];
   return {
     id: "gielda", tytul: "Parkiet „Byk i Koziołek”", adres: "Krakowskie Przedmieście, osobno od pierzei bankowej", opis: "Sala giełdy: tablica kursów ze strzałkami, pulpit maklera z telefonami, dalekopis z taśmą, dzwon i rzeźby byka i koziołka.",
     rysuj: (R) => {
@@ -26,8 +26,8 @@ export default function (R) {
     },
     punkty: [
       { x: 294, y: 34, w: 632, h: 242, et: "Notowania", gdzie: "gora", teczka: { tytul: "Notowania", okruszek: "tablica kursów", wstep: "Kursy zmieniają się co tydzień. Strzałka i procent pokazują zmianę od poprzedniego tygodnia.", pola: SPOLKI.map(([a, b, c, d]) => [a, `${b} zł ${c}`, d]), ekran: "gielda", funkcja: "gielda" } },
-      { x: 424, y: 290, w: 372, h: 236, et: "Kup albo sprzedaj", teczka: { tytul: "Zlecenie u maklera", okruszek: "pulpit maklera", zakladki: ["Kup", "Sprzedaj", "Twoje akcje"], wstep: "Inwestujesz <b>prywatne</b> pieniądze właściciela, nie kasę firmy. Prowizja maklera od każdego zlecenia.", pola: [["Spółka", "CEBULARZ ▾"], ["Liczba akcji", "100"], ["Wartość zlecenia", "940 zł", "w portfelu właściciela: 3 200 zł"]], ekran: "gielda", funkcja: "gielda (w silniku jeszcze bez klucza decyzji: DECYZJE.gielda = ())" } },
-      { x: 174, y: 256, w: 202, h: 280, et: "Portfel właściciela", gdzie: "dol", odsyla: { kto: "Kasjerka", tekst: "Wypłatę z firmy na prywatny rachunek robi się w kebabie, w szufladzie biurka. Tu tylko pokazuję saldo.", stan: "Portfel właściciela: 3 200 zł", miejsce: "Mój kebab" } },
+      { x: 424, y: 290, w: 372, h: 236, et: "Kup albo sprzedaj", teczka: { tytul: "Zlecenie u maklera", okruszek: "pulpit maklera", zakladki: ["Kup", "Sprzedaj", "Twoje akcje"], wstep: "Inwestujesz <b>prywatne</b> pieniądze właściciela, nie kasę firmy. Prowizja maklera od każdego zlecenia.", pola: [["Spółka", "CEBULARZ ▾"], ["Liczba akcji", "100"], ["Wartość zlecenia", "wpisz ▾", "w portfelu właściciela"]], ekran: "gielda", funkcja: "gielda (w silniku jeszcze bez klucza decyzji: DECYZJE.gielda = ())" } },
+      { x: 174, y: 256, w: 202, h: 280, et: "Portfel właściciela", gdzie: "dol", odsyla: { kto: "Kasjerka", tekst: "Wypłatę z firmy na prywatny rachunek robi się w kebabie, w szufladzie biurka. Tu tylko pokazuję saldo.", stan: "Portfel właściciela", miejsce: "Mój kebab" } },
       { x: 870, y: 400, w: 150, h: 200, et: "Wiadomości", gdzie: "gora", teczka: { tytul: "Depesze z rynku", okruszek: "dalekopis", wstep: "Krótkie wiadomości, które mogą ruszyć kursami w następnym tygodniu.", pola: [["„Cebularz” otwiera drugą piekarnię", "▲"], ["Remont torowiska: „Trolejbus” ostrzega przed stratą", "▼"]], ekran: "gielda (wiadomości)", funkcja: "gielda" } },
     ],
     osoby: [{ x: 610, stopy: 548, s: 1.1, h: 120, imie: "Makler", tekst: "Byk rośnie, niedźwiedzia nie mamy, jest koziołek. Co kupujemy za prywatne?", powitanie: true }],

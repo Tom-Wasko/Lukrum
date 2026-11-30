@@ -1,7 +1,8 @@
 // Scena wnętrza „piekarnia” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/piekarnia.md.
 // TYTUL: Piekarnia Koziołek (piec, wózek z blachami, lada z koszami) | Zaopatrzenie
 // KOLEJNOSC: 58
-// Piekarnia na Starym Mieście: bułki, tortille, pita ★–★★★, dowóz codziennie rano (15 zł, darmowy od 150 zł), osobna ilość na każdy dzień.
+// Piekarnia na Starym Mieście: bułki, tortille, pita ★–★★★, dowóz codziennie rano (koszt i próg darmowego dowozu w danych), osobna ilość na każdy dzień.
+import { cenaDostawcy, cenaNapis } from "../cennik.js";
 export default function (R) {
   const ID = "piekarnia", YP = 400;
   const bochenki = (x, y, n, kol = "var(--g-skora2)") => Array.from({ length: n }, (_, i) => `<ellipse class="k1" cx="${x + i * 34}" cy="${y}" rx="15" ry="9" fill="${kol}"/>`).join("");
@@ -29,7 +30,7 @@ export default function (R) {
       { x: 612, y: 240, w: 396, h: 216, et: "Pieczywo", teczka: R.zamow(ID, "Pieczywo", "lada") },
       { x: 616, y: 110, w: 376, h: 104, et: "Ile na który dzień", gdzie: "dol", teczka: R.dowoz(ID, "kalendarz dostaw") },
       { x: 70, y: 440, w: 150, h: 156, et: "Koszyk tygodnia", gdzie: "gora", teczka: R.koszyk(ID, "skrzynki dowozowe") },
-      { x: 34, y: 84, w: 312, h: 320, et: "Jakość wypieku", teczka: { tytul: "Jakość pieczywa", okruszek: "piec", wstep: "Trzy jakości tego samego pieczywa. Lepsza bułka podnosi ocenę dania, tańsza obniża koszt. Jakość wybierasz przy zamawianiu pieczywa na ladzie.", pola: [["Bułka ★", "35,97 zł"], ["Bułka ★★", "42,32 zł"], ["Bułka ★★★", "55,86 zł"]], ekran: "–" } },
+      { x: 34, y: 84, w: 312, h: 320, et: "Jakość wypieku", teczka: { tytul: "Jakość pieczywa", okruszek: "piec", wstep: "Trzy jakości tego samego pieczywa. Lepsza bułka podnosi ocenę dania, tańsza obniża koszt. Jakość wybierasz przy zamawianiu pieczywa na ladzie.", pola: [1, 2, 3].map((q) => [`Bułka ${"★".repeat(q)}`, `${cenaNapis(cenaDostawcy(R, "Piekarnia Koziołek", "Bułka", q))} zł`]), ekran: "–" } },
     ],
     osoby: [{ x: 800, stopy: 470, s: 1.05, h: 130, imie: "Piekarz", tekst: "Wstaję o trzeciej, dowożę o wpół do szóstej. Proszę tylko powiedzieć, ile na który dzień.", powitanie: true }],
   };

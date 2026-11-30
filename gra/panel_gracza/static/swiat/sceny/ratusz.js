@@ -2,6 +2,7 @@
 // TYTUL: Urzędy przy Szeligowskiego (sala okienek w stylu PRL) | Urzędy
 // KOLEJNOSC: 70
 // Jedyna scena z okienkami (krytyka U1–U4): niska lada, postacie od pasa, tabliczki instytucji, numerki, tablica z literkami.
+import { podatkiFirmy } from "../cennik.js";
 export default function (R) {
   const YP = 400, OK = [
     { x: 130, nazwa: "Urząd miasta", postac: "gosc-sasiadka" }, { x: 470, nazwa: "Skarbowy: VAT", postac: "sprzedawca" }, { x: 810, nazwa: "Skarbowy: PIT", postac: "obsluga-kasjerka" }];
@@ -19,10 +20,10 @@ export default function (R) {
       s += R.krzeslaRzad(980, 598, 3) + R.doniczka(70, 596, 1.1);
       return s;
     },
-    punkty: [
+    punkty: () => [
       { x: 120, y: 140, w: 280, h: 286, et: "Sprawy lokalu", teczka: { tytul: "Urząd miasta", okruszek: "okienko 1", wstep: "Rejestracja lokalu, odbiory i zezwolenia.", pola: [["Lokal przy Narutowicza: odbiór", "✓ odebrany"], ["Zezwolenie na ogródek", "złóż wniosek"]], ekran: "urzad", funkcja: "urzedy" } },
-      { x: 460, y: 140, w: 280, h: 286, et: "VAT", stan: "!", opisStanu: "termin deklaracji w tym tygodniu", teczka: { tytul: "Deklaracja VAT", okruszek: "okienko 2", wstep: "Podatek należny ze sprzedaży minus naliczony z zakupów. Składasz, gdy księgujesz samodzielnie.", pola: [["VAT należny", "740 zł"], ["VAT naliczony", "512 zł"], ["Do zapłaty", "228 zł"]], decyzje: ["ksiegowosc"], ekran: "vat", funkcja: "ksiegowosc" } },
-      { x: 800, y: 140, w: 280, h: 286, et: "Podatek dochodowy", teczka: { tytul: "Forma opodatkowania i zaliczki", okruszek: "okienko 3", wstep: "Zaliczka na podatek dochodowy i składka zdrowotna właściciela.", pola: [["Forma opodatkowania", "skala ▾"], ["Zaliczka za poprzedni tydzień", "310 zł"]], decyzje: ["ksiegowosc"], ekran: "podatki", funkcja: "ksiegowosc" } },
+      { x: 460, y: 140, w: 280, h: 286, et: "VAT", stan: "!", opisStanu: "termin deklaracji w tym tygodniu", teczka: { tytul: "Deklaracja VAT", okruszek: "okienko 2", wstep: "Podatek należny ze sprzedaży minus naliczony z zakupów. Składasz, gdy księgujesz samodzielnie.", pola: [["VAT należny", "z faktur sprzedaży"], ["VAT naliczony", "z faktur zakupu"], ["Nadwyżka VAT z poprzednich tygodni", podatkiFirmy(R)?.nadwyzkaVat ?? "–"]], decyzje: ["ksiegowosc"], ekran: "vat", funkcja: "ksiegowosc" } },
+      { x: 800, y: 140, w: 280, h: 286, et: "Podatek dochodowy", teczka: { tytul: "Forma opodatkowania i zaliczki", okruszek: "okienko 3", wstep: "Zaliczka na podatek dochodowy i składka zdrowotna właściciela.", pola: [["Forma opodatkowania", "skala ▾"], ["Zaliczki zapłacone od początku roku", podatkiFirmy(R)?.zaplacone ?? "–"]], decyzje: ["ksiegowosc"], ekran: "podatki", funkcja: "ksiegowosc" } },
       { x: 1096, y: 250, w: 110, h: 150, et: "Higiena", gdzie: "prawy-brzeg", odsyla: { kto: "Urzędniczka", tekst: "Higiena i kontrole to nie u nas. Sanepid jest przy Uniwersyteckiej.", miejsce: "Sanepid" } },
     ],
     osoby: [{ x: 260, stopy: 452, s: 1.0, h: 120, imie: "Urzędniczka", tekst: "Numerek proszę. Bez numerka nie ma sprawy, z numerkiem też trzeba poczekać.", powitanie: true, strona: "prawo" }],

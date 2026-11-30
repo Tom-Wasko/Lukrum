@@ -3,24 +3,25 @@
 // KOLEJNOSC: 30
 // Klatka schodowa starej kamienicy: dwa biura na parterze, dwa na piętrze (galeria), schody pośrodku, spis lokatorów i skrzynki.
 // Dane: dane/mapa/biura.yaml (pakiety S/M/L brutto za miesiąc, OC, ryzyko błędu).
+import { biuro, mojeBiuro } from "../cennik.js";
 export default function (R) {
   const DOL = 548, PIETRO = 268;
   const BIURA = [
-    { id: "jks", nazwa: "J.K.Ś.", pod: "pakiet S 390 zł · OC", x: 90, pietro: 0 },
-    { id: "scrooge", nazwa: "Scrooge", pod: "pakiet S 190 zł", x: 1000, pietro: 0 },
-    { id: "asteroida_328", nazwa: "Asteroida 328", pod: "pakiet S 470 zł · OC", x: 200, pietro: 1 },
-    { id: "jozef_k", nazwa: "Józef K.", pod: "pakiet S 250 zł", x: 890, pietro: 1 },
+    { id: "jks", nazwa: "J.K.Ś.", x: 90, pietro: 0 },
+    { id: "scrooge", nazwa: "Scrooge", x: 1000, pietro: 0 },
+    { id: "asteroida_328", nazwa: "Asteroida 328", x: 200, pietro: 1 },
+    { id: "jozef_k", nazwa: "Józef K.", x: 890, pietro: 1 },
   ];
   const dy = (b) => (b.pietro ? PIETRO : DOL) - 190;
   function wejscie(b) {
-    const y = dy(b), cx = b.x + 65; let s = R.drzwi(b.x, y, 130, 190, { typ: b.id === "jozef_k" ? "matowa" : "drewno", kolor: b.id === "asteroida_328" ? "var(--g-tablica)" : b.id === "scrooge" ? "var(--g-metal2)" : undefined });
-    s += b.id === "jozef_k" ? `<rect class="k" x="${cx - 80}" y="${y - 54}" width="160" height="46" rx="3" fill="var(--g-biel)"/>` + R.t(cx, y - 33, "K.", 16, { fill: "var(--g-czern)", f: "gruby" }) + R.t(cx, y - 15, b.pod, 13, { fill: "var(--g-czern)", f: "tekst", w: 150 })
-      : R.tabliczka(cx, y - 54, 170, b.nazwa, b.pod);
+    const y = dy(b), cx = b.x + 65, pod = biuro(R, b.id)?.pod ?? "–"; let s = R.drzwi(b.x, y, 130, 190, { typ: b.id === "jozef_k" ? "matowa" : "drewno", kolor: b.id === "asteroida_328" ? "var(--g-tablica)" : b.id === "scrooge" ? "var(--g-metal2)" : undefined });
+    s += b.id === "jozef_k" ? `<rect class="k" x="${cx - 80}" y="${y - 54}" width="160" height="46" rx="3" fill="var(--g-biel)"/>` + R.t(cx, y - 33, "K.", 16, { fill: "var(--g-czern)", f: "gruby" }) + R.t(cx, y - 15, pod, 13, { fill: "var(--g-czern)", f: "tekst", w: 150 })
+      : R.tabliczka(cx, y - 54, 170, b.nazwa, pod);
     if (b.id === "scrooge") s += [0, 1, 2].map((i) => `<rect class="k1" x="${b.x + 104}" y="${y + 60 + i * 26}" width="18" height="12" fill="var(--g-metal)"/>`).join("") + R.kartka(b.x + 22, y + 40, 72, 44, ["W ŚWIĘTA", "nieczynne"], 3, 11);
     if (b.id === "asteroida_328") s += [[20, 30], [70, 22], [100, 60], [40, 78], [86, 100]].map(([a, c]) => `<path d="M${b.x + a} ${y + c}l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="var(--uwaga)"/>`).join("");
     if (b.id === "jks") s += R.kartka(b.x + 26, y + 34, 78, 30, ["A–Z"], -2, 13) + `<rect class="k1" x="${b.x + 10}" y="${y + 190 - 6}" width="110" height="6" fill="var(--g-rudy)"/>`;
     if (b.id === "jozef_k") s += R.krzeslo(b.x - 40, PIETRO, 0.8) + R.krzeslo(b.x - 84, PIETRO, 0.8) + R.kartka(b.x + 28, y + 110, 76, 44, ["WNIOSKI", "w 3 egz."], -3, 11);
-    if (b.moje) s += `<path class="k" d="M${cx + 86} ${y - 8}v-50"/><path class="k" d="M${cx + 86} ${y - 58}h92l-7 11 7 11h-92z" fill="var(--akcent)"/>` + R.t(cx + 128, y - 42, "TWOJE BIURO", 12, { fill: "var(--papier)", w: 76 });
+    if (mojeBiuro(R, b.id)) s += `<path class="k" d="M${cx + 86} ${y - 8}v-50"/><path class="k" d="M${cx + 86} ${y - 58}h92l-7 11 7 11h-92z" fill="var(--akcent)"/>` + R.t(cx + 128, y - 42, "TWOJE BIURO", 12, { fill: "var(--papier)", w: 76 });
     return s;
   }
   return {
@@ -42,10 +43,9 @@ export default function (R) {
       return s;
     },
     punkty: () => BIURA.map((b) => ({ x: b.x - 22, y: dy(b) - 62, w: 174, h: 254, et: "Wejdź", nazwa: `Biuro „${b.nazwa}”`, cichy: true, gdzie: "wewn", wejscie: `biuro_rachunkowe.html?f=${b.id}` }))
-      .concat([{ x: 240, y: DOL - 176, w: 180, h: 142, et: "Porównaj biura", gdzie: "gora", teczka: { tytul: "Spis lokatorów: porównanie biur", okruszek: "tablica w sieni", wstep: "Ceny brutto za miesiąc (pakiet M: 120 dokumentów). Zmiana biura kosztuje tydzień pakietu nowego biura.",
-        pola: [["J.K.Ś. ★ Twoje biuro: dokładne, z ubezpieczeniem OC", "690 zł", "dopłata 5,50 zł za dokument ponad limit; kadry do 4 osób w cenie; nie myli się"], ["Scrooge: najtańsze, w tygodniu ze świętem zamknięte", "360 zł", "dopłata 3,30 zł; pomyłka w 2 tygodniach na 100, mandat 200 zł płacisz Ty"],
-          ["Asteroida 328: bez limitu dokumentów, z OC", "790 zł", "żadnych dopłat za dokumenty; kadry do 6 osób w cenie; nie myli się"], ["Józef K.: tanie, ale zmiana pakietu trwa 2 tygodnie", "450 zł", "dopłata 4,30 zł; pomyłka w 4 tygodniach na 100, bez OC"]], ekran: "biuro (porównanie)" } },
-      { x: 814, y: DOL - 158, w: 170, h: 64, et: "Poczta z urzędu", stan: "!", opisStanu: "nowe pismo", gdzie: "gora", teczka: { tytul: "Skrzynka: pisma z urzędu", okruszek: "skrzynki na listy", wstep: "Pisma o błędach w deklaracjach i mandatach. Biuro z OC oddaje mandat w tym samym tygodniu.", pola: [["Tydzień 5: deklaracja VAT bez uwag", "✓"], ["Tydzień 4: pismo z urzędu skarbowego", "! mandat 200 zł", "oddany przez biuro z OC"]], ekran: "biuro (historia błędów)" } }]),
+      .concat([{ x: 240, y: DOL - 176, w: 180, h: 142, et: "Porównaj biura", gdzie: "gora", teczka: { tytul: "Spis lokatorów: porównanie biur", okruszek: "tablica w sieni", wstep: `Ceny brutto za miesiąc (pakiet M: ${biuro(R, BIURA[0].id)?.pakiet("M").dokumenty ?? "–"} dokumentów). Zmiana biura kosztuje tydzień pakietu nowego biura.`,
+        pola: BIURA.map((b) => { const d = biuro(R, b.id); return d ? [`${d.nazwa}${mojeBiuro(R, b.id) ? " ★ Twoje biuro" : ""}: ${d.wiersz}`, d.pakiet("M").cena, `${d.kadry}; ${d.ryzyko}`] : [b.nazwa, "–"]; }), ekran: "biuro (porównanie)" } },
+      { x: 814, y: DOL - 158, w: 170, h: 64, et: "Poczta z urzędu", stan: "!", opisStanu: "nowe pismo", gdzie: "gora", teczka: { tytul: "Skrzynka: pisma z urzędu", okruszek: "skrzynki na listy", wstep: "Pisma o błędach w deklaracjach i mandatach. Biuro z OC oddaje mandat w tym samym tygodniu.", pola: [["Tydzień 5: deklaracja VAT bez uwag", "✓"], ["Tydzień 4: pismo z urzędu skarbowego", `! mandat ${biuro(R, "jks")?.mandat ?? "–"}`, "oddany przez biuro z OC"]], ekran: "biuro (historia błędów)" } }]),
     osoby: [{ x: 700, stopy: 604, s: 0.68, imie: "Dozorczyni", tekst: "Do rachmistrzów? Porządni ludzie, tylko ten z piętra każe na wszystko czekać. Buty wytrzeć!", powitanie: true }],
   };
 }

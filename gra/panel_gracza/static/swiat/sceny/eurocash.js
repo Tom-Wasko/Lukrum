@@ -1,7 +1,7 @@
 // Scena wnętrza „eurocash” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/eurocash.md.
 // TYTUL: Eurocash (hurtownia: góra skrzynek z warzywami, wiadra sosów, biuro zamówień) | Zaopatrzenie
 // KOLEJNOSC: 52
-// Hurt: „najtańsze warzywa i sosy, bez dań wege”, dowóz pon., śr., pt., 89 zł (darmowy od 1200 zł). Dane: dane/dostawcy.yaml → Eurocash.
+// Hurt: „najtańsze warzywa i sosy, bez dań wege”, dowóz pon., śr., pt., koszt i próg darmowego dowozu w danych. Dane: dane/dostawcy.yaml → Eurocash.
 export default function (R) {
   const ID = "eurocash", YP = 420;
   const wiadro = (x, y, kol) => `<path class="k" d="M${x} ${y - 44}h44l-5 44h-34z" fill="${kol}"/><path class="k bez" d="M${x + 2} ${y - 44}q20-22 40 0"/><rect class="k1" x="${x + 10}" y="${y - 30}" width="24" height="14" fill="var(--g-biel)"/>`;
