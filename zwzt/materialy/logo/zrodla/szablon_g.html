@@ -1,0 +1,33 @@
+<title>Logo LUKRUM: wersja D, pięć czcionek</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: wersja D dopracowana: wolne L bez pola, zawijas wychodzi z końca litery i zwęża się pod polami
+   IDEA porównanie pięciu darmowych czcionek dla samego L; kolory zestaw 1
+   PICTURE karta na czcionkę: logo jasne i ciemne, mały znak w 3 rozmiarach
+   COLOUR zestaw 1; strona neutralna   TYPE Alfa Slab One (pola), Oswald, PT Sans; L to ścieżki z czcionek
+   LAYOUT jak wersja D */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 22px/1.2 Oswald,sans-serif;margin:0}
+.lead{color:var(--ink2);max-width:70ch;margin:8px 0 0}
+.z{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.rzad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pole{padding:22px 12px;display:grid;place-items:center}
+.pole svg{width:100%;max-width:440px;height:auto}
+.znaki{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px}
+.znaki svg{width:76px;height:76px}
+.o{padding:12px 18px 16px}.o p{margin:4px 0 0;color:var(--ink2)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<main class="band">
+ <h1>Logo LUKRUM: wersja D, pięć czcionek</h1>
+ <p class="lead">Wersja D bez pola za L: litera stoi wolno, a zawijas wychodzi z końca jej dolnej kreski, zwęża się pod polami i kończy przy złotej mecie. Kolory z zestawu 1. L pochodzi z pięciu darmowych czcionek, pola i reszta są wszędzie takie same. Mały znak: to samo czerwone L z zawijasem i złota kropka mety.</p>
+ @@KARTY@@
+</main>
