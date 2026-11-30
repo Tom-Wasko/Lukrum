@@ -1,11 +1,11 @@
 # Radio „Fala Koziołka”
 
 - **Stan:** w grze (19.11.2026, gałąź `radio-odtwarzacz`)
-- **Gdzie w grze:** ikona radia obok portfela (od 24.11.2026; wysuwany odbiornik) i ⚙ → Dźwięk; spis nagrań: strona `/nagrania-w-radiu`
+- **Gdzie w grze:** ikona radia między przyciskiem Legenda a portfelem (wysuwany odbiornik) i ⚙ → Dźwięk; spis nagrań: strona `/nagrania-w-radiu`
 
 ## Dla ucznia (do instrukcji)
-Obok portfela jest ikona radia; kliknięcie wysuwa retro odbiornik z pięcioma stacjami (zmienia się je na skali albo gałką strojenia): polskie pieśni i fortepian z płyt sprzed stu lat, wczesny jazz, muzyka
-klasyczna, „Lalka” Prusa czytana po kolei i sam szum eteru. Między płytami odzywa się prowadzący z krótkimi
+Przy dolnej krawędzi, obok portfela, jest ikona radia; kliknięcie wysuwa retro odbiornik z czterema stacjami. Stację łapie się gałką strojenia (przeciąganie, kółko myszy, strzałki) albo kliknięciem w jej nazwę na skali. Im bliżej fali stacji, tym czyściej gra, a między stacjami słychać sam szum. Stacje: polskie pieśni i fortepian z płyt sprzed stu lat, wczesny jazz, muzyka
+klasyczna i „Lalka” Prusa czytana po kolei. Między płytami odzywa się prowadzący z krótkimi
 przypomnieniami o grze. Radio gra tylko dla nastroju i nie zmienia wyniku. Włącza się je przyciskiem.
 
 ## Zasada działania
@@ -16,10 +16,10 @@ przypomnieniami o grze. Radio gra tylko dla nastroju i nie zmienia wyniku. Włą
 - Odbiornik (`static/pulpit/radio.js`):
   - stacje muzyczne grają w losowej kolejności;
   - słuchowisko gra po kolei i zapamiętuje miejsce w przeglądarce (localStorage);
-  - szum robi przeglądarka (Web Audio), a przy zmianie stacji słychać trzask;
+  - strojenie jest płynne po skali MHz (zapis `fala` w localStorage, pasmo w `dane/radio.yaml` → `strojenie`: czysto ±0,3 MHz, przenikanie do ±1 MHz); szum eteru robi przeglądarka (Web Audio) i słychać go tylko poza stacjami; stacji „szum” nie ma;
   - prowadzący to syntezator mowy przeglądarki z polskim głosem; co `co_ile` nagrań mówi wtrącenie i zapowiedź;
   - bez polskiego głosu tekst prowadzącego pokazuje się na ekraniku radia.
-- Odbiornik to własny rysunek (CSS): skala stacji, gałka strojenia, gałka głośności, włącznik, antena. Bez okna;
+- Odbiornik to własny rysunek (CSS): skala stacji ze wskazówką, dwa pokrętła (`role="slider"`, `aria-valuenow` i `aria-valuetext`),  włącznik, antena. Bez okna;
   Esc albo ponowny klik w ikonę go chowa, radio gra dalej. Wysunięcie bez ruchu przy `prefers-reduced-motion`.
 - Gdy radio gra, gwar tła cichnie (`lukrum.dzwiek.przycisz`), po wyłączeniu wraca.
 - Nic nie gra samo: radio rusza dopiero po kliknięciu ▶ Włącz albo stacji.
@@ -35,6 +35,7 @@ przypomnieniami o grze. Radio gra tylko dla nastroju i nie zmienia wyniku. Włą
 | Licencje dozwolone | domena publiczna, CC0, CC BY, CC BY-SA, LWS 1.3 | potwierdzone | `panel_gracza/radio.py` | decyzja szefa 19.11.2026 |
 | Wiek nagrań bez znaku PD | do 1925 r. | potwierdzone | `dane/radio.yaml` | decyzja szefa 19.11.2026; prawo USA i art. 89–98 pr. aut. |
 | Prowadzący co ile nagrań | 2 | założenie | `dane/radio.yaml` | do odsłuchu w grze testowej |
+| Strojenie: czysto / przenikanie / margines skali | ±0,3 / ±1 / 1 MHz | założenie | `dane/radio.yaml` | decyzja szefa 30.11.2026; do odsłuchu |
 | Limit paczki | 80 MB | założenie | `test_radio.py` | decyzja 19.11 (~67 MB) |
 
 Lista nagrań i podstawa prawna każdej pozycji: [radio – lista nagrań](../historia/serie/radio/lista-nagran.md).
