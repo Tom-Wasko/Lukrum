@@ -27,4 +27,25 @@
 - **Dokumenty:** OPIS_GRY, notatka funkcji; README tylko jeśli dochodzi nowe polecenie dla nauczyciela.
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
+**Zrobione (gałąź `worktree-podroz-05-filie2`, 4 commity):**
+- Waga losowania lokalu wypadku: `dane/zdarzenia/losowe.yaml: zasady.waga_lokalu` (stała 50 + 1,0 × sprzedaż lokalu
+  w poprzedniej rundzie, z `zrodlo`), schemat `WagaLokaluWypadku`, `awarie.lokal_wypadku(dane, f, runda, ziarno)`,
+  ruch zapisuje `Firma.ruch_lokali` (w `runda.py`). Brak danych któregoś lokalu → równo; jeden lokal → bez losowania.
+- `manage.py gra_pokazowa --filia [RUNDA]`: drużyna dostaje drugi lokal (najtańszy wolny najem); bez `--ziarno` ziarno 8
+  (wypadek w filii w rundzie 14: `--filia --do-rundy 14`). Zwykła gra pokazowa bez zmian.
+- Zrzuty (bar jasny, pewex ciemny; tablica z „Wypadek w lokalu: Lokal przy Wyścigowej”):
+  `C:/Users/PC/Pulpit/lukrum/_robocze/05-filie2/tablica-bar-jasny.png`, `tablica-pewex-ciemny.png`.
+- Dokumenty: OPIS_GRY, notatka `Wydarzenia-w-filiach.md`. README bez zmian (polecenie nie dla nauczyciela).
+
+**Dowody:**
+- `pytest testy/swiat/test_awarie.py` → 9 passed (nowy `test_wypadek_czesciej_w_lokalu_z_duzym_ruchem`, 400 ziaren, znacznik `dane_gry`).
+- `balans.symuluj 12 sredni 7` przed i po: różni się tylko czas; średnia gotówka 63448 w obu.
+- Pełne testy: `1086 passed in 433.58s`. `ruff check .` → All checks passed. `silnik.dane sprawdz` → Dane w porządku.
+- `node --check`: nie dotyczy, JS bez zmian.
+
+**Uwagi:** poza briefem ruszyłem `silnik/model.py` (pole `ruch_lokali`), `silnik/runda.py` (1 linia), `silnik/schematy.py`
+(schemat wagi). Testy mechanik czytają dane zamrożone, więc test wagi ma znacznik `dane_gry`. Ziarno 8 sprawdzone na
+danych gry; po zmianie mapy/balansu może wymagać ponownego doboru.
+
+## Propozycje
+- Ważyć ruchem lokalu także inne skutki (np. kontrola sanepidu).

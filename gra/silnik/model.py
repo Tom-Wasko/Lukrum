@@ -430,6 +430,7 @@ class Firma(Model):
     polisy: dict[str, int] = Field(default_factory=dict)    # polisy ubezpieczyciela: rodzaj → runda początku ochrony
     higiena: str | None = None    # poziom higieny lokali (silnik/ksiegowosc/urzad.py); None – domyślny z danych
     odbiory: dict[str, int] = Field(default_factory=dict)   # lokal → runda odbioru przez sanepid
+    ruch_lokali: dict[int, dict[str, int]] = Field(default_factory=dict)   # runda → lokal → sprzedaż (porcje); waga wypadku
     portfel_gr: int | None = None   # prywatny portfel właściciela (silnik/pieniadze/wlasciciel.py); None – oszczędności z danych
     zaproszenia: list[int] = Field(default_factory=list)    # rundy z otwartym klubem (silnik/pieniadze/kasyno.py)
     ogloszenia: list[Ogloszenie] = Field(default_factory=list)   # na giełdzie handlu (silnik/rynek/handel.py)

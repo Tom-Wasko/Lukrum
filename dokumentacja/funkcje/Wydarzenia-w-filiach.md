@@ -10,15 +10,17 @@ lokale pracują jak zwykle. Gdy macie jeden lokal, nic się nie zmienia i nazwy 
 
 ## Zasada działania
 - Wypadek losuje lokal spośród działających lokali drużyny (`silnik/swiat/awarie.py: lokal_wypadku`, osobny strumień,
-  więc samo losowanie wypadku się nie zmienia). Ciąg dalszy historii zostaje w tym samym lokalu.
+  więc samo losowanie wypadku się nie zmienia). Waga lokalu = stała 50 + sprzedaż lokalu (porcje) w poprzedniej rundzie;
+  lokal z większym ruchem trafia się częściej. Brak danych któregoś lokalu (runda 1, nowy lokal) – losowanie równe. Ciąg dalszy historii zostaje w tym samym lokalu.
 - Skutek „popyt” z wypadku mnoży popyt tylko tego lokalu (`Efekt.lokal`, `zdarzenia.mnozniki_lokali`). Szkoda trafia
   do księgi z nazwą lokalu (gdy lokali jest kilka). Polisy chronią jak dotąd całą firmę.
 - Wydarzenia w parkach i bank żywności nadal dotyczą całej firmy.
 - Jeden lokal: wyniki identyczne jak przed zmianą (pomiar botów `balans.symuluj 12 sredni 7`).
 
 ## Liczby i źródła
-Brak nowych liczb gry; używa istniejących danych wypadków (`dane/zdarzenia/losowe.yaml`).
-Lokal losowany równo (bez ważenia ruchem lokalu). To uproszczenie do decyzji szefa.
+`dane/zdarzenia/losowe.yaml: zasady.waga_lokalu` (stała 50 porcji, mnożnik 1,0 – założenie autora z uzasadnieniem w polu
+`zrodlo`). Ruch lokalu zapisuje `Firma.ruch_lokali` (runda → lokal → sprzedaż).
+Gra testowa z filią: `manage.py gra_pokazowa --filia --do-rundy 14` (wypadek w filii w rundzie 14).
 
 ## Czego uczy (do planu zajęć)
 - pojęcia: ryzyko skupione w jednym punkcie, dywersyfikacja (więcej lokali rozkłada ryzyko, ale mnoży koszty),

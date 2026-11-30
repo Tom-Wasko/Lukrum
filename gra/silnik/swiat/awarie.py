@@ -76,13 +76,26 @@ def startuje(dane: Dane, f: Firma, runda: int, ziarno) -> str | None:
     return kandydaci[int(los.integers(len(kandydaci)))]
 
 
-def lokal_wypadku(f: Firma, runda: int, ziarno) -> str | None:
+def lokal_wypadku(dane: Dane, f: Firma, runda: int, ziarno) -> str | None:
     """Lokal, w którym zaczyna się wypadek tej rundy: losowany spośród działających lokali (strumień „wypadki”
-    osobny od losowania samego wypadku); przy jednym lokalu – ten lokal, bez losowania."""
+    osobny od losowania samego wypadku), z wagą rosnącą z ruchem lokalu w poprzedniej rundzie
+    (`zasady.waga_lokalu`, `Firma.ruch_lokali`); brak danych któregoś lokalu – losowanie równe;
+    przy jednym lokalu – ten lokal, bez losowania."""
     dzialajace = [lok.id for lok in f.lokale if lok.dziala_od <= runda]
     if len(dzialajace) <= 1:
         return dzialajace[0] if dzialajace else None
-    return dzialajace[int(strumien(ziarno, runda, "wypadki", f.nazwa, "lokal").integers(len(dzialajace)))]
+    los = strumien(ziarno, runda, "wypadki", f.nazwa, "lokal")
+    ruch = f.ruch_lokali.get(runda - 1) or {}
+    w = zasady(dane).get("waga_lokalu")
+    if not w or any(lok not in ruch for lok in dzialajace):
+        return dzialajace[int(los.integers(len(dzialajace)))]
+    wagi = [w["stala"] + w["mnoznik"] * ruch[lok] for lok in dzialajace]
+    prog = los.random() * sum(wagi)
+    for lok, x in zip(dzialajace, wagi):
+        prog -= x
+        if prog < 0:
+            return lok
+    return dzialajace[-1]
 
 
 def skladka(dane: Dane, f: Firma, rodzaj: str) -> float:

@@ -348,6 +348,7 @@ def przelicz_runde(dane: Dane, stan: StanGry, decyzje: dict[str, dict], konfigur
                     w["sprzedaz"][u]["przychod"] = round(zl, 2)
         if strefowy:
             w["klienci"] = strefowy["klienci"][nazwa]
+            f.ruch_lokali = {r: {x["id"]: int(x["sprzedaz"]) for x in w["klienci"].get("lokale", [])}}
             if nazwa in opinie_rundy:
                 w["opinie"] = opinie_rundy[nazwa]
             w["swiezosc"] = strefowy["swiezosc"][nazwa]
