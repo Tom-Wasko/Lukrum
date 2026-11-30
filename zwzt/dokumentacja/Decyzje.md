@@ -30,3 +30,4 @@
 - 2026-11-30 · Regulaminy ZwzT 2026/27 (PDF od szefa) w `materialy/regulaminy/`; potwierdzają min. 100 beneficjentów dla projektu technologicznego (§120, tabela pól).
 - 2026-11-30 · Propozycje logo jako strona z wariantami: `materialy/logo/propozycje.html` (artefakt https://claude.ai/artifact/7M9bSndtVCoBMmFZfmLgwf).
 - 2026-12-01 · Eksport logo: litery w polach (Alfa Slab One) i podpis (Oswald 600) zamienione na krzywe skryptem `materialy/logo/zrodla/eksport.py`; wersje ciemne z tłem, jasne przezroczyste.
+- 2026-12-01 · Favicona osobno: pełne czerwone L ze złotym cieniem na kremowym polu (konturowe L ginie w 16 px); `eksport/favicon.ico`, `lukrum-favicon*.png/svg`.

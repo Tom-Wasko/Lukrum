@@ -117,8 +117,16 @@ for nazwa, noc in (("lukrum-znak-jasny", False), ("lukrum-znak-ciemny", True)):
     duzy = Image.open(os.path.join(WYJ, nazwa + ".png")).convert("RGBA")
     for r in (192, 180, 32, 16):
         duzy.resize((r, r), Image.LANCZOS).save(os.path.join(WYJ, f"{nazwa}-{r}.png"))
-    if not noc:
-        duzy.save(os.path.join(WYJ, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+
+
+# favicona: pełne (wypełnione) czerwone L ze złotym cieniem, bo konturowe L ginie w 16 px
+fav = (ns["kw"](ns["KREM"], ns["TUSZ"], 7) + ns["m_l"](ns["ZL"], False, 72, 84, 76, dx=4, dy=4)
+       + ns["m_l"](ns["CZ"], False, 72, 84, 76))
+zapisz("lukrum-favicon", f'<svg viewBox="0 0 100 100">{fav}</svg>', 512)
+duzy = Image.open(os.path.join(WYJ, "lukrum-favicon.png")).convert("RGBA")
+for r in (48, 32, 16):
+    duzy.resize((r, r), Image.LANCZOS).save(os.path.join(WYJ, f"lukrum-favicon-{r}.png"))
+duzy.save(os.path.join(WYJ, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 # logo z nazwą do formularza ZwzT: logo poziome + „GRA EKONOMICZNA”, kwadrat 1000×1000, przezroczyste tło
 s = ns["poziome"](DZ, False)
