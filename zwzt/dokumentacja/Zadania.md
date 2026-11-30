@@ -6,6 +6,7 @@ Następny numer: Z10
 
 ## W toku
 - Z1 · poprawki formularzy po uwagach mentorki (teksty gotowe 30.11) i ponowne wysłanie Planowania; termin 16.12 (dawne lukrum Z20)
+- Z8 · rywalizacja o nagrody: zmiana na „chcemy” (szef 30.11), najpierw sprawdzić regulamin
 
 ## Następnie
 
@@ -16,7 +17,6 @@ Następny numer: Z10
 - Z5 · test wiedzy przed i po grze (10 pytań) i ankieta po pilotażu; opracowanie wyników (cel: +20%)
 - Z6 · materiały na lekcje: instrukcja dla ucznia, instrukcja i scenariusz dla nauczyciela (na bazie `../gra/INSTRUKCJA.md` i `SCENARIUSZE_LEKCJI.md`); karty drużyn, plakat
 - Z7 · podsumowanie: pokaz gry dla szkoły i rodziców, film do 3 min, formularze Realizacji (31.03) i Zakończenia (15.04), rozliczenie kosztów (ok. 180 zł)
-- Z8 · decyzja szefa: rywalizacja o nagrody (dziś „nie chcemy”)
 - Z9 · `METODA.md`: jawność użycia AI przy kodzie (`wiedza/regulamin-zwzt-a-ai.md`); ewentualny dopisek w długim opisie po rozmowie z mentorką
 
 ## Zrobione w tej podróży

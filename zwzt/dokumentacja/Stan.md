@@ -4,7 +4,7 @@ Archi żył: 2026-11-30 18:20 (projekt założony przez Archi lukrum)
 Tryb: komp
 
 ## Podróż
-Brak podróży w toku.
+01-formularze (`podroze/01-formularze/plan.md`), start 2026-11-30, Z1 i Z8.
 
 ## Formularze ZwzT
 - 26.11 wysłane Inicjacja i Planowanie. 28.11 uwagi mentorki: Inicjacja 6/9, Planowanie 4/9 pól zaakceptowanych,
@@ -15,11 +15,9 @@ Brak podróży w toku.
 ## Wątki
 | Wątek | Sesja | Gałąź | Stan |
 |---|---|---|---|
+| 01/formularze | Archi | `main` | w toku: regulamin, lista do wklejenia |
 
 ## Czeka na szefa
-- Rywalizacja o nagrody: w Inicjacji zaznaczone „Nie chcemy rywalizować” (zaakceptowane). Zmienić przed ponownym
-  wysłaniem? (Z8)
-- Liczba beneficjentów na platformie zmieniona na 60 (tak jak w celu SMART)?
 
 ## Od Pomocnika
 <!-- RRRR-MM-DD · co · pliki. Archi przenosi wpisy na miejsce i czyści. -->

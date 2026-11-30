@@ -9,6 +9,8 @@
 - 2026-11-30 · ZwzT to osobny projekt w folderze `zwzt/` repo lukrum, z własnym Archim; tu też organizacja
   lekcji LUKRUM i podobne sprawy. Archi lukrum zostaje od rozwoju technicznego gry.
 - 2026-11-30 · W repo trzymamy też PDF-y i zrzuty z platformy ZwzT (`materialy/platforma/`).
+- 2026-11-30 · Rywalizacja o nagrody: zmieniamy na „chcemy rywalizować” (Z8).
+- 2026-11-30 · Liczbę beneficjentów 60 szef wpisuje na platformie przy poprawkach Z1.
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
