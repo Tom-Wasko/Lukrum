@@ -10,7 +10,7 @@ nazwy w UPRP.
 - [ ] Pokrętła radia kręcą się i działają
 - [ ] Szum tylko między stacjami
 - [ ] Radio obok portmonetki, linki dyskretne
-- [ ] Ikona Wydarzeń: kartka z pinezką
+- [x] Ikona Wydarzeń: kartka z pinezką
 - [ ] Ceny na rysunkach wnętrz z danych (Z55)
 - [ ] `parki.yaml` neutralne płciowo (Z54)
 - [ ] Ikona lokalu wybrana, podgląd usunięty (Z7)
@@ -18,7 +18,7 @@ nazwy w UPRP.
 - [ ] Wydarzenia przypisane do filii (Z14)
 - [ ] Opis „popytu z mapy” z wariantami (Z14)
 - [ ] Czas wczytania zmierzony, paczka działa (Z39)
-- [ ] Raport UPRP (Z24)
+- [x] Raport UPRP (Z24)
 - [ ] Pełne testy zielone, `ruff` czysty
 
 ## Wątki
