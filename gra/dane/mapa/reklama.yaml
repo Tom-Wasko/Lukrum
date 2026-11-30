@@ -99,7 +99,7 @@ agencje:
           opis: Duża tablica przy rondzie w centrum. Kampania „Fali Koziołka” jest tu widoczna dla kierowców i pieszych.
           strefa: centrum
           geo: {lat: 51.25092, lon: 22.5747}
-          zrodlo: 'położenie niezweryfikowane w OpenStreetMap (30.11.2026: brak dostępu do OSM/Overpass); współrzędne z założeń autora, do sprawdzenia w następnym przeglądzie'
+          zrodlo: 'OpenStreetMap (Overpass, 30.11.2026): węzeł Rondo Romana Dmowskiego 51.2511, 22.5751; różnica ok. 35 m'
         - id: billboard_kul
           nazwa: Billboard przy Rondzie 100-lecia KUL
           opis: Tablica przy rondzie obok uczelni. Kampania „Fali Koziołka” trafia głównie do studiujących.

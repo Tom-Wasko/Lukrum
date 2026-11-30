@@ -8,6 +8,7 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 ## W toku
 
 ## Następnie
+- Z59 · reszta podróży 05: mapa w OSM ✓ (wszystkie punkty ≤ 80 m, raport `podroze/05-radio-i-porzadki/osm-z59.md`); w toku: lokal wypadku ważony ruchem, gra testowa z filią i zrzuty (wątek 05/filie2)
 Podróż 05-radio-i-porzadki (start 30.11):
 
 ## Zrobione w tej podróży
@@ -24,7 +25,6 @@ Podróż 05-radio-i-porzadki (start 30.11):
 ## Zaplanowane
 - Z61 · szybsze wczytywanie przy słabej sieci: przy 3G dominuje rozmiar (ok. 2,4 MB grafik, fontów, stylów), nie liczba plików; odchudzić grafiki i włączyć kompresję odpowiedzi; zmierzyć przez link hostuj (nie był mierzony)
 - Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). Dodać do YAML ze `zrodlo`? (decyzja szefa)
-- Z59 · mapa w OSM (reszta Z7/Z53): 10 punktów orientacyjnych + Auchan, błonia, Lidl i billboard Dmowskiego porównać z OSM (próg 80 m; Overpass bywa przeciążony, działa overpass.kumi.systems); „zakrystia akustyczna” i most Lutosławskiego; zrzuty tablicy ogłoszeń z filią (gra testowa z 2 lokalami); lokal wypadku ważony ruchem lokalu
 
 ### Lekkie poprawki
 

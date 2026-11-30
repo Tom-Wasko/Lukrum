@@ -14,7 +14,7 @@ nazwy w UPRP.
 - [x] Ceny na rysunkach wnętrz z danych (Z55)
 - [x] `parki.yaml` neutralne płciowo (Z54)
 - [x] Ikona lokalu wybrana, podgląd usunięty (Z7)
-- [ ] Punkty i billboardy sprawdzone w OSM (Z7, Z53) – częściowo: KUL, Thatcher; reszta → Z59
+- [x] Punkty i billboardy sprawdzone w OSM (Z7, Z53, Z59)
 - [x] Wydarzenia przypisane do filii (Z14)
 - [x] Opis „popytu z mapy” z wariantami (Z14)
 - [x] Czas wczytania zmierzony, paczka działa (Z39)
@@ -28,5 +28,6 @@ nazwy w UPRP.
 | 05/wnetrza | wyko | Z55, Z54 | `watek-wnetrza.md` |
 | 05/mapa | wyko | Z7, Z53 | `watek-mapa.md` |
 | 05/filie | wyko | Z14 | `watek-filie.md` |
+| 05/filie2 | wyko | Z59 (waga lokalu wypadku, zrzuty z filią) | `watek-filie2.md` |
 | 05/paczka | kontynuacja wyko 05/wnetrza po scaleniu | Z39 | `watek-paczka.md` |
 | Archi | sam | Z58, Z24 | ten plik |

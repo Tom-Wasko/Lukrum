@@ -10,6 +10,7 @@ Tryb: komp od 17:17
 |---|---|---|---|
 | 05/radio | wyko | main | scalone 30.11 |
 | 05/wnetrza | wyko | main | scalone 30.11 |
+| 05/filie2 | wyko | worktree-podroz-05-filie2 | start 30.11 |
 | 05/paczka | wyko | main | scalone 30.11 (link hostuj niemierzony → Z61) |
 | 05/mapa | wyko | main | scalone 30.11 (OSM częściowo → Z59) |
 | 05/filie | wyko | main | scalone 30.11 (bez zrzutów → Z59) |

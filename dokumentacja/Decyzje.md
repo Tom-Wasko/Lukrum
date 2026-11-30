@@ -333,3 +333,5 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - Wątki: 05/radio, 05/wnetrza (Z55 + Z54), 05/mapa (Z7 + Z53), 05/filie (Z14) równolegle; Z39 jako kontynuacja wyko po scaleniu reszty (paczka dotyka ładowania wszystkich modułów); Z58 i Z24 Archi sam.
 - Paczka: plik wynikowy commitowany do repo, żeby serwer szkoły nie potrzebował node; gra działa też bez paczki (tryb deweloperski).
 - 2026-11-30 · Z7: ikona lokalu na mapie = wariant 3 „Rożen z mięsem” (lokal_rozen).
+- 2026-11-30 · Podróż 05: przed zamknięciem dokończyć Z59 (OSM, zrzuty z filią, lokal wypadku ważony ruchem).
+- 2026-11-30 · Z60: kara sanepidu, stawki VAT oraz katalogi bazaru, giełdy i redakcji dodać do danych ze źródłami.
