@@ -100,7 +100,7 @@ def aktywne(dane: Dane, f: Firma, runda: int, ziarno) -> list[OtwartaHistoria]:
         wynik.append(OtwartaHistoria(historia=b["id"], scena=b["start"], runda=runda))
     if (wid := aw.startuje(dane, f, runda, ziarno)) and all(h.historia != wid for h in f.historie):
         wynik.append(OtwartaHistoria(historia=wid, scena=historie(dane)[wid]["start"], runda=runda, zrodlo="wypadek",
-                                     lokal=aw.lokal_wypadku(f, runda, ziarno)))
+                                     lokal=aw.lokal_wypadku(dane, f, runda, ziarno)))
     if (fid := fl.startuje(dane, f, runda, ziarno)) and all(h.historia != fid for h in f.historie):
         wynik.append(OtwartaHistoria(historia=fid, scena=historie(dane)[fid]["start"], runda=runda, zrodlo=fl.ZRODLO))
     return wynik

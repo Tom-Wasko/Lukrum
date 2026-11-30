@@ -1443,12 +1443,19 @@ class PlikParkow(Plik):
         return self
 
 
+class WagaLokaluWypadku(Schemat):
+    stala: float = Field(ge=0)       # porcji – waga lokalu bez ruchu
+    mnoznik: float = Field(ge=0)     # waga za każdą porcję sprzedaną w poprzedniej rundzie
+    zrodlo: str
+
+
 class ZasadyWypadkow(Schemat):
     od_rundy: int = Field(ge=1)
     szansa: float = Field(gt=0, le=1)      # na rundę i drużynę z działającym lokalem
     max_strata: float = Field(gt=0)        # zł – górna granica jednej szkody
     przyrost: float = Field(default=0, ge=0)     # + za każdą rundę bez wypadku (reset po wypadku)
     szansa_max: float = Field(default=1, gt=0, le=1)
+    waga_lokalu: WagaLokaluWypadku | None = None   # wybór lokalu wypadku wg ruchu (brak – równo)
 
 
 class Polisa(Schemat):

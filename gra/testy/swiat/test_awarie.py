@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from silnik.dane import KATALOG_DANYCH, dane_domyslne
 from silnik.ksiegowosc.finanse import Ksiega, Rachunek
+from silnik.model import Firma, Lokal
 from silnik.schematy import PlikParkow, PlikWypadkow
 from silnik.swiat import awarie as aw
 
@@ -165,12 +166,12 @@ def test_wypadek_w_konkretnym_lokalu_filii(pewne_wypadki):
         return Firma(nazwa="A", gotowka=0, lokale=[Lokal(id=i, forma="najem", od_rundy=1, dziala_od=1) for i in ids])
 
     f = mk(l1, l2)
-    assert {aw.lokal_wypadku(f, r, 1) for r in range(2, 40)} == {l1, l2}   # losowane z lokali drużyny
-    assert aw.lokal_wypadku(f, 5, 1) == aw.lokal_wypadku(f, 5, 1)          # deterministycznie
-    assert aw.lokal_wypadku(mk(l1), 5, 1) == l1 and aw.lokal_wypadku(Firma(nazwa="A", gotowka=0), 5, 1) is None
+    assert {aw.lokal_wypadku(dane, f, r, 1) for r in range(2, 40)} == {l1, l2}   # losowane z lokali drużyny
+    assert aw.lokal_wypadku(dane, f, 5, 1) == aw.lokal_wypadku(dane, f, 5, 1)          # deterministycznie
+    assert aw.lokal_wypadku(dane, mk(l1), 5, 1) == l1 and aw.lokal_wypadku(dane, Firma(nazwa="A", gotowka=0), 5, 1) is None
     r = next(r for r in range(4, 60) if aw.startuje(dane, f, r, 1))
     oh = next(h for h in zd.aktywne(dane, f, r, 1) if h.zrodlo == "wypadek")
-    assert oh.lokal == aw.lokal_wypadku(f, r, 1)
+    assert oh.lokal == aw.lokal_wypadku(dane, f, r, 1)
     w = next(x for x in zd.widok(dane, f, r, 1, {}, "A")["aktywne"] if x["wypadek"])
     assert w["lokal"] == oh.lokal and w["lokal_nazwa"] == dane.lokale[oh.lokal]["nazwa"]
     w1 = next(x for x in zd.widok(dane, mk(l1), r, 1, {}, "A")["aktywne"] if x["wypadek"])
@@ -184,3 +185,20 @@ def test_wypadek_w_konkretnym_lokalu_filii(pewne_wypadki):
     assert zd.mnoznik_popytu(f1, r) == pytest.approx(0.9) and zd.mnozniki_lokali(f1, r) == {}
     sz = aw.szkoda(dane, f, {"kwota": 100, "polisa": None, "opis": "t"}, aw.historie(dane)[oh.historia], r, ks, rach, oh.lokal)
     assert sz["lokal"] == oh.lokal
+
+
+@pytest.mark.dane_gry
+def test_wypadek_czesciej_w_lokalu_z_duzym_ruchem():
+    dane = dane_domyslne()
+    l1, l2 = "centrum_3", "stare_miasto_1"
+    f = Firma(nazwa="A", gotowka=0, lokale=[Lokal(id=i, forma="najem", od_rundy=1, dziala_od=1) for i in (l1, l2)])
+    ziarna = range(400)
+    # brak danych o ruchu (np. runda 1, nowy lokal) – losowanie równe
+    rowne = sum(aw.lokal_wypadku(dane, f, 5, z) == l1 for z in ziarna)
+    assert 140 < rowne < 260
+    # lokal 1 miał 10× większy ruch – dostaje wypadek wyraźnie częściej
+    f.ruch_lokali = {4: {l1: 1000, l2: 100}}
+    ruchliwy = sum(aw.lokal_wypadku(dane, f, 5, z) == l1 for z in ziarna)
+    assert ruchliwy > rowne + 80 and ruchliwy < len(ziarna)
+    f.ruch_lokali = {4: {l1: 1000}}   # brak danych drugiego lokalu – znów równo
+    assert aw.lokal_wypadku(dane, f, 5, 3) == aw.lokal_wypadku(dane, Firma(nazwa="A", gotowka=0, lokale=f.lokale), 5, 3)

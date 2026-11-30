@@ -18,6 +18,13 @@ zasady:
   przyrost: 0.04       # (odpowiedź 17) +4 pp. za każdą rundę bez wypadku, po wypadku od nowa
   szansa_max: 0.4      # sufit – „im dłużej spokojnie, tym bliżej katastrofy”, ale nie co tydzień
   max_strata: 8000     # zł – górna granica jednej szkody
+  # Który lokal drużyny z kilkoma lokalami dotknie wypadek: waga = stała + mnożnik × sprzedaż lokalu w poprzedniej
+  # rundzie (porcje); brak danych któregoś lokalu (runda 1, nowy lokal) – losowanie równe
+  waga_lokalu:
+    stala: 50
+    mnoznik: 1.0
+    zrodlo: 'założenie autora (30.11.2026): im większy ruch, tym więcej okazji do nieszczęścia; stała 50 porcji chroni
+      spokojny lokal przed zerową szansą'
 ubezpieczyciel:
   nazwa: TUW „Pod Koziołkiem”
   budynek: ubezpieczyciel
