@@ -28,5 +28,5 @@ nazwy w UPRP.
 | 05/wnetrza | wyko | Z55, Z54 | `watek-wnetrza.md` |
 | 05/mapa | wyko | Z7, Z53 | `watek-mapa.md` |
 | 05/filie | wyko | Z14 | `watek-filie.md` |
-| 05/paczka | kontynuacja wyko po scaleniu reszty | Z39 | `watek-paczka.md` (później) |
+| 05/paczka | kontynuacja wyko 05/wnetrza po scaleniu | Z39 | `watek-paczka.md` |
 | Archi | sam | Z58, Z24 | ten plik |
