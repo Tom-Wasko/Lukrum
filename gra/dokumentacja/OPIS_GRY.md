@@ -34,7 +34,7 @@ wybrany w jednej rundzie przez kilka drużyn decyduje najwyższa oferta (remis �
 inną drużynę można kupić (najemca płaci czynsz nowemu właścicielowi) albo wykupić własny, a właściciel może
 wypowiedzieć najem – po 4 rundach najemca się wyprowadza, nakłady rozlicza się wg KC art. 676. **Wypadki
 i ubezpieczenia** (`silnik/swiat/awarie.py`, `dane/zdarzenia/losowe.yaml`): od rundy 4 w lokalu drużyny może zacząć się
-wypadek – zwykle komiczna historia w kilku scenach, która kończy się szkodą; polisy TUW „Pod Koziołkiem” (lokal,
+wypadek – zwykle komiczna historia w kilku scenach, która kończy się szkodą (drużyna z kilkoma lokalami: wypadek, szkoda i spadek popytu dotyczą jednego, wylosowanego lokalu – `Efekt.lokal`, `OtwartaHistoria.lokal`); polisy TUW „Pod Koziołkiem” (lokal,
 sprzęt, OC; do kupienia od rundy 4 – `ubezpieczyciel.od_rundy`) po karencji zwracają część szkody. **Urząd i sanepid** (`silnik/ksiegowosc/urzad.py`, `dane/zdarzenia/urzad.yaml`):
 sanepid odbiera każdy lokal przed pierwszą rundą działania (kontrole – od rundy `magazyn.sanepid.od_rundy`: 4) – bez sprzątania odmawia i lokal rusza później; poziom
 higieny kosztuje co rundę za lokal i zmienia szansę oraz wynik kontroli, a skargi z historii ściągają sanepid
