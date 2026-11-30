@@ -1,0 +1,88 @@
+<title>Logo LUKRUM: wersja D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: wersja ze szkicu szefa: wielkie pisane L wychodzi z pola START, zawijas pod polami
+   IDEA jedno uniwersalne logo, tylko jasne i ciemne; porównanie zestawów kolorów
+   PICTURE wiersz na zestaw: poziome jasne, poziome ciemne, mały znak jasny i ciemny
+   COLOUR zestawy w danych JS; strona neutralna
+   TYPE Yellowtail (L), Alfa Slab One (pola), Oswald, PT Sans
+   LAYOUT wiersz: logo 2 kolumny + znak; na telefonie wszystko jedno pod drugim */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 22px/1.2 Oswald,sans-serif;margin:0}
+.lead{color:var(--ink2);max-width:70ch;margin:10px 0 0}
+.z{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.rzad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pole{padding:18px 12px;display:grid;place-items:center}
+.pole svg.poz{width:100%;max-width:400px;height:auto}
+.znak{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px}
+.znak svg{width:76px;height:76px}
+.o{padding:12px 18px 16px}.o p{margin:4px 0 0;color:var(--ink2)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#e0a52633;margin-left:8px;vertical-align:3px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<header class="band">
+  <h1>Logo LUKRUM: wersja D</h1>
+  <p class="lead">Jak na szkicu: wielkie pisane L wychodzi z pola START, a jego zawijas biegnie pod polami jak podkreślenie. Logo jest jedno i uniwersalne, ma tylko wersję jasną i ciemną. Każdy wiersz to inny zestaw kolorów: logo poziome i obok mały znak.</p>
+  <div id="lista"></div>
+</header>
+
+<script>
+{
+/* d = dzień, n = noc; L, pola (ramki), lit (litery), meta, pion, tlo (tło kartki), wn (wnętrze pól) */
+const Z=[
+ {t:"1. Neon jak na szkicu",o:"Czerwone L, niebieskie pola, złota meta. Najwięcej nocnego klimatu.",rek:true,
+  d:{tlo:"#e9ede3",L:"#c2302a",pola:"#1d2721",lit:"#1d2721",meta:"#e0a526",pion:"#1d2721",wn:"#f6f4ea",zn:"#e0a526",znL:"#1d2721"},
+  n:{tlo:"#121815",L:"#ff5a4e",pola:"#62c3e6",lit:"#ff5a4e",meta:"#ffd166",pion:"#ffd166",zn:"#121815",znL:"#ff5a4e",znR:"#62c3e6"}},
+ {t:"2. Tusz i złoto",o:"Złote L i meta, reszta w kolorze tuszu. Elegancko, „zysk” w roli głównej.",
+  d:{tlo:"#efe9dc",L:"#c48a12",pola:"#1d2721",lit:"#1d2721",meta:"#e0a526",pion:"#1d2721",wn:"#fbf7ec",zn:"#1d2721",znL:"#e0a526"},
+  n:{tlo:"#141513",L:"#ffd166",pola:"#d9d2bf",lit:"#d9d2bf",meta:"#ffd166",pion:"#ffd166",zn:"#141513",znL:"#ffd166",znR:"#d9d2bf"}},
+ {t:"3. Malowany szyld",o:"Czerwień i krem, bez niebieskiego. Najbliżej szyldu baru mlecznego.",
+  d:{tlo:"#f3ecdf",L:"#c2302a",pola:"#c2302a",lit:"#2a1c18",meta:"#c2302a",metaLit:"#f6f4ea",pion:"#2a1c18",wn:"#fbf6ee",zn:"#f6f0e4",znL:"#c2302a",znR:"#c2302a"},
+  n:{tlo:"#1a1210",L:"#ff6b5e",pola:"#ff6b5e",lit:"#ffd9cf",meta:"#ffb3a8",pion:"#ffb3a8",zn:"#1a1210",znL:"#ff6b5e",znR:"#ff6b5e"}},
+ {t:"4. Morski PRL",o:"Głęboki morski niebieski i koral. Spokojny, wiarygodny, niepodobny do znanych marek.",
+  d:{tlo:"#e8eef0",L:"#e0533d",pola:"#1f4f66",lit:"#1f4f66",meta:"#e0a526",pion:"#1f4f66",wn:"#f7fafa",zn:"#1f4f66",znL:"#f6f4ea"},
+  n:{tlo:"#0e171c",L:"#ff7a62",pola:"#5cc8d8",lit:"#5cc8d8",meta:"#ffd166",pion:"#ffd166",zn:"#0e171c",znL:"#ff7a62",znR:"#5cc8d8"}},
+ {t:"5. Róż i mięta",o:"Różowy neon i miętowe pola: najbardziej „retro-neonowy” zestaw, kojarzy się też z kolorem ZwzT.",
+  d:{tlo:"#f3eef0",L:"#c8166f",pola:"#1d3b35",lit:"#1d3b35",meta:"#e0a526",pion:"#1d3b35",wn:"#fbf9f8",zn:"#c8166f",znL:"#f6f4ea"},
+  n:{tlo:"#130f14",L:"#ff3fa4",pola:"#4fd1a8",lit:"#ff3fa4",meta:"#ffd166",pion:"#ffd166",zn:"#130f14",znL:"#ff3fa4",znR:"#4fd1a8"}},
+ {t:"6. Pomarańcz i butelkowa zieleń",o:"Ciepły pomarańcz jak dawny Pewex i ciemna zieleń. Wesoło, ale nie krzykliwie.",
+  d:{tlo:"#f1ebde",L:"#d9631a",pola:"#1f5c4d",lit:"#1f5c4d",meta:"#e0a526",pion:"#1f5c4d",wn:"#fbf7ef",zn:"#1f5c4d",znL:"#ffb15c"},
+  n:{tlo:"#10140f",L:"#ff8a3d",pola:"#4fd1a8",lit:"#4fd1a8",meta:"#ffd166",pion:"#ffd166",zn:"#10140f",znL:"#ff8a3d",znR:"#4fd1a8"}}
+];
+const pionek=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-29" r="7.5" fill="${c}"/><path d="M-5 -21 H5 L9 -4 H-9 Z" fill="${c}"/><rect x="-12" y="-5" width="24" height="5" rx="2.5" fill="${c}"/></g>`;
+function poziome(k,noc){let o="";const g=noc?'filter="url(#gl)"':"";
+ "LUKRUM".split("").forEach((l,i)=>{const x=64+i*52,m=i===5,s=i===0;
+  const fill=noc?"none":m?k.meta:k.wn, st=m?k.meta:s?k.L:k.pola;
+  o+=`<rect x="${x}" y="48" width="46" height="56" rx="7" fill="${fill}" stroke="${noc?st:(m?"#1d2721":st)}" stroke-width="2.6"/>`;
+  if(!s)o+=`<text x="${x+23}" y="90" text-anchor="middle" font-family="Alfa Slab One" font-size="34" fill="${m?(noc?k.meta:(k.metaLit||"#1d2721")):k.lit}">${l}</text>`;});
+  o+=pionek(351,46,.82,k.pion);
+ /* wielkie L + zawijas pod polami */
+ const Lst=noc?`fill="none" stroke="${k.L}" stroke-width="3"`:`fill="${k.L}"`;
+ o+=`<text x="70" y="112" text-anchor="middle" font-family="Yellowtail,cursive" font-size="150" ${Lst}>L</text>`;
+ o+=`<path d="M110 113 C170 126 240 126 306 108" fill="none" stroke="${k.L}" stroke-width="${noc?3:5}" stroke-linecap="round"/>`;
+ return `<svg class="poz" viewBox="0 0 390 142" role="img" aria-label="LUKRUM"><g ${g}>${o}</g></svg>`;}
+function znak(k,noc,wym){const g=noc?'filter="url(#gl)"':"";const r=k.znR||k.zn;
+ const L=noc?`fill="none" stroke="${k.znL}" stroke-width="3"`:`fill="${k.znL}"`;
+ return `<svg ${wym?`style="width:${wym}px;height:${wym}px"`:""} viewBox="0 0 100 100" role="img" aria-label="znak LUKRUM"><g ${g}><rect x="8" y="8" width="84" height="84" rx="18" fill="${k.zn}" stroke="${noc?r:r}" stroke-width="3"/><text x="48" y="74" text-anchor="middle" font-family="Yellowtail,cursive" font-size="84" ${L}>L</text><path d="M24 80 C44 86 62 86 78 78" fill="none" stroke="${k.znL}" stroke-width="${noc?2.4:3.4}" stroke-linecap="round"/></g></svg>`;}
+function rysuj(){document.getElementById("lista").innerHTML=Z.map(z=>`
+ <article class="z"><div class="rzad">
+  <div class="pole" style="background:${z.d.tlo}">${poziome(z.d,false)}</div>
+  <div class="pole" style="background:${z.n.tlo}">${poziome(z.n,true)}</div>
+ </div>
+ <div class="rzad">
+  <div class="znak" style="background:${z.d.tlo}">${znak(z.d,false)}${znak(z.d,false,32)}${znak(z.d,false,16)}</div>
+  <div class="znak" style="background:${z.n.tlo}">${znak(z.n,true)}${znak(z.n,true,32)}${znak(z.n,true,16)}</div>
+ </div>
+ <div class="o"><h2>${z.t}${z.rek?'<span class="tag">polecam</span>':""}</h2><p>${z.o}</p></div></article>`).join("");}
+rysuj();document.fonts&&document.fonts.ready.then(rysuj);
+}
+</script>

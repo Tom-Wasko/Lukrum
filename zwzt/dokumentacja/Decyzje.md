@@ -16,6 +16,7 @@
 - 2026-11-30 · Logo (Z10), runda 2–3: kierunek „szyld nad planszą”: pisany neon (zawijasy) w ramce szyldu, pod nim pola-rundy z pionkiem do mety; tablica nastrojów: wybrane neon pisany i pola planszy.
 - 2026-11-30 · Logo (Z10): wybrana wersja A „Plansza” (litery na polach, START → złota meta z pionkiem); do zrobienia: lepszy mały znak, cały pionek, pionowe logo do gry.
 - 2026-11-30 · Logo (Z10) wersja C: wszystko z A, ale L w polu START pisane (Yellowtail); mały znak = pisane L w polu (B2), ale nie czerwone tło z białą literą (jak Adobe): nowe kolory do wyboru.
+- 2026-11-30 · Logo (Z10) wersja D wg szkicu szefa: wielkie pisane L wychodzi z pola START, zawijas pod polami; logo uniwersalne (bez palet branż), tylko jasne i ciemne; kolorystyka do wyboru (6 zestawów).
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
