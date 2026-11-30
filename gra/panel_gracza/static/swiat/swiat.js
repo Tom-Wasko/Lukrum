@@ -51,7 +51,7 @@ const punktyMiejsca = (c, m) => m.punkty.map((p) => stanPunktu(c, { ...p, etykie
 // --- kebab: dane sceny z widoku gry i z API wnętrz (dymki, miny, propozycja) --------------------------------------------
 const TYP_STREFY = { stare_miasto: "kamienica", centrum: "kamienica", dworzec: "dworzec" };
 const MINA = { wesola: "dobra", zmeczona: "zmeczona", smutna: "zla" };   // mina z silnika (progi w danych) → wariant rysunku
-const MINA_OPIS = { dobra: "dobry nastrój w zespole", zwykla: "zwykły nastrój w zespole", zla: "zły nastrój w zespole", zmeczona: "zmęczone osoby w zespole" };
+const MINA_OPIS = { dobra: "dobry nastrój", zwykla: "zwykły nastrój", zla: "zły nastrój", zmeczona: "zmęczenie" };
 const kluczWnetrza = (c) => `${c.v.runda}|${lokalWybrany(c.v)?.id || ""}|${c.v.gra.runda}`;
 
 async function wczytajWnetrze(c) {

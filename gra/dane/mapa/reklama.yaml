@@ -99,16 +99,19 @@ agencje:
           opis: Duża tablica przy rondzie w centrum. Kampania „Fali Koziołka” jest tu widoczna dla kierowców i pieszych.
           strefa: centrum
           geo: {lat: 51.25092, lon: 22.5747}
+          zrodlo: 'położenie niezweryfikowane w OpenStreetMap (30.11.2026: brak dostępu do OSM/Overpass); współrzędne z założeń autora, do sprawdzenia w następnym przeglądzie'
         - id: billboard_kul
           nazwa: Billboard przy Rondzie 100-lecia KUL
           opis: Tablica przy rondzie obok uczelni. Kampania „Fali Koziołka” trafia głównie do studiujących.
           strefa: akademickie
           geo: {lat: 51.25584, lon: 22.50721}
+          zrodlo: 'UWAGA: punkt leży ok. 3,7 km od centrum, a KUL jest bliżej; położenie niezweryfikowane w OpenStreetMap (brak dostępu 30.11.2026), do poprawy po sprawdzeniu'
         - id: billboard_thatcher
           nazwa: Billboard przy Rondzie Thatcher
           opis: Tablica przy rondzie na Czechowie. Kampania „Fali Koziołka” jest tu widoczna dla dojeżdżających do pracy.
           strefa: czechow
           geo: {lat: 51.28011, lon: 22.55296}
+          zrodlo: 'nazwa ronda: OpenStreetMap, Rondo Margaret Thatcher (uchwała Rady Miasta Lublin z 15.10.2020); położenie niezweryfikowane (OSM wiąże rondo z okolicą Bursaków i ul. Rapackiego, a punkt leży w północnym Czechowie), do poprawy'
         od_rundy: 8
         zasieg: strefa
         emisja: dzień na billboardzie
