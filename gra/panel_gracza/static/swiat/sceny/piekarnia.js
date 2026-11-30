@@ -1,7 +1,7 @@
 // Scena wnętrza „piekarnia” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/piekarnia.md.
 // TYTUL: Piekarnia Koziołek (piec, wózek z blachami, lada z koszami) | Zaopatrzenie
 // KOLEJNOSC: 58
-// Piekarnia na Starym Mieście: bułki, tortille, pita ★–★★★, dowóz codziennie rano (15 zł, darmowy od 150 zł), osobna ilość na każdy dzień.
+// Piekarnia na Starym Mieście: bułki, tortille, pita ★–★★★, dowóz codziennie rano (koszt i próg darmowego dowozu w danych), osobna ilość na każdy dzień.
 import { cenaDostawcy, cenaNapis } from "../cennik.js";
 export default function (R) {
   const ID = "piekarnia", YP = 400;

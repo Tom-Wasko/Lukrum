@@ -1,7 +1,7 @@
 // Scena wnętrza „auchan” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/auchan.md.
 // TYTUL: Auchan (hipermarket: aleje z tablicami, rząd kas, zakupy z dowozem) | Zaopatrzenie
 // KOLEJNOSC: 53
-// Hipermarket: wszystko pod jednym dachem, drożej (średnia rynku + 12%), bez gazetki, odbiór osobisty 2 godz. bez limitu sztuk.
+// Hipermarket: wszystko pod jednym dachem, drożej niż średnia rynku (wg danych), bez gazetki, odbiór osobisty 2 godz. bez limitu sztuk.
 // Tu robi zakupy auto-dostawca (decyzja auto_dostawy). Dane: dane/dostawcy.yaml → Auchan.
 export default function (R) {
   const ID = "auchan", YP = 400;
