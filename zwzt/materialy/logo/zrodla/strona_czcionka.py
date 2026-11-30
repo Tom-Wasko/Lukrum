@@ -85,57 +85,53 @@ def znak_nad(k, noc):
     o += podpis(k, noc, 120, 204, "GRA EKONOMICZNA", 13)
     return svg("0 0 240 214", o, noc, "pion")
 
-def bokiem(k, noc):
-    # całe logo poziome obrócone: czyta się od dołu do góry, L na dole
-    o, w, h = poziome_tresc(k, noc)
-    return svg(f"0 0 {h} {w:.0f}", f'<g transform="translate(0 {w:.0f}) rotate(-90)">{o}</g>', noc, "pion")
-
-def bokiem_l_prosto(k, noc):
-    # L stoi prosto na górze, pola z literami obrócone (czyta się z góry na dół), pionek na mecie
-    sz = szer_l(84, 110); el, prawo, kon, _ = litera(k, noc, 70 - sz / 2, 96, 84, 110); o = el
-    for i, l in enumerate("UKRUM"):
-        y = 108 + i * 50; meta = i == 4
-        o += f'<g transform="translate(70 {y + 23}) rotate(90) translate(-23 -28)">' + pole(k, noc, 0, 0, 46, 56, l, meta, 34) + "</g>"
-    o += f'<g transform="translate(112 {108 + 4 * 50 + 23}) rotate(90)">' + pionek(0, 0, .8, k["pion"]) + "</g>"
-    return svg("0 0 150 366", o, noc, "pion")
-
 PION = [("Dwa piętra", "L, a obok dwa pierwsze pola; RUM pod spodem, pionek przy mecie.", dwa_pietra),
-        ("Znak nad napisem", "Duże L z pionkiem, pod nim reszta nazwy w małych polach. Najlepsze na ekran startowy gry.", znak_nad),
-        ("Bokiem", "Całe logo poziome obrócone, czyta się od dołu. Na wąski pasek boczny, jak grzbiet książki.", bokiem),
-        ("Bokiem, L prosto", "L stoi prosto na górze, a pola z literami biegną w dół bokiem.", bokiem_l_prosto)]
+        ("Znak nad napisem", "Duże L z pionkiem, pod nim reszta nazwy w małych polach. Na ekran startowy gry.", znak_nad)]
 
-# --- małe znaki: pisane L w czerwonym polu ---
-CZ, KREM, TUSZ = "#c2302a", "#f6f4ea", "#1d2721"
-def m_l(kol, noc, wys=66, dol=80, maxszer=70, x0=None):
-    sz = szer_l(wys, maxszer); x0 = 50 - sz / 2 - 2 if x0 is None else x0
-    return litera(dict(L=kol), noc, x0, dol, wys, maxszer, 2.4)[0]
+# --- małe znaki: czerwone L na polu, które nie jest czerwone; akcenty złote i niebieskie ---
+CZ, CZN, KREM, TUSZ, NOC = "#c2302a", "#ff5a4e", "#f6f4ea", "#1d2721", "#121815"
+ZL, ZLN, NB, NBN = "#e0a526", "#ffd166", "#1f6f8f", "#62c3e6"
 
-def kw(fill, st=None, sw=0, rx=20):
+def m_l(kol, noc, wys=66, dol=80, maxszer=70, dx=0, dy=0):
+    sz = szer_l(wys, maxszer)
+    return litera(dict(L=kol), noc, 50 - sz / 2 - 2 + dx, dol + dy, wys, maxszer, 2.4)[0]
+
+def kw(fill, st=None, sw=0, rx=20, m=6):
     s = f' stroke="{st}" stroke-width="{sw}"' if st else ""
-    return f'<rect x="6" y="6" width="88" height="88" rx="{rx}" fill="{fill}"{s}/>'
+    return f'<rect x="{m}" y="{m}" width="{100 - 2 * m}" height="{100 - 2 * m}" rx="{rx}" fill="{fill}"{s}/>'
 
-def neon_lub(noc, dzien):
-    """Nocna wersja każdego znaku: ciemne pole, czerwona neonowa ramka i L."""
-    if noc:
-        return kw("#121815", "#ff5a4e", 3) + m_l("#ff5a4e", True)
-    return dzien
+def L(noc):
+    return m_l(CZN if noc else CZ, noc)
+
+def cien(noc, kol_d, kol_n):
+    # retro szyld: akcentowy cień L przesunięty w prawo w dół, czerwone L na wierzchu
+    return m_l(kol_n if noc else kol_d, noc, dx=4, dy=4) + L(noc)
 
 MALE = [
- ("Czerwone pole, ramka", "Bez dodatków", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))),
- ("Czerwone pole, płaskie", "Bez dodatków", lambda noc: neon_lub(noc, kw(CZ) + m_l(KREM, False))),
- ("Odwrócone", "Bez dodatków", lambda noc: kw("#121815", "#ff5a4e", 3) + m_l("#ff5a4e", True) if noc
-     else kw(KREM, CZ, 5) + m_l(CZ, False)),
- ("Okrągłe", "Bez dodatków", lambda noc: (f'<circle cx="50" cy="50" r="44" fill="#121815" stroke="#ff5a4e" stroke-width="3"/>' + m_l("#ff5a4e", True, 60, 78, 62)) if noc
-     else f'<circle cx="50" cy="50" r="44" fill="{CZ}"/>' + m_l(KREM, False, 60, 78, 62)),
- ("Złota meta", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))
-     + f'<circle cx="79" cy="77" r="7" fill="{"#ffd166" if noc else "#e0a526"}"/>'),
- ("Złoty pionek", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False, 62, 80, 56, 12))
-     + pionek(78, 82, .8, "#ffd166" if noc else "#e0a526")),
- ("Złoty narożnik", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))
-     + f'<path d="M94 64 V74 A20 20 0 0 1 74 94 H64 Z" fill="{"#ffd166" if noc else "#e0a526"}"/>'),
- ("Niebieska ramka", "Z dodatkiem: niebieski neon", lambda noc: (kw("#121815", "#62c3e6", 3) + m_l("#ff5a4e", True)) if noc
-     else kw(CZ, "#1f4f66", 5) + m_l(KREM, False)),
+ ("Kremowe pole, ciemna ramka", "Bez akcentu. Jak pola z literami w logo, tylko z czerwonym L.",
+  lambda noc: (kw(NOC, CZN, 3) if noc else kw(KREM, TUSZ, 5)) + L(noc)),
+ ("Ciemne pole", "Bez akcentu. Czerwone L na tuszu; nocą to samo w neonie.",
+  lambda noc: (kw(NOC, CZN, 3) if noc else kw(TUSZ)) + L(noc)),
+ ("Złota ramka", "Kremowe pole w złotej ramce, jak pole mety M.",
+  lambda noc: (kw(NOC, ZLN, 3) if noc else kw(KREM, ZL, 6)) + L(noc)),
+ ("Ciemne pole, złoty rant", "Tusz z cienką złotą ramką w środku: elegancko, jak szyld.",
+  lambda noc: (kw(NOC, ZLN, 3) if noc else kw(TUSZ) + kw("none", ZL, 2.5, 14, 13)) + L(noc)),
+ ("Złoty cień", "Za L złoty cień, jak w starych szyldach i neonach. Pole kremowe z ramką.",
+  lambda noc: (kw(NOC, CZN, 3) if noc else kw(KREM, TUSZ, 5)) + cien(noc, ZL, ZLN)),
+ ("Niebieska ramka", "Kremowe pole w niebieskiej ramce, jak niebieskie pola nocą.",
+  lambda noc: (kw(NOC, NBN, 3) if noc else kw(KREM, NB, 6)) + L(noc)),
+ ("Niebieski cień", "Za L niebieski cień na ciemnym polu: czerwono-niebieski neon.",
+  lambda noc: (kw(NOC, NBN, 3) if noc else kw(TUSZ)) + cien(noc, NB, NBN)),
+ ("Złoto i błękit", "Ciemne pole, niebieska ramka, złoty cień za czerwonym L. Wszystkie barwy logo.",
+  lambda noc: (kw(NOC, NBN, 3) if noc else kw(TUSZ, NB, 5)) + cien(noc, ZL, ZLN)),
 ]
+
+def naglowek(noc):
+    t, ink, ln = (NOC, "#ecebe5", "#2e312d") if noc else ("#fbf8ef", "#1d2721", "#d9d8cf")
+    k = NC if noc else DZ
+    menu = "".join(f'<span>{m}</span>' for m in ("Graj", "Jak grać", "Dla nauczycieli"))
+    return (f'<div class="nag" style="background:{t};color:{ink};border-color:{ln}">'
+            f'{poziome(k, noc).replace("class=\"poz\"", "class=\"poz mini\"")}<nav>{menu}</nav></div>')
 
 def maly_svg(fn, noc, px=None):
     st = f' style="width:{px}px;height:{px}px"' if px else ""
@@ -183,6 +179,7 @@ svg.pion{{width:100%;max-width:200px;max-height:300px;height:auto}}
 .siatka{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:14px}}
 .zn{{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 10px}}
 .zn{{flex-wrap:wrap}}.zn svg{{width:72px;height:72px}}
+.nag{{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;border-bottom:1px solid;flex-wrap:wrap}}.nag svg.mini{{width:auto;height:46px;max-width:100%}}.nag nav{{display:flex;gap:18px;font:600 15px Oswald,sans-serif}}
 .tab{{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:8px 8px 0 0;background:#fbf8ef;color:#1d2721;border:1px solid #d9d8cf}}.tab.ciem{{background:#232825;color:#ecebe5;border-color:#3a403b}}
 .o{{padding:12px 18px 16px}}.o p{{margin:4px 0 0;color:var(--ink2)}}
 </style>
@@ -196,8 +193,9 @@ svg.pion{{width:100%;max-width:200px;max-height:300px;height:auto}}
 <section class="band"><h2>Logo poziome</h2>
  <div class="z"><div class="dn"><div class="pole" style="background:{DZ["tlo"]}">{poziome(DZ, False)}</div>
  <div class="pole" style="background:{NC["tlo"]}">{poziome(NC, True)}</div></div></div></section>
+<section class="band"><h2>Na stronie: logo poziome na samej górze</h2><p class="lead">Pasek nagłówka strony gry z logo poziomym, w dzień i w nocy.</p><div class="z">{naglowek(False)}{naglowek(True)}</div></section>
 <section class="band"><h2>Logo pionowe (do gry)</h2><div class="siatka">{pion_html}</div></section>
-<section class="band"><h2>Małe znaki: pisane L w czerwonym polu</h2><p class="lead">Na bazie najlepszego znaku z wersji B. Pierwsze cztery bez dodatkowych kolorów, kolejne cztery ze złotem albo niebieskim. Każdy w 72, 32 i 16 pikselach i w karcie przeglądarki; po prawej wersja nocna (neon).</p><div class="siatka">{male_html}</div></section>
+<section class="band"><h2>Małe znaki: czerwone L</h2><p class="lead">L zawsze czerwone, pole nigdy czerwone. Pierwsze dwa bez akcentu, potem akcenty złote, niebieskie albo oba (ramka, rant, cień za L). Każdy w 72, 32 i 16 pikselach i w karcie przeglądarki; po prawej wersja nocna (neon).</p><div class="siatka">{male_html}</div></section>
 '''
 open(WYJ, "w", encoding="utf-8").write(html)
 print("ok", WYJ)
