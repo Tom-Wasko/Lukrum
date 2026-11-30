@@ -160,6 +160,28 @@ export function podatkiFirmy(R) {
   return s ? { nadwyzkaVat: zlGr(s.vat_nadwyzka), zaplacone: zlGr(s.zaplacone), dochod: zlGr(s.dochod), zaliczki: zlGr(s.zaliczki) } : null;
 }
 
+// ---- sprzęt (kat.sprzet z dane/sprzet.yaml: ceny i utrzymanie wg jakości 1–3) ----
+
+/** Ceny sprzętu dla ★ / ★★ / ★★★ jako „a / b / c zł”; „–”, gdy brak danych. */
+export function cenySprzetu(R, nazwa) {
+  const c = katalogi(R).sprzet?.[nazwa]?.ceny;
+  return c ? `${[1, 2, 3].map((q) => liczba(c[q])).join(" / ")} zł` : "–";
+}
+/** Miesięczny koszt utrzymania (serwis) sprzętu dla danej jakości albo „–”. */
+export function serwisSprzetu(R, nazwa, q) {
+  const u = katalogi(R).sprzet?.[nazwa]?.utrzymanie?.[q];
+  return u == null ? "–" : zl(u);
+}
+/** Cena sprzętu (liczba) dla jakości 1–3 albo null. */
+export const cenaSprzetu = (R, nazwa, q) => katalogi(R).sprzet?.[nazwa]?.ceny?.[q] ?? null;
+/** Gotówka firmy z widoku drużyny (napis) albo „–”. */
+export const gotowkaFirmy = (R) => zlGr(widok(R).dashboard?.saldo);
+/** Serwis dla ★ / ★★ / ★★★ jako „a / b / c zł”. */
+export function serwisySprzetu(R, nazwa) {
+  const u = katalogi(R).sprzet?.[nazwa]?.utrzymanie;
+  return u ? `${[1, 2, 3].map((q) => liczba(u[q])).join(" / ")} zł` : "–";
+}
+
 // ---- zasady dostawców (v.dostawcy_info z dane/dostawcy.yaml) ----
 
 /** Zasady dowozu dostawcy: koszt dowozu, próg darmowego, minimalne zamówienie (napisy; „–”, gdy brak danych). */
