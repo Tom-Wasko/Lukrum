@@ -126,7 +126,6 @@
 .zt .c { fill: var(--g-czern); }
 .zt .f { fill: var(--firma, var(--akcent)); }
 .zt .x { fill: none; }
-.zt .t { fill: var(--firma, var(--akcent)); stroke: none; font: 7.5px var(--font-gruby); text-anchor: middle; letter-spacing: .3px; }
 /* barwa tektury wg rodzaju miejsca; stany (mój, wybrany, zielony) nadpisują ją niżej */
 .zt[data-k="pieniadze"] .zf { fill: color-mix(in srgb, #3f6fb5 38%, var(--g-biel)); }
 .zt[data-k="urzedy"] .zf { fill: color-mix(in srgb, #8a8f98 42%, var(--g-biel)); }
@@ -161,11 +160,6 @@
 .lm-plakietka, .lm-ile { position: absolute; right: -5px; top: -5px; display: grid; place-items: center; min-width: 16px; height: 16px; padding: 0 3px; box-sizing: border-box;
   font: 700 11px/1 var(--font-tekst); font-style: normal; color: var(--g-biel); background: var(--akcent); border: 1.5px solid var(--g-czern); border-radius: 8px; }
 .lm-plakietka.lm-uwaga { background: var(--strata); }
-/* billboard: żeton w tuszu i papierze, jak punkty orientacyjne; znak ▤ w plakietce, więc nie samym kolorem */
-.lm-billboard .zt * { stroke: var(--tusz); stroke-width: 1.3; }
-.lm-billboard .zt .c { fill: var(--tusz); }
-.lm-billboard .zt :is(.d, .n, .b, .u, .k, .w) { fill: color-mix(in srgb, var(--tusz) 22%, var(--papier)); }
-.lm-billboard .zt :is(.m, .j) { fill: var(--papier); }
 .lm-ocena { position: absolute; left: 0; top: calc(var(--rozm) * -0.86 - 18px); translate: -50% 0; padding: 0 5px; white-space: nowrap; display: none;
   font: 700 11px/1.4 var(--font-tekst); color: var(--g-czern); background: var(--g-biel); border: 1px solid var(--g-czern); border-radius: 8px; }
 
@@ -181,12 +175,12 @@
 :is(.lm-budynek, .lm-szyld) .zt .zd { filter: drop-shadow(0 0 .8px var(--g-biel)) drop-shadow(0 0 .8px var(--g-biel)); }
 :is(.lm-budynek, .lm-szyld) .zt * { stroke-width: 2; }
 .zt .zc { fill: color-mix(in srgb, var(--g-czern) 28%, transparent); stroke: none; }
-.lm-miejsce .lm-kafel { width: calc(var(--rozm) * 0.9); height: calc(var(--rozm) * 0.9); filter: none; }
-.lm-miejsce .zt * { stroke: var(--tusz); stroke-width: 1.3; }
-.lm-miejsce .zt .c { fill: var(--tusz); }
-.lm-miejsce .zt .zd { filter: none; opacity: .92; }
-.lm-miejsce .zt :is(.d, .n, .b, .u, .k, .w) { fill: color-mix(in srgb, var(--tusz) 22%, var(--papier)); }
-.lm-miejsce .zt :is(.m, .j) { fill: var(--papier); }
+:is(.lm-miejsce, .lm-billboard) .lm-kafel { width: calc(var(--rozm) * 0.9); height: calc(var(--rozm) * 0.9); filter: none; }
+:is(.lm-miejsce, .lm-billboard) .zt * { stroke: var(--tusz); stroke-width: 1.3; }
+:is(.lm-miejsce, .lm-billboard) .zt .c { fill: var(--tusz); }
+:is(.lm-miejsce, .lm-billboard) .zt .zd { filter: none; opacity: .92; }
+:is(.lm-miejsce, .lm-billboard) .zt :is(.d, .n, .b, .u, .k, .w) { fill: color-mix(in srgb, var(--tusz) 22%, var(--papier)); }
+:is(.lm-miejsce, .lm-billboard) .zt :is(.m, .j) { fill: var(--papier); }
 .lm-wolny .zt .zr { stroke: var(--g-czern); stroke-dasharray: 3 2.5; }
 .lm-wolny .zt .zd { opacity: .5; filter: none; }
 .lm-wolny .zt .f { fill: var(--g-biel); }
@@ -198,7 +192,7 @@
 
 /* poziomy: z daleka małe żetony i tylko najważniejsze punkty orientacyjne, z bliska duże */
 [data-poziom="1"] { --rozm: 24px; }
-[data-poziom="1"] .lm-miejsce:not(.lm-daleko) { display: none; }
+[data-poziom="1"] :is(.lm-miejsce:not(.lm-daleko), .lm-billboard) { display: none; }
 [data-poziom="1"] .zt .zr { display: none; }
 [data-poziom="1"] .lm-plakietka, [data-poziom="1"] .lm-ile { min-width: 13px; height: 13px; font-size: 9px; }
 [data-poziom="2"] { --rozm: 36px; }

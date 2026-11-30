@@ -976,6 +976,7 @@ class PunktBillboardu(Schemat):
     opis: str
     strefa: str
     geo: Geo   # rondo, przy którym stoi billboard (rzut jak w mapie: lublin.js)
+    zrodlo: str | None = None   # skąd położenie (OpenStreetMap, odnośnik) albo uwaga, że niezweryfikowane
 
 
 class KanalReklamy(Schemat):

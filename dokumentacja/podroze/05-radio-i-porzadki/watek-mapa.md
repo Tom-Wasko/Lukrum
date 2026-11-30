@@ -31,4 +31,42 @@
 - **Zrzuty ekranu:** galeria ikon (dla szefa) + mapa z nową ikoną (bar jasny, pewex ciemny).
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
+**Stan: Z7 pkt 1–2 i Z53 gotowe; Z7 pkt 3–4 (OSM) NIEWYKONANE: brak dostępu do sieci.**
+
+### Z7 – ikona lokalu
+- Galeria 6 wariantów (już istniało 6, nic nie dorysowywano): `_robocze/05-mapa/galeria-lokali.html` (serwer:
+  `python -m http.server -d` na tym folderze; `?p=bar|pewex|wysoka`) i zrzuty `galeria-lokali-{bar,pewex,wysoka}.png`.
+- Szef wybrał wariant 3 „Rożen z mięsem”. Wdrożone: w `ikony.js` rysunek rożna to teraz `lokal` (usunięte: budka,
+  pita, okienko, neon, rolka, `WARIANTY_LOKALU`, `IKONA_LOKALU`), `WG_RODZAJU.lokal = "lokal"`; usunięty
+  `podglad_lokali.html` i nieużywana reguła `.zt .t` (tekst neonu). Dla gracza nic się nie zmienia (rożen był już na mapie).
+- Zrzuty mapy z ikoną: `_robocze/05-mapa/mapa-bar-jasny.png`, `mapa-pewex-ciemny.png`.
+- **Punkty orientacyjne vs OSM: nie sprawdzone.** `curl` do Overpass odmowa uprawnień (blokada sieci), 3 zapytania
+  WebSearch nie zwróciły współrzędnych. Tabela porównania: brak, żadnych `xy`/`geo` nie ruszano. Do zrobienia przez Archiego/szefa
+  z dostępem do sieci (10 punktów `dodatkowe` + Auchan, błonia, Lidl).
+- „Zakrystia akustyczna” w katedrze i „most Lutosławskiego”: bez nowych źródeł (jak w raporcie podróży 04: niepotwierdzone).
+
+### Z53
+- **Billboardy:** `zrodlo` dopisane do 3 punktów w `dane/mapa/reklama.yaml` (wymagało pola `zrodlo: str | None` w
+  `PunktBillboardu`, `silnik/schematy.py`: jedna linia, spoza briefu, konieczna). Położenia **niezweryfikowane**, napisane to wprost:
+  - KUL (51.25584, 22.50721): ok. 3,7 km od centrum, wygląda na błędne; zostawione, uwaga w `zrodlo`. Do poprawy po sprawdzeniu w OSM.
+  - Thatcher: nazwa ronda potwierdzona w OSM (Rondo Margaret Thatcher, uchwała RM Lublin 15.10.2020), ale OSM wiąże je z okolicą
+    Bursaków/ul. Rapackiego, a nasz punkt to północny Czechów; zostawione, uwaga w `zrodlo`.
+  - Dmowskiego: bez źródła współrzędnych. Współrzędnych billboardów nie zmieniałem (majster może je zmieniać na `maciex`).
+- **Niezależność od strefy:** działa (`billboardy()` nie filtruje po strefie); dodany test
+  `test_billboardy_na_mapie_nie_zaleza_od_strefy_kampanii`.
+- **Debet (Z52):** znacznik `debet_naliczony` już był; dodany test `test_oplata_debetu_naliczana_raz_takze_gdy_minus_powstaje_po_rozliczeniu_banku`
+  (minus w banku / bez minusu / minus po banku: opłata raz). Balans `balans.symuluj 12 sredni 7`: przed (nowa ścieżka wyłączona) → po:
+  agresywny gotówka 3285 → 3234 (−51 zł), pozostali bez zmian, średnia poziomu 63458 → 63448. Wpływ znikomy.
+- **Drobne:** CSS `.lm-billboard` złączony z `.lm-miejsce` (zmienne motywów, bez duplikatu; mniejszy kafel; ukryty przy najmniejszym
+  przybliżeniu); opis miny: „Imię: zmęczenie / dobry nastrój…” (bez „osoby w zespole”, `swiat.js`);
+  notatka `dokumentacja/funkcje/historie-parkowe-i-billboardy.md`. README/INSTRUKCJA bez zmian (dla gracza nic nowego).
+
+### Dowody
+- `pytest -q -p no:cacheprovider` (pełne) → `1033 passed in 422.23s (0:07:02)`
+- `ruff check .` → `All checks passed!`
+- `silnik.dane sprawdz` → `Dane w porządku: ... (wersja e7df3a7e0cd3).`
+- `node --check` (ikony.js, swiat.js) → OK. Serwer 8785 zatrzymany.
+
+### Propozycje
+- Dokończyć porównanie z OSM z dostępem do sieci (osobne małe zadanie); najpierw billboard KUL.
+- Uwaga: do worktree dopisałem niecommitowaną bazę lokalną `gra/db.sqlite3` (gra pokazowa, konto mg), jest w .gitignore.

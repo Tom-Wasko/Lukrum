@@ -246,3 +246,13 @@ def test_billboardy_na_mapie_tylko_przy_aktywnej_kampanii():
     cudza = {"kampanie": {"B": {"wydatki": 1.0, "kampanie": [bill]}, "A": {"wydatki": 0, "kampanie": []}}}
     assert rk.billboardy(dane, [], cudza, "A") == wlasne                  # cudza kampania z poprzedniej rundy
     assert rk.billboardy(dane, [], {"kampanie": {"A": {"kampanie": [bill]}}}, "A") == []   # własna z przeszłości
+
+
+@pytest.mark.dane_gry
+def test_billboardy_na_mapie_nie_zaleza_od_strefy_kampanii():
+    """Decyzja szefa 25.11: kampania w dowolnej strefie zapala wszystkie punkty billboardów na mapie."""
+    dane = dane_domyslne()
+    bill = {"agencja": "fala_koziolka", "kanal": "billboard", "faza": "trwa", "emisje": 3}
+    wyniki = [rk.billboardy(dane, [{**bill, "strefa": s}], None, "A") for s in ("centrum", "akademickie", "czechow", "dworzec")]
+    assert all(len(w) == 3 and w == wyniki[0] for w in wyniki)
+    assert {p["strefa"] for p in wyniki[0]} == {"centrum", "akademickie", "czechow"}

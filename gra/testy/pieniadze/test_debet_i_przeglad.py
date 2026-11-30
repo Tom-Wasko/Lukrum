@@ -136,3 +136,29 @@ def test_firma_bezczynna_ma_najwyzej_100_punktow_w_tygodniu():
         assert s.wyniki[r]["Bez"]["karta"]["punkty"] <= 100, r
         assert s.wyniki[r]["Bot"]["karta"]["punkty"] > 200 or r == 2
     assert s.wyniki[6]["Bez"]["karta"]["dzialy"]["bezpieczenstwo"]["punkty"] == pytest.approx(0)
+
+
+def test_oplata_debetu_naliczana_raz_takze_gdy_minus_powstaje_po_rozliczeniu_banku():
+    """Z52/Z53: znacznik `debet_naliczony` chroni przed drugą opłatą; bez minusu go nie ma (runda.py dolicza wtedy opłatę)."""
+    d = dane_domyslne()
+    # (1) minus już przy rozliczeniu banku: opłata raz, znacznik ustawiony – runda.py nie dolicza drugi raz
+    f = Firma(nazwa="A", gotowka=0, bank="Kmicic", debet_wlaczony=True)
+    f.gotowka = -2000.0
+    ks, rach = Ksiega(), Rachunek()
+    wyrownaj_gotowke(f, rach)
+    info = _tydzien(f, ks, rach, d)
+    assert info["debet_naliczony"] is True
+    oplat = [o for o in rach.operacje if "Opłata za tydzień na minusie" in o["opis"]]
+    assert len(oplat) == 1
+    # (2) brak minusu przy rozliczeniu banku: żadnej opłaty i żadnego znacznika
+    g = Firma(nazwa="B", gotowka=5000.0, bank="Kmicic", debet_wlaczony=True)
+    ks2, rach2 = Ksiega(), Rachunek()
+    info2 = _tydzien(g, ks2, rach2, d)
+    assert "debet_naliczony" not in info2 and "debet" not in info2
+    # (3) minus powstał dopiero po rozliczeniu banku (podatki, biuro): jedno wywołanie nalicza opłatę raz
+    g.gotowka = -1000.0
+    wyrownaj_gotowke(g, rach2)
+    assert g.debet == 1000
+    bk.oplata_debetu(d, g, ks2, rach2, info2)
+    assert info2["debet_naliczony"] is True
+    assert len([o for o in rach2.operacje if "Opłata za tydzień na minusie" in o["opis"]]) == 1
