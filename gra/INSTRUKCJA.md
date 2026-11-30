@@ -487,7 +487,7 @@ na tablicy w parku otwiera te same kartki.
 
 **Wypadki w lokalu.** Czasem coś przytrafia się tylko jednej drużynie – rożen odmawia posłuszeństwa, kot sąsiada wchodzi
 do kuchni. Wypadki kosztują, a **ubezpieczenie** (od tygodnia 4, u ubezpieczyciela przy Zana) zwraca część szkody po
-okresie karencji. Im dłużej spokojnie, tym ryzyko wypadku rośnie, a po wypadku wraca do niskiego poziomu.
+okresie karencji. Gdy macie kilka lokali, wypadek dotyczy jednego z nich (jego nazwa jest przy sprawie i na tablicy ogłoszeń) – szkoda i mniejszy ruch gości są tylko tam. Im dłużej spokojnie, tym ryzyko wypadku rośnie, a po wypadku wraca do niskiego poziomu.
 
 **Falafel.** Nie wszyscy stali bywalcy kebabu są gotowi na kebab bez mięsa – po wprowadzeniu falafela do karty jest
 niewielka szansa, że ktoś przyjdzie wyrazić swoje zdanie zrolowaną gazetką promocyjną. Zdarza się najwyżej raz na grę

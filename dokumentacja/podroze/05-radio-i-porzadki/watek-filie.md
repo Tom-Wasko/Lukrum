@@ -33,4 +33,31 @@
 - **Dokumenty:** `gra/dokumentacja/OPIS_GRY.md`, INSTRUKCJA (jeśli opisuje wydarzenia), notatka `dokumentacja/funkcje/`.
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
+**Zrobione (gałąź `worktree-podroz-05-filie`, 3 commity):**
+- Wypadek ma lokal (`OtwartaHistoria.lokal`), losowany z działających lokali drużyny osobnym strumieniem
+  (`awarie.lokal_wypadku`); ciąg dalszy zostaje w tym lokalu. Skutek popytu działa tylko na ten lokal
+  (`Efekt.lokal`, `zdarzenia.mnozniki_lokali`, mnożenie ofert lokalu w `runda.py`); szkoda ma lokal w wyniku i nazwę
+  lokalu w księdze (przy kilku lokalach). Jeden lokal: efekt ogólny jak dawniej.
+- Widok: `lokal`, `lokal_nazwa` (nazwa tylko przy kilku lokalach). Panel: karta sprawy i wynik („wypadek w lokalu:
+  Nazwa”), nowa sekcja „W lokalach” na tablicy ogłoszeń z przyciskiem do zakładki „Mój lokal”.
+- Raport `dokumentacja/wiedza/analizy/popyt-z-mapy.md` (3 warianty, rekomendacja A). Notatka
+  `dokumentacja/funkcje/Wydarzenia-w-filiach.md`, OPIS_GRY, INSTRUKCJA.
+
+**Dowody:**
+- `balans.symuluj 12 sredni 7`: przed i po identyczne (różni się tylko czas); każdy bot ma 1 lokal.
+- `pytest testy/swiat/test_awarie.py` → 8 passed (nowy test `test_wypadek_w_konkretnym_lokalu_filii`).
+- Pełne testy: `pytest -q` → `1032 passed in 396.12s`. `ruff check .` → All checks passed. `node --check` pulpit.js i
+  zdarzenia.js → ok.
+
+**Odstępstwa i uwagi:**
+- **Brak 2 zrzutów ekranu.** Boty nie kupują drugiego lokalu, więc gra pokazowa nie ma filii; przygotowanie takiej gry
+  w bazie Django to osobna robota. Do nadrobienia (np. w wątku z grą testową).
+- Poza listą plików ruszyłem: `silnik/model.py` (2 pola), `silnik/runda.py` (3 linie, mnożnik popytu lokalu),
+  `pulpit.js` (nowa sekcja i akcja `pp-zdarzenia`, bez radia). Licznik na dzwonku tablicy nadal liczy tylko parki i
+  miasto (test `test_tablica_wydarzen_liczy_parki…` tego wymaga, nie osłabiałem go).
+- Lokal losowany równo, nie ważony ruchem lokalu. Parki i bank żywności nadal dotyczą całej firmy.
+- Nie dotykałem `parki.yaml` ani pól danych.
+
+## Propozycje
+- Ważyć wybór lokalu wypadku ruchem lokalu albo zapasem (jak chciał brief „np.”).
+- Zrzuty z filią po przygotowaniu gry testowej z 2 lokalami.

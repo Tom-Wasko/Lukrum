@@ -215,6 +215,9 @@ def przelicz_runde(dane: Dane, stan: StanGry, decyzje: dict[str, dict], konfigur
                 "reklama": 0.0, "mnoznik_firmy": mn_firmy,
                 "zadowolenie": pp.mnoznik_zadowolenia(dane, zk),
                 "reklama_strefy": (kampanie or {}).get("firmy", {}).get(nazwa, {})})
+            for lok, m in zd.mnozniki_lokali(f, r).items():   # wypadek w jednym lokalu (filii) – tylko jego popyt
+                for o in oferty_lok[nazwa].get(lok, {}).values():
+                    o["mnoznik_firmy"] *= m
             pm.efekty_ofert(dane, f, oferty_lok[nazwa], r, pp.dni_rundy(dane, r))
         strefowy = pp.rynek_lokali(dane, s.firmy, oferty_lok, r, ziarno, (kampanie or {}).get("pula"),
                                    {n: info[n].get("przewozy") or [] for n in nazwy})

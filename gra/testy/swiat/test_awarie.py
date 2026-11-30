@@ -151,3 +151,36 @@ def test_widok_api_i_gra_bez_lokali():
     assert U["decyzja"]["nowe"] == ["lokal"] and U["decyzja"]["skladki"] > 0
     assert any(p["opis"].startswith(aw.SKLADKA) for p in v["koszty_decyzji"])
     assert any(b["zakladka"] == aw.ZAKLADKA for b in v["lista_bledow"])
+
+
+def test_wypadek_w_konkretnym_lokalu_filii(pewne_wypadki):
+    """Drużyna z 2 lokalami: wypadek ma lokal, szkoda i popyt trafiają w ten lokal, panel dostaje nazwę lokalu;
+    z jednym lokalem nazwy nie ma, a efekt popytu jest ogólny (wyniki jak dawniej)."""
+    from silnik.model import Firma, Lokal
+    from silnik.swiat import zdarzenia as zd
+    dane = dane_domyslne()
+    l1, l2 = "centrum_3", "stare_miasto_1"
+
+    def mk(*ids):
+        return Firma(nazwa="A", gotowka=0, lokale=[Lokal(id=i, forma="najem", od_rundy=1, dziala_od=1) for i in ids])
+
+    f = mk(l1, l2)
+    assert {aw.lokal_wypadku(f, r, 1) for r in range(2, 40)} == {l1, l2}   # losowane z lokali drużyny
+    assert aw.lokal_wypadku(f, 5, 1) == aw.lokal_wypadku(f, 5, 1)          # deterministycznie
+    assert aw.lokal_wypadku(mk(l1), 5, 1) == l1 and aw.lokal_wypadku(Firma(nazwa="A", gotowka=0), 5, 1) is None
+    r = next(r for r in range(4, 60) if aw.startuje(dane, f, r, 1))
+    oh = next(h for h in zd.aktywne(dane, f, r, 1) if h.zrodlo == "wypadek")
+    assert oh.lokal == aw.lokal_wypadku(f, r, 1)
+    w = next(x for x in zd.widok(dane, f, r, 1, {}, "A")["aktywne"] if x["wypadek"])
+    assert w["lokal"] == oh.lokal and w["lokal_nazwa"] == dane.lokale[oh.lokal]["nazwa"]
+    w1 = next(x for x in zd.widok(dane, mk(l1), r, 1, {}, "A")["aktywne"] if x["wypadek"])
+    assert w1["lokal_nazwa"] is None
+    # skutek popytu: tylko w lokalu wypadku; z jednym lokalem – ogólny, jak dawniej
+    ks, rach = Ksiega(), Rachunek()
+    zd._skutek(f, {"typ": "popyt", "mnoznik": 0.9, "rund": 2, "opis": "x"}, "h", r, ks, rach, [], dane, oh.lokal)
+    assert zd.mnozniki_lokali(f, r) == {oh.lokal: pytest.approx(0.9)} and zd.mnoznik_popytu(f, r) == 1.0
+    f1 = mk(l1)
+    zd._skutek(f1, {"typ": "popyt", "mnoznik": 0.9, "rund": 2, "opis": "x"}, "h", r, ks, rach, [], dane, None)
+    assert zd.mnoznik_popytu(f1, r) == pytest.approx(0.9) and zd.mnozniki_lokali(f1, r) == {}
+    sz = aw.szkoda(dane, f, {"kwota": 100, "polisa": None, "opis": "t"}, aw.historie(dane)[oh.historia], r, ks, rach, oh.lokal)
+    assert sz["lokal"] == oh.lokal
