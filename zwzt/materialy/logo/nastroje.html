@@ -1,0 +1,130 @@
+<title>Logo LUKRUM: nastroje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&family=Yellowtail&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: tablica nastrojów do rozmowy z szefem
+   IDEA ściana z szyldami i drobiazgami z PRL-owskiego lokalu i planszy; każdy kafel to inny pomysł
+   PICTURE 8 szkiców jako SVG, duże kafle
+   COLOUR paleta bar mleczny: czerwień #c2302a, tusz #1d2721, papier #e9ede3, noc #121815 z neonem
+   TYPE Alfa Slab One + Oswald, tekst PT Sans; w szkicach też Yellowtail (neon pisany) i Courier Prime (paragon)
+   LAYOUT siatka 4 x 2 na laptopie, 2 kolumny przy 720 px, 1 na telefonie */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c);--r:#c2302a;--t:#1d2721;--p:#e9ede3;--n:#121815;--neon:#ff5a4e;--neon2:#62c3e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1360px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 24px/1.2 Oswald,sans-serif;margin:0 0 10px}
+.lead{color:var(--ink2);max-width:68ch;margin:10px 0 0}
+.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:22px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.k svg{display:block;width:100%;aspect-ratio:3/2}
+.k .o{padding:12px 14px 14px;display:grid;gap:4px}
+.k h3{font:600 19px/1.2 Oswald,sans-serif;margin:0}
+.k p{margin:0;font-size:15px;color:var(--ink2)}
+.k .skad{font-size:14px}
+.wnioski{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.blok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.blok ul{margin:0;padding-left:18px}.blok li{padding:3px 0}
+a{color:inherit}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="luk" d="M120 80 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"/>
+</defs></svg>
+
+<header class="band">
+  <h1>Logo LUKRUM: tablica nastrojów</h1>
+  <p class="lead">Osiem szybkich szkiców zamiast dopracowanych logo. Każdy to inny pomysł na duszę gry: PRL-owski lokal, plansza i rywalizacja, swojsko i z przymrużeniem oka. Żaden nie wiąże się z kebabem ani z Lublinem, więc pasuje też do innych miast i branż. Wskaż, które kafle „są LUKRUM”, a które nie. Z wybranych zrobię logo.</p>
+  <div class="siatka">
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Neon pisany">
+    <rect width="240" height="160" fill="var(--n)"/>
+    <g filter="url(#gl)"><text x="120" y="88" text-anchor="middle" font-family="Yellowtail,cursive" font-size="64" fill="none" stroke="var(--neon)" stroke-width="2.6">Lukrum</text>
+    <path d="M52 108 Q120 126 182 100 L176 92 M182 100 L172 106" fill="none" stroke="var(--neon2)" stroke-width="3" stroke-linecap="round"/></g></svg>
+    <div class="o"><h3>1. Neon pisany</h3><p>Nazwa jak rurka neonu nad lokalem, z podkreśleniem, które kończy się strzałką w górę.</p><p class="skad">Inspiracja: pisane neony PRL nad sklepami i kawiarniami.</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Tabliczka emaliowana">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <rect x="22" y="34" width="196" height="92" rx="12" fill="var(--r)"/><rect x="30" y="42" width="180" height="76" rx="7" fill="none" stroke="#f6f4ea" stroke-width="2.5"/>
+    <circle cx="36" cy="40" r="2.5" fill="#f6f4ea"/><circle cx="204" cy="40" r="2.5" fill="#f6f4ea"/>
+    <text x="120" y="88" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" letter-spacing="5" fill="#f6f4ea">LUKRUM</text>
+    <text x="120" y="108" text-anchor="middle" font-family="Oswald" font-weight="500" font-size="11" letter-spacing="2" fill="#f6f4ea">CZYNNE DO ODWOŁANIA</text></svg>
+    <div class="o"><h3>2. Tabliczka emaliowana</h3><p>Szyld jak z drzwi lokalu, z żartem pod nazwą. Podpis zmienia się z branżą („bar”, „zakład”, „sklep”).</p><p class="skad">Inspiracja: emaliowane tabliczki sklepów i barów mlecznych.</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Pionek skarbonka">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <circle cx="120" cy="50" r="22" fill="var(--r)"/><rect x="110" y="40" width="20" height="5" rx="2.5" fill="var(--p)"/>
+    <path d="M104 72 L136 72 L148 118 L92 118 Z" fill="var(--r)"/><rect x="84" y="116" width="72" height="12" rx="6" fill="var(--t)"/>
+    <circle cx="120" cy="20" r="9" fill="#e0a526" stroke="var(--t)" stroke-width="2"/>
+    <text x="120" y="152" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="17" letter-spacing="6" fill="var(--t)">LUKRUM</text></svg>
+    <div class="o"><h3>3. Pionek-skarbonka</h3><p>Pionek z planszy ma w głowie szczelinę skarbonki, a moneta właśnie wpada do środka. Gra i oszczędzanie w jednym prostym znaku.</p><p class="skad">Inspiracja: geometryczne znaki Karola Śliwki (prosta forma, jeden pomysł).</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Pola planszy">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <g font-family="Alfa Slab One" font-size="24" text-anchor="middle">
+    <rect x="18" y="58" width="32" height="40" rx="4" fill="var(--r)"/><text x="34" y="87" fill="#f6f4ea">L</text>
+    <rect x="52" y="58" width="32" height="40" rx="4" fill="#f6f4ea" stroke="var(--t)" stroke-width="2"/><text x="68" y="87" fill="var(--t)">U</text>
+    <rect x="86" y="58" width="32" height="40" rx="4" fill="#f6f4ea" stroke="var(--t)" stroke-width="2"/><text x="102" y="87" fill="var(--t)">K</text>
+    <rect x="120" y="58" width="32" height="40" rx="4" fill="#f6f4ea" stroke="var(--t)" stroke-width="2"/><text x="136" y="87" fill="var(--t)">R</text>
+    <rect x="154" y="58" width="32" height="40" rx="4" fill="#f6f4ea" stroke="var(--t)" stroke-width="2"/><text x="170" y="87" fill="var(--t)">U</text>
+    <rect x="188" y="58" width="32" height="40" rx="4" fill="#e0a526" stroke="var(--t)" stroke-width="2"/><text x="204" y="87" fill="var(--t)">M</text></g>
+    <text x="34" y="114" text-anchor="middle" font-family="Oswald" font-size="10" letter-spacing="1" fill="var(--t)">START</text>
+    <circle cx="204" cy="40" r="8" fill="var(--t)"/><path d="M198 52 L210 52 L206 44 L202 44 Z" fill="var(--t)"/>
+    <path d="M40 128 Q120 142 200 124" fill="none" stroke="var(--t)" stroke-width="2" stroke-dasharray="4 5"/></svg>
+    <div class="o"><h3>4. Pola planszy</h3><p>Każda litera to pole na planszy: od czerwonego STARTU po złote M, na którym stoi pionek. Widać, że to gra i że jest wyścig.</p><p class="skad">Inspiracja: plansze gier rodzinnych i pola z literami.</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Moneta jeden lukr">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <circle cx="120" cy="80" r="66" fill="#d9d4c4" stroke="var(--t)" stroke-width="3"/><circle cx="120" cy="80" r="46" fill="none" stroke="var(--t)" stroke-width="1.5"/>
+    <text font-family="Oswald" font-weight="600" font-size="12" letter-spacing="3" fill="var(--t)"><textPath href="#luk" startOffset="0">LUKRUM · GRA EKONOMICZNA · LUKRUM · ZYSK ·</textPath></text>
+    <text x="120" y="92" text-anchor="middle" font-family="Alfa Slab One" font-size="44" fill="var(--r)">1</text>
+    <text x="120" y="110" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="13" letter-spacing="2" fill="var(--t)">LUKR</text></svg>
+    <div class="o"><h3>5. Moneta „1 lukr”</h3><p>Własna waluta z przymrużeniem oka. Moneta może też wyglądać w grze jak żeton punktów.</p><p class="skad">Inspiracja: monety PRL z napisem dookoła (bez godła).</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Kostka">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <rect x="40" y="38" width="76" height="76" rx="14" fill="#f6f4ea" stroke="var(--t)" stroke-width="3"/>
+    <circle cx="58" cy="56" r="7" fill="var(--t)"/><circle cx="98" cy="56" r="7" fill="var(--t)"/><circle cx="58" cy="96" r="7" fill="var(--t)"/><circle cx="98" cy="96" r="7" fill="var(--t)"/>
+    <path d="M78 66 L88 84 L68 84 Z" fill="var(--r)"/>
+    <text x="128" y="90" font-family="Alfa Slab One" font-size="26" fill="var(--t)">LUKRUM</text></svg>
+    <div class="o"><h3>6. Kostka z zyskiem</h3><p>Kostka do gry, w której środkowe oczko zamieniło się w strzałkę zysku. Szczęście i decyzje w jednym znaku.</p><p class="skad">Inspiracja: rekwizyty z gier planszowych.</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Paragon">
+    <rect width="240" height="160" fill="var(--p)"/>
+    <path d="M66 14 H174 V138 l-9 8 -9 -8 -9 8 -9 -8 -9 8 -9 -8 -9 8 -9 -8 -9 8 -9 -8 -9 8 -9 -8 Z" fill="#fbfaf4" stroke="var(--t)" stroke-width="1.5"/>
+    <g font-family="'Courier Prime',monospace" font-weight="700" fill="var(--t)">
+    <text x="120" y="42" text-anchor="middle" font-size="22">LUKRUM</text>
+    <text x="76" y="66" font-size="9">1 x pomysł ........ 0,00</text>
+    <text x="76" y="80" font-size="9">1 x praca ......... 7 dni</text>
+    <text x="76" y="94" font-size="9">1 x ryzyko ........ tak</text>
+    <line x1="76" y1="102" x2="164" y2="102" stroke="var(--t)" stroke-dasharray="2 2"/>
+    <text x="76" y="118" font-size="11">RAZEM: ZYSK ▲</text></g></svg>
+    <div class="o"><h3>7. Paragon</h3><p>Logo jak nagłówek paragonu z kasy, a pod nim żart z rachunkiem gry. Dobre na materiały i karty drużyn.</p><p class="skad">Inspiracja: paragony i bloczki kelnerskie.</p></div></article>
+
+  <article class="k"><svg viewBox="0 0 240 160" role="img" aria-label="Neon usługowy">
+    <rect width="240" height="160" fill="var(--n)"/>
+    <g filter="url(#gl)">
+    <rect x="26" y="34" width="188" height="92" rx="10" fill="none" stroke="var(--neon2)" stroke-width="2.5"/>
+    <text x="120" y="88" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="44" letter-spacing="4" fill="none" stroke="var(--neon)" stroke-width="2.4">LUKRUM</text>
+    <text x="120" y="112" text-anchor="middle" font-family="Oswald" font-weight="500" font-size="12" letter-spacing="3" fill="var(--neon2)">USŁUGI ZYSKOWE</text></g></svg>
+    <div class="o"><h3>8. Neon usługowy</h3><p>Neony w PRL nie reklamowały marek, tylko usługi („BAR MLECZNY”, „KINO”). LUKRUM udaje taki neon: „usługi zyskowe”.</p><p class="skad">Inspiracja: kolekcja Muzeum Neonów w Warszawie.</p></div></article>
+
+  </div>
+</header>
+
+<section class="band">
+  <h2>Co znalazłem</h2>
+  <div class="wnioski">
+    <div class="blok"><ul>
+      <li>Karol Śliwka, autor ponad 400 znaków PRL (m.in. PKO): jedna prosta forma i jeden pomysł, który widać od razu. <a href="https://www.logodesignlove.com/karol-sliwka">logodesignlove</a>, <a href="https://europeandesign.org/karol-sliwka-polish-design-polish-designers/">europeandesign</a></li>
+      <li>Neony PRL wskazywały usługi, nie marki, bo nie było wolnego rynku. <a href="https://android.com.pl/tech/1037171-historia-neony-polska-tradycja-obecnie/">android.com.pl</a>, <a href="https://en.wikipedia.org/wiki/Neon_Museum,_Warsaw">Muzeum Neonów</a></li>
+    </ul></div>
+    <div class="blok"><ul>
+      <li>Z pracy CJ Cawleya: znak ma swoją historię, działa w małym rozmiarze i ma wersje (pełna, znak, skrót).</li>
+      <li>Wszystkie szkice biorą kolory z palety gry, więc logo przebierze się razem z branżą albo miastem.</li>
+      <li>Regulamin ZwzT: logo unikatowe, z elementem graficznym zaprojektowanym przez zespół, nie zdjęcie.</li>
+    </ul></div>
+  </div>
+</section>

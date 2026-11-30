@@ -1,74 +1,56 @@
 <title>Logo LUKRUM: propozycje</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&family=Yellowtail&family=Lobster&family=Mr+Dafoe&family=Grand+Hotel&family=Damion&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: rozmowa projektowa z szefem, trzy warianty obok siebie
-   IDEA szyld lokalu: w dzień malowany szyld, w nocy neon; logo przebiera się w kolory branży
-   PICTURE trzy sygnety L▲ duże, każdy na kafelku dzień i noc
-   COLOUR paleta gry (bar mleczny / pewex / noc / przykład innej branży), tło strony neutralne
-   TYPE Alfa Slab One + Oswald (kroje gry), tekst PT Sans
-   LAYOUT laptop: tytuł + przełącznik palet, trzy kolumny wariantów, niżej system; telefon: jedna kolumna */
-:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#ffffff,#1c1f1c)}
+/* VOICE everyday: runda 3, szef wybrał „szyld nad planszą”: zawijasy + pola-rundy
+   IDEA sześć iteracji tego samego szyldu: inny krój pisany, inna rama, inny pomysł na rundy
+   PICTURE każda iteracja: szyld dzień, szyld noc, znak dzień/noc, małe rozmiary
+   COLOUR paleta gry przełączana u góry; złoto mety stałe
+   TYPE kroje pisane z Google Fonts (OFL/Apache), nagłówki Alfa Slab One + Oswald, tekst PT Sans
+   LAYOUT trzy kolumny na laptopie, dwie przy ~800 px, jedna na telefonie */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root{--p-papier:#e9ede3;--p-tusz:#1d2721;--p-akcent:#c2302a;--p-akcent2:#2f6f8f;--p-noc:#121815;--p-neon:#ff5a4e;--p-neon2:#62c3e6}
-:root[data-pal=pewex]{--p-papier:#efe7d6;--p-tusz:#2a2118;--p-akcent:#a84a0e;--p-akcent2:#1f5c4d;--p-noc:#1b1510;--p-neon:#ff8a3d;--p-neon2:#4fd1a8}
-:root[data-pal=zwzt]{--p-papier:#f6eef2;--p-tusz:#24161e;--p-akcent:#d6007d;--p-akcent2:#2f6f8f;--p-noc:#170f14;--p-neon:#ff3fa4;--p-neon2:#62c3e6}
-:root[data-pal=kawa]{--p-papier:#f3ece2;--p-tusz:#2b1d14;--p-akcent:#8a4b1c;--p-akcent2:#4f7d3a;--p-noc:#1a120c;--p-neon:#ffb347;--p-neon2:#8fd16a}
+:root{--p-papier:#e9ede3;--p-biel:#f6f4ea;--p-tusz:#1d2721;--p-akcent:#c2302a;--p-noc:#121815;--p-neon:#ff5a4e;--p-neon2:#62c3e6;--zloto:#e0a526;--zloto-n:#ffd166}
+:root[data-pal=pewex]{--p-papier:#efe7d6;--p-biel:#faf5ea;--p-tusz:#2a2118;--p-akcent:#a84a0e;--p-noc:#1b1510;--p-neon:#ff8a3d;--p-neon2:#4fd1a8}
+:root[data-pal=zwzt]{--p-papier:#f6eef2;--p-biel:#fdf8fa;--p-tusz:#24161e;--p-akcent:#d6007d;--p-noc:#170f14;--p-neon:#ff3fa4;--p-neon2:#62c3e6}
+:root[data-pal=kawa]{--p-papier:#f3ece2;--p-biel:#fbf7f0;--p-tusz:#2b1d14;--p-akcent:#8a4b1c;--p-noc:#1a120c;--p-neon:#ffb347;--p-neon2:#8fd16a}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
-h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;letter-spacing:-.01em;margin:0}
-h2{font:600 26px/1.15 Oswald,sans-serif;margin:0 0 12px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1360px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 24px/1.2 Oswald,sans-serif;margin:0 0 10px}
 h3{font:600 22px/1.2 Oswald,sans-serif;margin:0}
-.lead{color:var(--ink2);max-width:62ch;margin:10px 0 0}
+.lead{color:var(--ink2);max-width:66ch;margin:10px 0 0}
 .gora{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
 .palety{display:flex;flex-wrap:wrap;gap:8px}
 .palety button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .palety button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
 .kr{width:14px;height:14px;border-radius:50%;display:inline-block}
-.warianty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.warianty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:22px}
 .w{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.kafle{display:grid;grid-template-columns:1fr 1fr}
-.kafel{aspect-ratio:1/1;display:grid;place-items:center;position:relative}
-.kafel svg{width:72%;height:72%}
-.kafel span{position:absolute;left:10px;bottom:8px;font-size:13px;opacity:.75}
-.dzien{background:var(--p-papier);color:var(--p-tusz)}
-.noc{background:var(--p-noc);color:#e8e6dc}
-.opis{padding:16px 18px 18px;display:grid;gap:12px}
-.znak{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px}
-.znak svg.syg{width:56px;height:56px;flex:none}
-.znak .slowo{font-size:34px;line-height:1}
-.male{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
-.male .pudlo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
-.historia{margin:0;color:var(--ink)}
-.pm{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
-.pm li{padding:2px 0}
-.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--p-akcent) 18%,var(--card));margin-left:8px;vertical-align:3px}
-.system{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.blok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.blok ul{margin:0;padding-left:18px}
-.blok li{padding:3px 0}
-.wzor{height:120px;border-radius:12px;margin-top:12px;background:var(--p-papier);overflow:hidden}
-.wzor svg{width:100%;height:100%;display:block}
-.zrodla{font-size:14px;color:var(--ink2)}
-.zrodla a{color:inherit}
+.pole{padding:16px 14px;display:grid;place-items:center}
+.pole svg.napis{width:100%;max-width:360px;height:auto}
+.dzien{background:var(--p-papier)}
+.noc{background:var(--p-noc)}
+.znaki{display:grid;grid-template-columns:1fr 1fr 1.3fr}
+.znaki .pole svg{width:84px;height:84px}
+.male{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.opis{padding:14px 18px 18px;display:grid;gap:8px}
+.opis p{margin:0}
+.krój{font-size:14px;color:var(--ink2)}
+.blok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.blok ul{margin:0;padding-left:18px}.blok li{padding:3px 0}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="poswiata" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
 
 <header class="band">
   <div class="gora">
     <div>
-      <h1>Logo LUKRUM</h1>
-      <p class="lead">Trzy wersje znaku L▲ z napisem w stylu szyldu. Każdą pokazuję w dzień (malowany szyld) i w nocy (neon). Kolory zmieniają się razem z paletą gry, dlatego logo dopasuje się też do innej branży w przyszłości.</p>
+      <h1>Logo LUKRUM: runda 3</h1>
+      <p class="lead">Sześć wersji szyldu nad planszą. Pola pod napisem to rundy gry (tygodnie), pionek idzie po nich do złotej mety. Każda wersja ma inny pisany krój i inny pomysł na ramę albo rundy. Paletę przełączasz u góry.</p>
     </div>
     <div class="palety" id="palety" role="group" aria-label="Paleta"></div>
   </div>
@@ -76,98 +58,73 @@ h3{font:600 22px/1.2 Oswald,sans-serif;margin:0}
 </header>
 
 <section class="band">
-  <h2>System wokół logo</h2>
-  <div class="system">
-    <div class="blok">
-      <h3>Wnioski z pracy CJ Cawleya</h3>
-      <ul>
-        <li>Każdy element ma swoją historię. U nas: L jak LUKRUM i Lublin, ▲ jak zysk.</li>
-        <li>Znak musi być czytelny w bardzo małych rozmiarach, dlatego sprawdzamy go przy 16 i 32 px.</li>
-        <li>Marka ma kilka wersji: pełny napis, sam znak i skrót na drobiazgi (identyfikatory, naklejki).</li>
-        <li>Z elementów logo powstaje wzór na plakaty, karty drużyn i tło strony.</li>
-        <li>Najpierw geometria i prostota, ozdobniki potem.</li>
-      </ul>
-    </div>
-    <div class="blok">
-      <h3>Kolory z branży</h3>
-      <ul>
-        <li>Kształt logo jest stały, a kolory przychodzą z palety gry: bar mleczny, pewex albo nowa branża.</li>
-        <li>Wersja nocna to zawsze neon w kolorze akcentu, tak jak neony nad lokalami w grze.</li>
-        <li>Na formularze ZwzT i plakaty idzie wersja dzienna w palecie bar mleczny.</li>
-      </ul>
-    </div>
-    <div class="blok">
-      <h3>Wzór z elementów logo</h3>
-      <p class="historia">Znak powtórzony jak na kafelkach baru, do tła plakatu i kart drużyn.</p>
-      <div class="wzor" id="wzor"></div>
-    </div>
-  </div>
-  <p class="zrodla">Wymóg regulaminu ZwzT (s. 35): logo unikatowe, z elementem graficznym zaprojektowanym przez zespół, nie zdjęcie. Kroje Alfa Slab One i Oswald są na licencji OFL, więc wolno ich użyć w logo. Źródła o CJ Cawleyu: <a href="https://www.cjcawley.com/mike-lane/">Mike Lane</a>, <a href="https://www.cjcawley.com/dosti/">Dosti</a>, <a href="https://www.cjcawley.com/about-me/">o autorze</a>.</p>
+  <h2>Co dalej</h2>
+  <div class="blok"><ul>
+    <li>Wskaż wersję albo połączenie (np. krój z jednej, rama z drugiej).</li>
+    <li>Potem dopracuję litery ręcznie (zamienię je w krzywe, żeby logo nie zależało od czcionki) i zrobię SVG, PNG i wersję z nazwą do ZwzT.</li>
+    <li>Wszystkie kroje są darmowe do logo: OFL (Lobster, Mr Dafoe, Grand Hotel, Damion, Kaushan Script) albo Apache 2.0 (Yellowtail).</li>
+  </ul></div>
 </section>
 
 <script>
 {
 const PALETY=[["bar","Bar mleczny","#c2302a"],["pewex","Pewex","#a84a0e"],["zwzt","Amarant ZwzT","#d6007d"],["kawa","Inna branża (kawiarnia)","#8a4b1c"]];
-const WARIANTY=[
-  {id:"szyld",nazwa:"1. Szyld",rek:false,
-   hist:"Pełne L z trójkątem na szczycie: litera, która rośnie w górę. Najprostszy i najbardziej czytelny.",
-   plus:["najlepiej czytelny przy 16 px","mocny jak pieczątka na plakacie"],minus:["najmniej neonowy w dzień"],
-   slowo:"alfa"},
-  {id:"neon",nazwa:"2. Neon w ramce",rek:false,
-   hist:"L▲ wygięte z jednej rurki neonu w ramce szyldu, jak nad lokalem w grze.",
-   plus:["najwięcej klimatu PRL i nocy","ramka trzyma kształt na ikonce"],minus:["cieńsze linie słabiej widać przy 16 px"],
-   slowo:"oswald"},
-  {id:"odbicie",nazwa:"3. Odbicie",rek:true,
-   hist:"Linia idzie w dół, potem prosto, potem w górę ze strzałką: L zamienia się w wykres zysku. Start, praca, zysk.",
-   plus:["opowiada całą grę jednym ruchem","działa i jako szyld, i jako neon"],minus:["strzałka wymaga dopracowania przy 16 px"],
-   slowo:"alfa"}
+const K=noc=>noc
+  ?{akc:"var(--p-neon)",lin:"var(--p-neon2)",zl:"var(--zloto-n)",pion:"var(--zloto-n)",tlo:"none",slad:"none",num:"var(--p-neon2)",g:'filter="url(#gl)"',noc:true}
+  :{akc:"var(--p-akcent)",lin:"var(--p-tusz)",zl:"var(--zloto)",pion:"var(--p-tusz)",tlo:"var(--p-biel)",slad:"color-mix(in srgb,var(--p-akcent) 22%,var(--p-biel))",num:"var(--p-tusz)",g:"",noc:false};
+const pionek=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-30" r="7" fill="${c}"/><path d="M-5 -22 H5 L9 -4 H-9 Z" fill="${c}"/><rect x="-12" y="-5" width="24" height="5" rx="2.5" fill="${c}"/></g>`;
+const napis=(t,x,y,f,s,c,sw=2.4,extra="")=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="'${f}',cursive" font-size="${s}" ${extra} ${c.noc?`fill="none" stroke="${c.akc}" stroke-width="${sw}"`:`fill="${c.akc}"`}>${t}</text>`;
+/* pola-rundy: n pól od x0 do x1; opcje: dy (schodki), numery, zagrane (do którego pola ślad), pionek na polu p */
+function pola(c,{n=10,x0=22,x1=298,y=86,h=18,dy=0,numery=false,zagrane=0,p=n-1,skala=.6}){let o="";const krok=(x1-x0)/n,w=krok-4;
+  for(let i=0;i<n;i++){const x=x0+i*krok,yy=y-dy*i,pierw=i===0,ost=i===n-1;
+    const fill=c.noc?"none":pierw?c.akc:ost?c.zl:(i<zagrane?c.slad:"none");
+    const st=c.noc?(pierw?c.akc:ost?c.zl:c.lin):c.lin;
+    o+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${st}" stroke-width="1.8"/>`;
+    if(numery&&!pierw&&!ost)o+=`<text x="${x+w/2}" y="${yy+h-5}" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="${h*.62}" fill="${c.num}">${i+1}</text>`;
+    if(i===p)o+=pionek(x+w/2,yy-2,skala,c.pion);}
+  return o;}
+const svgN=(vb,o,c)=>`<svg class="napis" viewBox="${vb}" role="img" aria-label="LUKRUM"><g ${c.g}>${o}</g></svg>`;
+
+const W=[
+ {n:"1. Rundy z numerami",f:"Yellowtail",
+  o:"Klasyczny szyld, pod napisem tydzień po tygodniu: pola z numerami rund, przebyte rundy podbarwione, pionek w połowie gry.",
+  r:c=>`<rect x="10" y="8" width="300" height="108" rx="12" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5"/>`+napis("Lukrum",160,58,"Yellowtail",62,c)+pola(c,{n:10,numery:true,zagrane:6,p:5,y:90,skala:.5})},
+ {n:"2. Łuk nad lokalem",f:"Lobster",
+  o:"Szyld z łukiem jak nad wejściem do lokalu z lat 60. Gruby, wesoły krój, rundy na dole jak próg.",
+  r:c=>`<path d="M10 128 V58 Q160 -10 310 58 V128 Z" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5" stroke-linejoin="round"/>`+napis("Lukrum",160,88,"Lobster",58,c,2)+pola(c,{n:10,x0:22,x1:298,y:100}),vb:"0 0 320 136"},
+ {n:"3. Zawijas w trasę",f:"Mr Dafoe",
+  o:"Ostatnia litera kończy się zawijasem, który przechodzi w pola rund. Pola pną się schodkami w górę do mety.",
+  r:c=>`<rect x="10" y="8" width="300" height="108" rx="12" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5"/>`+napis("Lukrum",136,56,"Mr Dafoe",58,c,2.2)+
+   `<path d="M222 50 C262 56 262 96 236 98 C222 99 220 88 230 86" fill="none" stroke="${c.akc}" stroke-width="${c.noc?2.6:3.2}" stroke-linecap="round"/>`+
+   pola(c,{n:7,x0:40,x1:216,y:96,dy:2,h:14,p:6,skala:.42})},
+ {n:"4. Plansza dookoła",f:"Grand Hotel",
+  o:"Podwójna rama jak obrzeże planszy: rundy idą górą i dołem. Smukły, elegancki krój retro.",
+  r:c=>{let o=`<rect x="6" y="6" width="308" height="112" rx="14" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5"/><rect x="12" y="12" width="296" height="100" rx="10" fill="none" stroke="${c.lin}" stroke-width="1.2"/>`;
+   o+=pola(c,{n:12,x0:20,x1:300,y:18,h:12,p:-1})+pola(c,{n:12,x0:20,x1:300,y:94,h:12,p:11,skala:.45})+napis("Lukrum",160,76,"Grand Hotel",58,c,2);return o;}},
+ {n:"5. Szyld na łańcuchach",f:"Damion",
+  o:"Szyld zawieszony jak nad drzwiami kamienicy. Krój z zamaszystym pędzlem, rundy w pasku pod spodem.",
+  r:c=>`<path d="M70 0 V22 M250 0 V22" stroke="${c.lin}" stroke-width="2.5" stroke-dasharray="5 3"/><rect x="10" y="22" width="300" height="104" rx="12" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5"/>`+napis("Lukrum",160,80,"Damion",62,c,2.2)+pola(c,{n:10,y:100}),vb:"0 0 320 134"},
+ {n:"6. Kapsuła z zawijasem",f:"Kaushan Script",
+  o:"Zaokrąglony szyld jak tabliczka emaliowana, pod napisem zawijas-podkreślenie. Rundy jako kółka-żetony.",
+  r:c=>{let o=`<rect x="10" y="8" width="300" height="108" rx="54" fill="${c.tlo}" stroke="${c.lin}" stroke-width="2.5"/>`+napis("Lukrum",160,62,"Kaushan Script",52,c,2)+
+   `<path d="M92 72 C140 80 200 80 236 70" fill="none" stroke="${c.akc}" stroke-width="${c.noc?2.2:2.6}" stroke-linecap="round"/>`;
+   for(let i=0;i<9;i++){const x=72+i*22,pierw=i===0,ost=i===8;o+=`<circle cx="${x}" cy="96" r="7.5" fill="${c.noc?"none":pierw?c.akc:ost?c.zl:"none"}" stroke="${c.noc?(pierw?c.akc:ost?c.zl:c.lin):c.lin}" stroke-width="1.8"/>`;}
+   return o+pionek(248,95,.45,c.pion);}}
 ];
-const ksztalt={
-  szyld:(c)=>`<path d="M30 40 L44 18 L58 40 Z" fill="${c.a}"/><rect x="34" y="40" width="20" height="44" rx="3" fill="${c.a}"/><rect x="34" y="66" width="44" height="18" rx="3" fill="${c.a}"/>`,
-  neon:(c)=>`<rect x="10" y="10" width="80" height="80" rx="14" fill="none" stroke="${c.b}" stroke-width="5"/><path d="M42 30 L42 70 L68 70" fill="none" stroke="${c.a}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 40 L42 27 L52 40" fill="none" stroke="${c.a}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
-  odbicie:(c)=>`<path d="M24 18 L24 76 L52 76 L78 40" fill="none" stroke="${c.a}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 43 L79 38 L79 54" fill="none" stroke="${c.a}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`
-};
-const kolory=noc=>noc?{a:"var(--p-neon)",b:"var(--p-neon2)",t:"var(--p-neon)"}:{a:"var(--p-akcent)",b:"var(--p-tusz)",t:"var(--p-tusz)"};
-function syg(id,noc,klasa){
-  const c=kolory(noc);
-  return `<svg class="${klasa||""}" viewBox="0 0 100 100" role="img" aria-label="znak LUKRUM"><g ${noc?'filter="url(#poswiata)"':''}>${ksztalt[id](c)}</g></svg>`;
-}
-function slowo(w,noc){
-  const c=kolory(noc);
-  const st=w.slowo==="alfa"?"font-family:'Alfa Slab One',serif":"font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.08em";
-  const sw=noc?`text-shadow:0 0 6px ${c.t},0 0 14px ${c.t};color:#fff3ee`:`color:${c.t}`;
-  return `<span class="slowo" style="${st};${sw}">LUKRUM</span>`;
-}
-function rysuj(){
-  document.getElementById("warianty").innerHTML=WARIANTY.map(w=>`
-  <article class="w">
-    <div class="kafle">
-      <div class="kafel dzien">${syg(w.id,false)}<span>dzień</span></div>
-      <div class="kafel noc">${syg(w.id,true)}<span>noc</span></div>
-    </div>
-    <div class="opis">
-      <h3>${w.nazwa}${w.rek?'<span class="tag">polecam</span>':''}</h3>
-      <div class="znak dzien">${syg(w.id,false,"syg")}${slowo(w,false)}</div>
-      <div class="znak noc">${syg(w.id,true,"syg")}${slowo(w,true)}</div>
-      <div class="male">
-        <div class="pudlo dzien">${[48,32,16].map(n=>`<span style="width:${n}px;height:${n}px;display:inline-block">${syg(w.id,false)}</span>`).join("")}</div>
-        <span>48, 32 i 16 px (ikonka strony)</span>
-      </div>
-      <p class="historia">${w.hist}</p>
-      <ul class="pm">${w.plus.map(p=>`<li>+ ${p}</li>`).join("")}${w.minus.map(p=>`<li>− ${p}</li>`).join("")}</ul>
-    </div>
-  </article>`).join("");
-  const kom=[];let s=7;const los=()=>(s=s*16807%2147483647)/2147483647;
-  for(let y=0;y<3;y++)for(let x=0;x<16;x++){const id=["odbicie","szyld","odbicie","neon"][(x+y*3)%4];
-    const ksz=ksztalt[id]({a:los()>.35?"var(--p-akcent)":"var(--p-akcent2)",b:"var(--p-tusz)"});
-    kom.push(`<g transform="translate(${x*64+(y%2)*32} ${y*48-10}) scale(.42)" opacity="${.35+los()*.5}">${ksz}</g>`);}
-  document.getElementById("wzor").innerHTML=`<svg viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kom.join("")}</svg>`;
-}
+function znak(w,c){
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="znak LUKRUM"><g ${c.g}><rect x="8" y="8" width="84" height="84" rx="${w.f==="Kaushan Script"?42:14}" fill="${c.tlo}" stroke="${c.lin}" stroke-width="3"/>`+
+   napis("L",48,62,w.f,w.f==="Lobster"?54:w.f==="Kaushan Script"?50:64,c,2.6)+pola(c,{n:4,x0:18,x1:82,y:70,h:12,p:-1})+`</g></svg>`;}
+function rysuj(){document.getElementById("warianty").innerHTML=W.map(w=>{const vb=w.vb||"0 0 320 124";return `
+ <article class="w">
+  <div class="pole dzien">${svgN(vb,w.r(K(false)),K(false))}</div>
+  <div class="pole noc">${svgN(vb,w.r(K(true)),K(true))}</div>
+  <div class="znaki"><div class="pole dzien">${znak(w,K(false))}</div><div class="pole noc">${znak(w,K(true))}</div>
+   <div class="pole dzien male">${[32,16].map(n=>znak(w,K(false)).replace("<svg",`<svg width="${n}" height="${n}" style="width:${n}px;height:${n}px"`)).join("")}</div></div>
+  <div class="opis"><h3>${w.n}</h3><p>${w.o}</p><p class="krój">Krój: ${w.f}</p></div>
+ </article>`;}).join("");}
 const pal=document.getElementById("palety");
 pal.innerHTML=PALETY.map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${k==="bar"}"><span class="kr" style="background:${c}"></span>${n}</button>`).join("");
-pal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  document.documentElement.dataset.pal=b.dataset.k;
-  pal.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
-rysuj();
+pal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.documentElement.dataset.pal=b.dataset.k;pal.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+rysuj();document.fonts&&document.fonts.ready.then(rysuj);
 }
 </script>
