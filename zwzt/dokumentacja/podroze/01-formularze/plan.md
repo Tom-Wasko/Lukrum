@@ -10,13 +10,13 @@ i liczbą beneficjentów 100.
 - [x] Rywalizacja sprawdzona w regulaminie
 - [x] Lista do wklejenia: znaki w limitach
 - [ ] Formularze wysłane ponownie (szef)
-- [ ] Logo wybrane przez szefa, pliki gotowe
+- [x] Logo wybrane przez szefa, pliki gotowe
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
 | formularze | Archi | (bez pliku: regulamin → `wiedza/zwzt-rywalizacja.md`, lista → `wiedza/zwzt-do-wklejenia.md`) | w toku |
 
-| logo | Archi | `../../../materialy/logo/propozycje.html` | w toku: 3 warianty do wyboru |
+| logo | Archi | `../../../materialy/logo/eksport/`, strona `logo-yellowtail.html` | zrobione 01.12: Yellowtail, eksport SVG/PNG |
 
 ## Podsumowanie

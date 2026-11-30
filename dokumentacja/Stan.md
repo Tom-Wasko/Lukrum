@@ -11,4 +11,5 @@ Brak podróży w toku (05-radio-i-porzadki zamknięta 30.11; następna: Z60, Z61
 - Notki prawne w INSTRUKCJI (04/prawo, rozdz. „Prawo za mechanikami”) sprawdzone w serwisach prawnych i gov.pl, nie w Dz.U.; pokazać prawnikowi przed pokazem.
 
 ## Od Pomocnika
+- 2026-12-01 · od zwzt: nowe oficjalne logo LUKRUM gotowe (szef wybrał): `zwzt/materialy/logo/eksport/` (poziome jasne/ciemne, „Dwa piętra” do gry, mały znak jasny/ciemny w 512/192/180/32/16 px, `favicon.ico`). Prośba: wstawić do gry (nagłówek strony: logo poziome na samej górze; favicon; ekran startowy: „Dwa piętra”). Podgląd: https://claude.ai/artifact/43FH9gebjw7GGGVACcCSYT
 

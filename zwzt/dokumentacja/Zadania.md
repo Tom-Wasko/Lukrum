@@ -9,7 +9,6 @@ Następny numer: Z11
 - Z8 · rywalizacja o nagrody: zmiana na „chcemy” (szef 30.11), najpierw sprawdzić regulamin
 
 ## Następnie
-- Z10 · oficjalne logo LUKRUM: znak L▲ + szyld/neon, kolory z palety gry; pliki SVG/PNG, wersja z nazwą do ZwzT (szef 30.11)
 
 ## Zaplanowane
 - Z2 · strategia marketingu LUKRUM (szef 30.11; dawne lukrum Z56): Facebook projektu (konto firmowe), strona projektu, plakaty, lokalne media, wzmianki; zasięgi z formularza: FB 300, strona 500, plakaty 130, pokaz 70, 1 wzmianka
@@ -21,6 +20,7 @@ Następny numer: Z11
 - Z9 · `METODA.md`: jawność użycia AI przy kodzie (`wiedza/regulamin-zwzt-a-ai.md`); ewentualny dopisek w długim opisie po rozmowie z mentorką
 
 ## Zrobione w tej podróży
+- Z10 · oficjalne logo LUKRUM: znak L▲ + szyld/neon, kolory z palety gry; pliki SVG/PNG, wersja z nazwą do ZwzT (szef 30.11; pliki w `materialy/logo/eksport/`, 01.12)
 
 ## Odłożone
 <!-- Z powodem. -->

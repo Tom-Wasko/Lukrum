@@ -22,9 +22,11 @@
 - 2026-11-30 · Logo (Z10): bez kreski (zawijasu) pod polami; pełne zestawy (poziome, pionowe, małe) dla L z czcionek Yellowtail, Norican i Cookie do wyboru.
 - 2026-11-30 · Logo (Z10): zostaje L z Yellowtail; mały znak = pisane L w czerwonym polu (B2 wraca mimo skojarzenia z Adobe), iteracje bez dodatków i z dodatkami; kolumna: pomysł z napisem bokiem.
 - 2026-12-01 · Logo (Z10): bez układów bokiem; na stronie logo poziome na samej górze; mały znak: czerwone L, pole nie czerwone (nie jak Adobe), akcenty złote/niebieskie, bez pionka i kropki.
+- 2026-12-01 · Logo (Z10) wybrane: L z Yellowtail; do gry układ „Dwa piętra”; mały znak jasny = kremowe pole, ciemna ramka, puste (konturowe) czerwone L ze złotym cieniem; ciemny = ciemne pole, ciemniejsza niebieska ramka, złoty cień, czerwony neon. Eksport SVG/PNG.
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
 - 2026-11-30 · Temat w formularzu: „Społeczeństwo obywatelskie” (rada mentorki); szef potwierdza przy wysyłce.
 - 2026-11-30 · Regulaminy ZwzT 2026/27 (PDF od szefa) w `materialy/regulaminy/`; potwierdzają min. 100 beneficjentów dla projektu technologicznego (§120, tabela pól).
 - 2026-11-30 · Propozycje logo jako strona z wariantami: `materialy/logo/propozycje.html` (artefakt https://claude.ai/artifact/7M9bSndtVCoBMmFZfmLgwf).
+- 2026-12-01 · Eksport logo: litery w polach (Alfa Slab One) i podpis (Oswald 600) zamienione na krzywe skryptem `materialy/logo/zrodla/eksport.py`; wersje ciemne z tłem, jasne przezroczyste.

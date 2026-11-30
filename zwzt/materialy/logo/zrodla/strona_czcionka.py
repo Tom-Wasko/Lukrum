@@ -92,9 +92,9 @@ PION = [("Dwa piętra", "L, a obok dwa pierwsze pola; RUM pod spodem, pionek prz
 CZ, CZN, KREM, TUSZ, NOC = "#c2302a", "#ff5a4e", "#f6f4ea", "#1d2721", "#121815"
 ZL, ZLN, NB, NBN = "#e0a526", "#ffd166", "#1f6f8f", "#62c3e6"
 
-def m_l(kol, noc, wys=66, dol=80, maxszer=70, dx=0, dy=0):
+def m_l(kol, noc, wys=66, dol=80, maxszer=70, dx=0, dy=0, sw=2.4):
     sz = szer_l(wys, maxszer)
-    return litera(dict(L=kol), noc, 50 - sz / 2 - 2 + dx, dol + dy, wys, maxszer, 2.4)[0]
+    return litera(dict(L=kol), noc, 50 - sz / 2 - 2 + dx, dol + dy, wys, maxszer, sw)[0]
 
 def kw(fill, st=None, sw=0, rx=20, m=6):
     s = f' stroke="{st}" stroke-width="{sw}"' if st else ""
@@ -125,6 +125,16 @@ MALE = [
  ("Złoto i błękit", "Ciemne pole, niebieska ramka, złoty cień za czerwonym L. Wszystkie barwy logo.",
   lambda noc: (kw(NOC, NBN, 3) if noc else kw(TUSZ, NB, 5)) + cien(noc, ZL, ZLN)),
 ]
+
+NBC = "#3f9cc4"   # ciemniejszy niebieski ramki znaku nocą (decyzja szefa 01.12)
+
+def znak(noc):
+    """Wybrany mały znak: jasny = 5 z pustym L (kontur jak nocą, bez poświaty), ciemny = 8 z ciemniejszym niebieskim."""
+    if noc:
+        return kw(NOC, NBC, 3) + m_l(ZLN, True, dx=4, dy=4) + m_l(CZN, True)
+    return kw(KREM, TUSZ, 5) + m_l(ZL, True, dx=4, dy=4, sw=4) + m_l(CZ, True, sw=4)
+
+MALE = [("Wybrany znak", "Jasny: kremowe pole, ciemna ramka, puste czerwone L ze złotym cieniem. Ciemny: niebieska ramka, złoty cień, czerwony neon.", znak)] + MALE
 
 def naglowek(noc):
     t, ink, ln = (NOC, "#ecebe5", "#2e312d") if noc else ("#fbf8ef", "#1d2721", "#d9d8cf")
