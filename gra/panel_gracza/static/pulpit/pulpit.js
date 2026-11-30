@@ -91,8 +91,8 @@ function montuj() {
     <nav class="pp-filtr" id="pp-filtr" aria-label="Filtr kategorii miejsc na mapie" hidden></nav>
     <aside class="pp-szuflada" id="pp-szuflada" aria-label="Wydarzenia tygodnia" hidden></aside>
     <aside class="odb" id="pp-radio-panel" aria-label="Radio „Fala Koziołka”" hidden></aside>
-    <button type="button" class="pp-portfel" id="pp-portfel" data-akcja="pp-portfel">${SVG_PLIK}<span class="pp-kwoty" id="pp-kwoty"></span></button>
     <button type="button" class="pp-radio-ik" id="pp-radio" data-akcja="pp-radio" aria-label="Radio" title="Radio" aria-expanded="false" aria-controls="pp-radio-panel">${SVG_RADIO}<i class="pp-znak" aria-hidden="true" hidden></i></button>
+    <button type="button" class="pp-portfel" id="pp-portfel" data-akcja="pp-portfel">${SVG_PLIK}<span class="pp-kwoty" id="pp-kwoty"></span></button>
     <button type="button" class="pp-zeszyt" id="pp-zeszyt" data-akcja="pp-zeszyt"></button>`;
   document.body.appendChild(rys);
   przeniesUstawienia();

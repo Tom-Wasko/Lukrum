@@ -25,7 +25,7 @@ body.pulpit .lm-ustawienia { display: none !important; margin: 0; padding: 6px 8
   box-shadow: 3px 3px 0 color-mix(in srgb, var(--tusz) 40%, transparent); }
 body.pulpit .lm-ustawienia [aria-label="Paleta kolorów"], body.pulpit .lm-ustawienia [aria-label="Tryb"], body.pulpit .lm-ustawienia .lm-stara { display: none; }
 body.pulpit .lm-pasek { display: none; }   /* skróty mapy zastępuje pasek LUKRUM */
-body.pulpit .lm-osm { left: 430px; right: auto; border-radius: 0 6px 0 0; }   /* podpis OSM obok portfela, nie pod zeszytem */
+body.pulpit .lm-osm { left: 480px; right: auto; border-radius: 0 6px 0 0; }   /* podpis OSM obok portfela, nie pod zeszytem */
 /* filtr kategorii: znaki spoza wybranej kategorii przygasają, pasujące dostają obwódkę (stan nie samym kolorem) */
 .lmapa-nakladka .pp-przygaszony { filter: grayscale(1) opacity(.22); }
 .lmapa-nakladka .pp-pasuje { z-index: 30 !important; }
@@ -70,7 +70,7 @@ body.pulpit .lm-osm { left: 430px; right: auto; border-radius: 0 6px 0 0; }   /*
 .pp-ust .wybor-motywu:has(select[aria-label="Układ menu"]) { display: none; }
 
 /* --- portfel: plik banknotów przy dolnej krawędzi --------------------------------------------------------------------- */
-.pp-portfel { position: fixed; left: 210px; bottom: -62px; z-index: 45; width: 210px; height: 131px; padding: 0; background: none; cursor: pointer;
+.pp-portfel { position: fixed; left: 262px; bottom: -62px; z-index: 45; width: 210px; height: 131px; padding: 0; background: none; cursor: pointer;
   color: var(--tusz); transition: translate .2s ease; font: inherit; }
 .pp-portfel:hover, .pp-portfel:focus-visible { translate: 0 -52px; }
 .pp-plik { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 3px 0 color-mix(in srgb, var(--tusz) 35%, transparent)); }
@@ -471,7 +471,7 @@ body.pulpit.na-mapie .lm-legenda { bottom: calc(54px + var(--pp-gra-h, 0px)); }
 
 /* --- radio „Fala Koziołka” (radio.js): ikona obok portfela wysuwa retro odbiornik z dolnej krawędzi. Skrzynka z drewna, antena,
    kremowa skala UKF ze wskazówką, dwie gałki (strojenie, głośność), włącznik z lampką; napisy czarne na kremowym ------------- */
-.pp-radio-ik { position: fixed; left: 430px; bottom: -32px; z-index: 45; width: 118px; height: 87px; padding: 0; cursor: pointer;
+.pp-radio-ik { position: fixed; left: 136px; bottom: -32px; z-index: 45; width: 118px; height: 87px; padding: 0; cursor: pointer;
   color: var(--tusz); background: none; border: 0; transition: translate .2s ease; font: inherit; }
 .pp-radio-ik:hover, .pp-radio-ik:focus-visible, .pp-radio-ik[aria-expanded="true"] { translate: 0 -30px; }
 .pp-radio-ik:focus-visible { outline: var(--ognisko); outline-offset: 2px; }
@@ -495,17 +495,16 @@ body.pulpit.na-mapie .lm-legenda { bottom: calc(54px + var(--pp-gra-h, 0px)); }
 .odb-schowaj { flex: none; min-height: 40px; padding: 0 12px; cursor: pointer; color: var(--g-czern); background: var(--g-biel); border: 2px solid var(--g-czern); border-radius: 6px;
   font: calc(13px * var(--skala-tekstu, 1)) var(--font-szyld); letter-spacing: .05em; text-transform: uppercase; }
 .odb-schowaj:hover { color: var(--g-biel); background: var(--g-czern); }
-.odb-skala { position: relative; display: flex; overflow: hidden; background: repeating-linear-gradient(90deg, var(--g-czern) 0 1px, transparent 1px 12px) 0 3px / 100% 9px no-repeat, var(--g-biel);
+.odb-skala { position: relative; overflow: hidden; height: 76px; background: repeating-linear-gradient(90deg, var(--g-czern) 0 1px, transparent 1px 12px) 0 3px / 100% 9px no-repeat, var(--g-biel);
   border: 4px solid var(--g-czern); border-radius: 6px; box-shadow: inset 0 3px 0 color-mix(in srgb, var(--g-czern) 25%, transparent); }
-.odb-st { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; padding: 14px 2px 4px;
-  cursor: pointer; color: var(--g-czern); background: none; border: 0; border-left: 1px solid color-mix(in srgb, var(--g-czern) 35%, transparent); font: calc(12px * var(--skala-tekstu, 1))/1.15 var(--font-tekst); text-align: center; }
-.odb-st:first-child { border-left: 0; }
+.odb-st { position: absolute; top: 0; bottom: 0; left: calc(var(--f, 0) * 100%); translate: -50% 0; width: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 14px 2px 4px;
+  cursor: pointer; color: var(--g-czern); background: none; border: 0; overflow-wrap: anywhere; font: calc(12px * var(--skala-tekstu, 1))/1.15 var(--font-tekst); text-align: center; }
 .odb-st b { font: 400 calc(16px * var(--skala-tekstu, 1)) var(--font-gruby); }
 .odb-st:hover { background: color-mix(in srgb, var(--g-rudy) 14%, var(--g-biel)); }
 .odb-st.aktywny b::before { content: "▼ "; font-size: .7em; }
 .odb-st.aktywny { box-shadow: inset 0 -4px 0 var(--g-czern); }
-.odb-wskazowka { position: absolute; top: 0; height: 15px; left: calc((var(--i, 0) + .5) / var(--n, 5) * 100%); width: 4px; translate: -50% 0; pointer-events: none;
-  background: var(--g-rudy); border-left: 1px solid var(--g-czern); border-right: 1px solid var(--g-czern); transition: left .3s cubic-bezier(.3, 1.3, .5, 1); }
+.odb-wskazowka { position: absolute; top: 0; bottom: 0; left: calc(var(--f, 0) * 100%); width: 4px; translate: -50% 0; pointer-events: none; z-index: 2;
+  background: var(--g-rudy); border-left: 1px solid var(--g-czern); border-right: 1px solid var(--g-czern); transition: left .08s linear; }
 .odb-pulpit { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "stroj ekran glos" "stroj wl glos"; align-items: center; gap: 8px 14px; margin-top: 12px; }
 .odb-g { display: flex; flex-direction: column; align-items: center; gap: 3px; font: calc(11px * var(--skala-tekstu, 1)) var(--font-szyld); letter-spacing: .06em; text-transform: uppercase; }
 .odb-g:first-child { grid-area: stroj; }
@@ -516,35 +515,36 @@ body.pulpit.na-mapie .lm-legenda { bottom: calc(54px + var(--pp-gra-h, 0px)); }
 .odb-napis { margin-top: 5px !important; padding-top: 5px; border-top: 1px dashed var(--g-czern); font-style: italic; }
 .odb-napis::before { content: "» "; font-style: normal; font-weight: 700; }
 .odb-napis[hidden] { display: none; }
-.odb-galka { position: relative; display: block; width: 62px; height: 62px; padding: 0; cursor: pointer; border-radius: 50%; color: var(--g-czern);
+.odb-galka { position: relative; display: block; width: 62px; height: 62px; padding: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 50%; color: var(--g-czern);
   background: radial-gradient(circle at 35% 30%, var(--g-biel), var(--g-karta) 70%); border: 3px solid var(--g-czern); box-shadow: 3px 3px 0 color-mix(in srgb, var(--g-czern) 40%, transparent); }
-.odb-galka i { position: absolute; inset: 5px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--g-czern) 45%, transparent); rotate: var(--kat, 0deg); transition: rotate .3s cubic-bezier(.3, 1.3, .5, 1); }
+.odb-galka i { position: absolute; inset: 5px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--g-czern) 45%, transparent); rotate: var(--kat, 0deg); transition: rotate .12s ease-out; }
+.odb-galka.kreci { cursor: grabbing; }
+.odb-galka.kreci i { transition: none; }
 .odb-galka i::before { content: ""; position: absolute; left: 50%; top: -2px; width: 5px; height: 20px; translate: -50% 0; background: var(--g-czern); border-radius: 3px; }
-.odb-glosnosc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .odb-galka:hover { background: radial-gradient(circle at 35% 30%, var(--g-biel), var(--g-rudy) 160%); }
-.odb-galka:focus-visible, .odb-glosnosc:focus-within, .odb-st:focus-visible, .odb-wl:focus-visible, .odb-schowaj:focus-visible, .odb .pp-lnk:focus-visible { outline: var(--ognisko); outline-offset: 2px; }
+.odb-galka:focus-visible, .odb-st:focus-visible, .odb-wl:focus-visible, .odb-schowaj:focus-visible, .odb-link:focus-visible { outline: var(--ognisko); outline-offset: 2px; }
 .odb-wl { grid-area: wl; justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-width: 130px; min-height: 46px; padding: 0 16px; cursor: pointer; color: var(--g-czern); background: var(--g-biel);
   border: 3px solid var(--g-czern); border-radius: 23px; box-shadow: 2px 2px 0 color-mix(in srgb, var(--g-czern) 40%, transparent);
   font: 400 calc(15px * var(--skala-tekstu, 1)) var(--font-szyld); letter-spacing: .04em; }
 .odb-wl::before { content: ""; flex: none; width: 12px; height: 12px; border: 2px solid var(--g-czern); border-radius: 50%; background: none; }
 .odb-wl.aktywny { color: var(--g-biel); background: var(--g-czern); }
 .odb-wl.aktywny::before { background: var(--g-biel); border-color: var(--g-biel); animation: odb-puls 1.6s ease-in-out infinite; }
-.odb-dol { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.odb-dol .pp-lnk { color: var(--g-czern); background: var(--g-biel); border-color: var(--g-czern); text-decoration: none; }
-.odb-dol .pp-lnk:hover { color: var(--g-biel); background: var(--g-czern); }
-.odb-dol [hidden] { display: none; }
+.odb-dol { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; }
+.odb-link { padding: 6px 0; min-height: 32px; box-sizing: border-box; cursor: pointer; font: calc(12px * var(--skala-tekstu, 1)) var(--font-tekst); text-decoration: underline; background: none; border: 0;
+  color: color-mix(in srgb, var(--g-czern) 68%, var(--g-drewno2)); }
+.odb-link:hover { color: var(--g-czern); }
+[data-paleta="wysoka"] .odb-link { color: var(--tusz); }
 @keyframes odb-wysun { from { translate: 0 105%; } to { translate: 0 0; } }
 @keyframes odb-puls { 50% { opacity: .45; } }
 [data-paleta="wysoka"] .odb { background: var(--papier); color: var(--tusz); border-color: var(--tusz); box-shadow: none; }
 [data-paleta="wysoka"] .odb-st.aktywny { text-decoration: underline; text-decoration-thickness: 3px; }
+@media (max-width: 1000px) { .odb { left: auto; right: 10px; width: min(470px, calc(100vw - 20px)); } }
 @media (max-width: 760px) {
   .pp-radio-ik { left: 112px; bottom: -14px; width: 72px; height: 53px; }
   .pp-radio-ik:hover, .pp-radio-ik:focus-visible, .pp-radio-ik[aria-expanded="true"] { translate: 0 -12px; }
   .odb { left: 6px; right: 6px; width: auto; max-height: 88vh; overflow: auto; padding: 24px 10px 12px; }
   .odb-antena { display: none; }
-  .odb-skala { flex-wrap: wrap; }
-  .odb-st { flex: 1 1 30%; min-height: 56px; }
-  .odb-wskazowka { display: none; }
+  .odb-st { font-size: calc(11px * var(--skala-tekstu, 1)); }
   .odb-pulpit { grid-template-columns: auto auto; grid-template-areas: "ekran ekran" "stroj glos" "wl wl"; justify-content: stretch; }
   .odb-wl { justify-self: stretch; }
 }

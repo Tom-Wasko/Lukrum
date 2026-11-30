@@ -26,11 +26,15 @@ LIMIT_MB = 80   # paczka w repozytorium (decyzja 19.11: ~68 MB)
 
 def test_stacje():
     ids = [s["id"] for s in DANE["stacje"]]
-    assert len(ids) == len(set(ids)) and {"polska", "jazz", "klasyczna", "lalka", "szum"} <= set(ids)
+    assert len(ids) == len(set(ids)) and set(ids) == {"polska", "jazz", "klasyczna", "lalka"}   # stacji „szum” nie ma
     for s in DANE["stacje"]:
-        assert s["rodzaj"] in ("muzyka", "sluchowisko", "szum") and s["nazwa"] and s["opis"]
+        assert s["rodzaj"] in ("muzyka", "sluchowisko") and s["nazwa"] and s["opis"]
         assert re.fullmatch(r"\d{2},\d", s["fala"]), s["fala"]
-        assert bool(s.get("nagrania")) == (s["rodzaj"] != "szum"), s["id"]   # szum robi przeglądarka, bez plików
+        assert s["nagrania"], s["id"]
+    fale = [float(s["fala"].replace(",", ".")) for s in DANE["stacje"]]
+    assert all(b - a >= 1.2 for a, b in zip(sorted(fale), sorted(fale)[1:]))   # stacje nie zlewają się w paśmie strojenia
+    p = DANE["strojenie"]   # czysto < przenikanie < odstęp stacji: między stacjami zostaje sam szum
+    assert 0 < p["czysto"] < p["przenikanie"] <= 1.0 and p["margines"] > 0
 
 
 @pytest.mark.parametrize("stacja,n", NAGRANIA, ids=[n["plik"] for _, n in NAGRANIA])
@@ -99,7 +103,13 @@ def test_ikona_radia_obok_portfela_a_nie_w_lewym_pasku():
     # decyzja szefa 23.11: ikona obok kaski (portfela), pozycji radia w lewym pasku nie ma, odbiornik wysuwa się sam
     assert '["radio", "radio", "Radio"]' not in PULPIT_JS
     assert 'id="pp-radio"' in PULPIT_JS and 'class="pp-radio-ik"' in PULPIT_JS and 'data-akcja="pp-radio"' in PULPIT_JS
-    assert PULPIT_JS.index('id="pp-portfel"') < PULPIT_JS.index('id="pp-radio"')
+    assert PULPIT_JS.index('id="pp-radio"') < PULPIT_JS.index('id="pp-portfel"')   # od lewej: legenda, radio, portfel
+    css = re.sub(r"/\*.*?\*/", "", PULPIT_CSS, flags=re.S)
+    radio_x = int(re.search(r"\.pp-radio-ik \{ position: fixed; left: (\d+)px; bottom: -?\d+px; z-index: \d+; width: (\d+)px", css)[1])
+    szer = int(re.search(r"\.pp-radio-ik \{[^}]*?width: (\d+)px", css)[1])
+    portfel_x = int(re.search(r"\.pp-portfel \{ position: fixed; left: (\d+)px", css)[1])
+    assert 120 <= radio_x and radio_x + szer <= portfel_x   # na prawo od przycisku Legenda, na lewo od portfela, bez nakładania
+    assert "radio-dalej" not in RADIO_JS and "Następne nagranie" not in RADIO_JS
     assert 'id="pp-radio-panel"' in PULPIT_JS and 'class="odb"' in PULPIT_JS
     assert "pp-szuflada pp-radio" not in PULPIT_JS   # to już nie szuflada ani okno
     assert "...AKCJE_RADIA" in PULPIT_JS and "Radio: wkrótce" not in PULPIT_JS
@@ -111,6 +121,12 @@ def test_odbiornik_ma_wszystkie_elementy_i_akcje():
         assert f'"{a}"' in RADIO_JS.split("export const AKCJE_RADIA")[1] or a == "pp-radio", a
     for el in ("odb-skala", "odb-wskazowka", "odb-strojenie", "odb-glosnosc", "odb-wl", "odb-antena"):
         assert el in RADIO_JS, el   # skala, wskazówka, gałka strojenia, gałka głośności, włącznik, antena
+    assert RADIO_JS.count('role="slider"') == 2 and 'type="range"' not in RADIO_JS   # prawdziwe pokrętła, nie ukryty suwak
+    for atr in ("aria-valuenow", "aria-valuemin", "aria-valuemax", "aria-valuetext"):
+        assert RADIO_JS.count(atr) >= 2, atr
+    for zd in ("pointerdown", "pointermove", "wheel", "ArrowUp"):
+        assert zd in RADIO_JS, zd   # przeciąganie myszą i palcem, kółko, strzałki
+    assert 'rodzaj === "szum"' not in RADIO_JS and "radio-dalej" not in RADIO_JS
     assert "okno(" not in RADIO_JS   # bez okna z wspolne.js
     assert "speechSynthesis" in RADIO_JS and "createBiquadFilter" in RADIO_JS   # prowadzący i szum bez plików
     assert "autoplay" not in RADIO_JS   # nic nie gra samo
@@ -138,14 +154,30 @@ def test_odbiornik_zachowanie_pod_node():
     assert d["bledy"] == [], d["bledy"]
     w = d["wynik"]
     assert w["otwarcie"] == {"przed": False, "po": True, "stacje": 3, "ikona_aria": "true", "wl": "▶ Włącz"}
-    z = w["zmiana_stacji_na_odbiorniku"]
-    assert z["klik"] == ["b"] and z["gałka_dalej"] == ["c"] and z["zawiniecie"] == ["a"] and z["wstecz"] == ["c"]
-    assert z["zapisana"] == "c" and z["wskazowka"] == "2"
+    z = w["zmiana_stacji_na_odbiorniku"]   # skala 59–65 MHz, stacje 60, 62, 64
+    assert z["klik"] == ["b"] and z["fala_b"] == 62 and z["dalej"] == ["c"] and z["zawiniecie"] == ["a"]
+    assert z["wstecz"] == ["c"] and z["zapisana"] == 64 and z["wskazowka"] == "0.8333"
+    s = w["pokretlo_strojenia"]   # strzałka ±0,1, kółko ±0,1, Home/End, ćwierć obrotu myszą = 1/3 skali (2 MHz)
+    assert (s["po_strzalce"], s["po_kolku"], s["koniec"], s["poczatek"], s["po_przeciagnieciu"]) == (64.1, 64, 65, 59, 61)
+    assert s["kat"] == "-45deg" and (s["min"], s["now"], s["max"]) == ("59.0", "61.0", "65.0")
+    assert s["tekst"] == "61,0 MHz, szum między stacjami"
+    g = w["pokretlo_glosnosci"]
+    assert (g["max"], g["strzalka"], g["kolko"], g["min"]) == (100, 95, 90, 0) and g["kat"] == "-135deg" and g["now"] == "0"
+    assert g["tekst"] == "0 procent"
+    m = w["szum_miedzy_stacjami"]   # na stacji czysto, kawałek obok przenika, w połowie drogi sam szum
+    assert m == {"stacja": "62,0 MHz, Stacja b", "po_3": "62,3 MHz, Stacja b", "po_5": "62,5 MHz, blisko: Stacja b",
+                 "po_10": "63,0 MHz, szum między stacjami"}
     g = w["przyciszanie_gwaru"]   # radio zaczyna grać → przycisz(true); stop → przycisz(false); start → znowu true
     assert g["po_starcie"][-1] is True and g["po_stopie"][-1] is False and g["na_koncu"] is True
     assert g["znak_ukryty"] is False   # ♪ przy ikonie, gdy gra
     assert w["schowanie"]["po_kliku"] is False and w["schowanie"]["po_esc"] is False
     assert w["schowanie"]["gra_dalej"] is True   # schowanie nie wyłącza radia
+
+
+def test_stary_zapis_stacji_szum_trafia_na_najblizsza():
+    # zapisana dawna stacja „szum” (73,4 MHz) → najbliższa istniejąca stacja; zapis po id stacji → jej fala
+    assert "STARA_FALA_SZUM = 73.4" in RADIO_JS and "najblizsza(STARA_FALA_SZUM)" in RADIO_JS
+    assert "delete st.stacja" in RADIO_JS
 
 
 def test_skladnia_radio_js():

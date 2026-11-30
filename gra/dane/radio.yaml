@@ -6,6 +6,12 @@
 # Teksty prowadzącego: neutralne płciowo, bez cytatów z innych gier; {stacja} {fala} w powitaniach, {tytul} {wykonawca} w zapowiedziach.
 opis: 'Radio „Fala Koziołka” na pulpicie gracza: stacje, nagrania z opisem licencji i teksty prowadzącego. Tylko nastrój, bez wpływu na wynik.'
 zrodlo: 'Decyzje szefa 19.11.2026 (notatki/Decyzje.md, radio); źródło i licencja każdego nagrania w polach zrodlo i licencja.'
+# Strojenie (radio.js): pasmo UKF w MHz. Margines: o ile skala wychodzi poza skrajne stacje. Czysto: do tej odległości od
+# fali stacji sam program, bez szumu. Przenikanie: od czysto do tej odległości stacja cichnie, a szum narasta; dalej sam szum.
+strojenie:
+  margines: 1.0
+  czysto: 0.3
+  przenikanie: 1.0
 nadawca:
   nazwa: Fala Koziołka
   opis: Radio z ul. Zana 39 (2. piętro) w grze. Gra stare płyty i nagrania z wolnych licencji.
@@ -440,8 +446,3 @@ stacje:
     licencja: Licencja Wolnej Sztuki 1.3 (© 2020 Fundacja Wolne Lektury, http://artlibre.org/licence/lal/pl/)
     plik: lalka/03-lalka-tom-i-rozdzial-iii-pamietnik-stare.mp3
     sekundy: 1923
-- id: szum
-  nazwa: Między stacjami
-  fala: 73,4
-  rodzaj: szum
-  opis: Sam szum eteru, bez muzyki i bez głosu.
