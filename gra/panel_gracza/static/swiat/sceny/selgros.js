@@ -1,7 +1,8 @@
 // Scena wnętrza „selgros” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/selgros.md.
 // TYTUL: Selgros (hurtownia: masarnia i ściana napojów) | Zaopatrzenie
 // KOLEJNOSC: 51
-// Hurt: „dobre mięso i napoje”, dowóz wt. i pt., 69 zł (darmowy od 900 zł). Dane: dane/dostawcy.yaml → Selgros.
+// Hurt: „dobre mięso i napoje”, dowóz wt. i pt., koszt dowozu i próg darmowego w danych. Dane: dane/dostawcy.yaml → Selgros.
+import { zasadyDostawcy } from "../cennik.js";
 export default function (R) {
   const ID = "selgros", YP = 430;
   return {
@@ -17,7 +18,7 @@ export default function (R) {
       // ściana napojów: zgrzewki do sufitu + tablica; stos opakowań
       s += R.tabliczka(790, 106, 200, "Napoje", "zgrzewki 24 szt.") + R.zgrzewki(690, 430, 4, 7) + R.paleta(910, 430, 110, 2, "var(--g-biel)");
       // kasa z taśmą i kasjerką, tablica dni dostaw
-      s += R.osobaZa("obsluga-kasjerka", 1130, 400, 500, 0.95) + R.u("sklep-kasa", 1040, 330, 1.0) + R.kartka(1050, 180, 140, 70, ["DOWÓZ", "wtorek i piątek", "69 zł"], -2, 14);
+      s += R.osobaZa("obsluga-kasjerka", 1130, 400, 500, 0.95) + R.u("sklep-kasa", 1040, 330, 1.0) + R.kartka(1050, 180, 140, 70, ["DOWÓZ", "wtorek i piątek", zasadyDostawcy(R, "Selgros").dowoz], -2, 14);
       // pierwszy plan: zamrażarki skrzyniowe z mrożonkami, wózek platformowy
       s += R.zamrazarka(120, 600, 180, "MROŻONKI") + R.zamrazarka(310, 600, 180, "FRYTKI · FALAFEL") + R.wozekPlatf(640, 604);
       s += R.stosSkrzynek(560, 604, 3, 80, "var(--g-drewno2)") + R.paletyRzad(900, 606, 2, "var(--g-drewno2)");

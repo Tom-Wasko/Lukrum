@@ -1,8 +1,9 @@
 // Scena wnętrza „rozen” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/rozen.md.
 // TYTUL: Zakłady Mięsne „Rożen” (producent: chłodnia ze stożkami kebaba, waga, biuro zbytu) | Zaopatrzenie
 // KOLEJNOSC: 57
-// Producent stożków kebab z Łęcznej: najlepsza cena i jakość mięsa (★★ i ★★★), ale najmniejsze zamówienie 800 zł, dowóz wt. i pt.,
+// Producent stożków kebab z Łęcznej: najlepsza cena i jakość mięsa (★★ i ★★★), ale najmniejsze zamówienie w danych, dowóz wt. i pt.,
 // dostępny od tygodnia 3 (od_rundy). Dane: dane/dostawcy.yaml → Zakłady Mięsne „Rożen” z Łęcznej.
+import { zasadyDostawcy } from "../cennik.js";
 export default function (R) {
   const ID = "rozen", YP = 420;
   const stozek = (x, y, h, kol = "var(--g-mieso)") => `<path class="k bez" d="M${x} ${y}v14"/><path class="k" d="M${x - 26} ${y + 14}h52l-14 ${h}h-24z" fill="${kol}"/>` + [0.25, 0.5, 0.75].map((f) => `<path d="M${x - 26 + 14 * f} ${y + 14 + h * f}h${52 - 28 * f}" stroke="var(--tusz)" opacity=".3"/>`).join("");
@@ -24,10 +25,10 @@ export default function (R) {
     punkty: () => [
       { x: 54, y: 104, w: 530, h: 322, et: "Mięso na rożen", stan: "✓", klasa: "zy", opisStanu: "najtańsze mięso ★★★ w mieście", teczka: R.zamow(ID, "Mięso", "chłodnia") },
       { x: 210, y: 420, w: 270, h: 170, et: "Mięso mrożone", gdzie: "wewn", teczka: R.zamow(ID, "Mrożonki", "waga") },
-      { x: 684, y: 104, w: 262, h: 330, et: "Koszyk tygodnia", stan: "!", opisStanu: "do najmniejszego zamówienia brakuje 180 zł", teczka: R.koszyk(ID, "biuro zbytu") },
+      { x: 684, y: 104, w: 262, h: 330, et: "Koszyk tygodnia", stan: "!", opisStanu: "obowiązuje najmniejsze zamówienie: " + zasadyDostawcy(R, "Zakłady Mięsne „Rożen” z Łęcznej").minimum, teczka: R.koszyk(ID, "biuro zbytu") },
       { x: 984, y: 136, w: 212, h: 290, et: "Dni dostaw", teczka: R.dowoz(ID) },
     ],
-    osoby: [{ x: 815, stopy: 470, s: 1.0, h: 130, imie: "Kierownik zbytu", tekst: "Stożki robimy sami, taniej nie będzie. Ale poniżej ośmiuset złotych nie ruszam ciężarówki.", powitanie: true }],
+    osoby: [{ x: 815, stopy: 470, s: 1.0, h: 130, imie: "Kierownik zbytu", tekst: "Stożki robimy sami, taniej nie będzie. Ale poniżej minimalnego zamówienia nie ruszam ciężarówki.", powitanie: true }],
     plakietki: [{ x: 520, y: 20, html: "Przed tygodniem 3: brama zamknięta, kartka „<b>Sprzedaż od tygodnia 3</b>”." }],
   };
 }

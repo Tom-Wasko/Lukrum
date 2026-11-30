@@ -159,3 +159,13 @@ export function podatkiFirmy(R) {
   const s = widok(R).podatki?.stan;
   return s ? { nadwyzkaVat: zlGr(s.vat_nadwyzka), zaplacone: zlGr(s.zaplacone), dochod: zlGr(s.dochod), zaliczki: zlGr(s.zaliczki) } : null;
 }
+
+// ---- zasady dostawców (v.dostawcy_info z dane/dostawcy.yaml) ----
+
+/** Zasady dowozu dostawcy: koszt dowozu, próg darmowego, minimalne zamówienie (napisy; „–”, gdy brak danych). */
+export function zasadyDostawcy(R, dostawca) {
+  const i = widok(R).dostawcy_info?.[dostawca];
+  if (!i) return { dowoz: "–", darmowa: "–", minimum: "–" };
+  return { dowoz: i.koszt_dostawy ? zl(i.koszt_dostawy) : "bez opłaty", darmowa: i.darmowa_od ? zl(i.darmowa_od) : "–",
+    minimum: i.minimalne_zamowienie ? zl(i.minimalne_zamowienie) : "–" };
+}

@@ -1,7 +1,7 @@
 // Scena wnętrza „stokrotka” (wdrożenie z makiet: archiwum/fable-17.11/fable-wnetrza). Układ i opis: projekt.md, sceny/stokrotka.md.
 // TYTUL: Stokrotka (sklep osiedlowy: lada z wagą, surówki na wagę) | Zaopatrzenie
 // KOLEJNOSC: 56
-// Lubelski sklep przy osiedlu: blisko (odbiór 1 godz.), trochę drożej, ★ i ★★, jedyny dyskont z surówkami; gazetka 2 pozycje −10–25%.
+// Lubelski sklep przy osiedlu: blisko (odbiór 1 godz.), trochę drożej, ★ i ★★, jedyny dyskont z surówkami; gazetka 2 pozycje, rabaty w danych.
 export default function (R) {
   const ID = "stokrotka", YP = 400, MARKA = "var(--g-zielen2)";
   return {
@@ -16,7 +16,7 @@ export default function (R) {
       s += R.lada(330, 340, 330, 110) + R.waga(560, 340) + R.ladaChlodnicza(680, 330, 250, 120, true) + R.tabliczka(805, 270, 200, "Surówki", "na wagę, świeże");
       // warzywa w skrzynkach przed ladą, kosz z okazjami, sąsiadka w kolejce
       s += R.skrzynki(60, 470, 3, 90) + R.skrzynki(160, 470, 2, 90) + R.plakat(50, 200, 200, 60, ["WARZYWA", "prosto z giełdy"], "var(--g-tablica)", 16);
-      s += R.zamrazarka(60, 600, 180, "FRYTKI") + R.koszOkazji(820, 596, 120, "−20%") + R.osoba("gosc-sasiadka", 460, 606, 0.85, "dobra");
+      s += R.zamrazarka(60, 600, 180, "FRYTKI") + R.koszOkazji(820, 596, 120) + R.osoba("gosc-sasiadka", 460, 606, 0.85, "dobra");
       s += R.wiezaKoszykow(1100, 606, 4, MARKA) + R.wycieraczka(560, 612, 120);
       return s;
     },

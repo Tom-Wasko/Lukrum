@@ -190,7 +190,7 @@ R.zanaDekor = (wariant) => {
       + `<rect class="k3" x="20" y="262" width="190" height="200" fill="var(--g-drewno2)"/>` + [0, 1, 2].map((i) => `<rect class="k1" x="30" y="${272 + i * 62}" width="170" height="52" fill="var(--g-biel)"/><path class="k1" d="M30 ${286 + i * 62}h170M30 ${300 + i * 62}h170"/>`).join("")
       + R.t(115, 252, "RYZY PAPIERU", 13, { fill: "var(--g-czern)", f: "gruby" })
       + lada + [0, 1, 2, 3].map((i) => `<rect class="k1" x="${340 + i * 70}" y="${470 - (i % 2) * 8}" width="56" height="${18 + (i % 2) * 8}" fill="var(--g-biel)"/>`).join("")
-      + R.cenowka(660, 520, "ULOTKA 0,10 zł", 120);
+      + R.cenowka(660, 520, "ULOTKA", 120);
   } else if (wariant === "radio") {
     s += [0, 1, 2, 3, 4, 5, 6].map((i) => `<rect class="k1" x="${40 + i * 14}" y="270" width="10" height="${150 - (i % 3) * 8}" fill="var(--g-czern)"/>`).join("")
       + `<rect class="k" x="30" y="420" width="116" height="8" fill="var(--g-drewno2)"/>` + R.t(88, 262, "PŁYTY", 13, { fill: "var(--g-czern)", f: "gruby" })
