@@ -2,16 +2,16 @@
 // TYTUL: Agencja pracy „Ręce do Rożna” (tablica korkowa z kandydatami) | Ludzie
 // KOLEJNOSC: 80
 // Krytyka M2: tablica ogłoszeń to prawdziwa tablica. Kartka = kandydat (imię, zawód, gwiazdki, pensja), paski do odrywania.
+import { liczba, zl } from "../cennik.js";
 export default function (R) {
-  const YP = 400, K = [["Mehmet Y.", "Kucharz", 3, "6 975"], ["Ola W.", "Kasjerka", 2, "5 530"], ["Staszek B.", "Kucharz", 2, "5 560"], ["Iga N.", "Kasjerka", 1, "4 900"],
-    ["Tomek R.", "Kucharz", 1, "4 950"], ["Basia K.", "Kasjerka", 3, "6 400"], ["Wojtek P.", "Kucharz", 2, "5 700"]];
+  const YP = 400, kand = () => (R.gra?.v?.kandydaci || []).slice(0, 8).map((k) => [k.imie_nazwisko, k.zawod, k.gwiazdki, liczba(k.pensja_preferowana)]);
   return {
     id: "agencja_pracy", tytul: "Agencja pracy „Ręce do Rożna”", adres: "Miasteczko akademickie, Sławinek", opis: "Hol uczelni z tablicą korkową pełną kartek z kandydatami, gablotą ogłoszeń drużyny, okienkiem agencji i drzwiami headhuntera.",
     rysuj: (R) => {
       let s = R.sciana() + R.lamperia(300, YP, "color-mix(in srgb, var(--uwaga) 30%, var(--g-sciana2))") + R.podloga("lastryko", YP) + R.lampa(350, 20) + R.lampa(990, 20);
       // tablica korkowa: kartki kandydatów
       s += `<rect class="k3" x="50" y="60" width="600" height="300" fill="var(--g-drewno)"/><rect class="k" x="62" y="72" width="576" height="276" fill="var(--g-drewno2)"/>` + R.t(350, 96, "KANDYDACI TEGO TYGODNIA", 15, { ls: 2 });
-      K.forEach(([imie, zaw, gw, p], i) => { const x = 78 + (i % 4) * 140, y = 108 + Math.floor(i / 4) * 118, ob = [-2, 1.5, -1, 2, 1, -2, 1.5][i];
+      kand().forEach(([imie, zaw, gw, p], i) => { const x = 78 + (i % 4) * 140, y = 108 + Math.floor(i / 4) * 118, ob = [-2, 1.5, -1, 2, 1, -2, 1.5][i];
         s += `<g transform="rotate(${ob} ${x + 60} ${y + 52})"><rect class="k1" x="${x}" y="${y}" width="124" height="104" fill="var(--g-biel)"/><circle cx="${x + 62}" cy="${y + 6}" r="4" fill="${i % 2 ? "var(--akcent)" : "var(--akcent-2)"}"/>`
           + R.t(x + 62, y + 28, imie, 14, { fill: "var(--g-czern)", f: "gruby", w: 112 }) + R.t(x + 62, y + 46, zaw, 12.5, { fill: "var(--g-czern)", w: 112 }) + R.t(x + 62, y + 63, "★".repeat(gw) + "☆".repeat(3 - gw), 14, { fill: "var(--g-czern)", f: "tekst" }) + R.t(x + 62, y + 80, `${p} zł`, 13, { fill: "var(--g-czern)", f: "tekst", bez: true })
           + Array.from({ length: 7 }, (_, k) => `<path d="M${x + 15.5 + k * 15.5} ${y + 86}v18" stroke="var(--g-czern)" opacity=".5"/>`).join("") + (i === 3 ? `<path d="M${x + 6} ${y + 20}l112 60" stroke="var(--strata)" stroke-width="3"/>` + R.t(x + 62, y + 60, "ZAJĘTE", 16, { fill: "var(--strata)", f: "gruby" }) : "") + `</g>`; });
@@ -25,12 +25,12 @@ export default function (R) {
       s += R.osoba("gosc-student", 210, 606, 0.8, "zwykla") + R.osoba("bywalec-jozio", 470, 606, 0.8, "dobra") + R.lawka(640, 604, 150) + R.kosz(830, 566);
       return s;
     },
-    punkty: [
+    punkty: () => [
       { x: 44, y: 54, w: 612, h: 312, et: "Kandydaci", stan: "!", opisStanu: "w lokalu brakuje kasjera", teczka: { tytul: "Kandydaci tygodnia", okruszek: "tablica ogłoszeń", zakladki: ["Kandydaci", "Twoje oferty"], wstep: "Kto pierwszy złoży ofertę, ten ma pracownika. Pensja poniżej oczekiwań psuje nastrój.",
-        pola: [["Mehmet Y., kucharz ★★★", "6 975 zł", "umowa ▾ · stanowisko: kuchnia 1 ▾"], ["Ola W., kasjerka ★★", "5 530 zł"], ["Staszek B., kucharz ★★", "5 560 zł"]], decyzje: ["zatrudnij"], ekran: "rynek_pracy" } },
+        pola: kand().slice(0, 3).map(([im, za, gw, p], i) => [`${im}, ${za.toLowerCase()} ${"★".repeat(gw)}`, `${p} zł`, ...(i ? [] : ["umowa ▾ · stanowisko: kuchnia 1 ▾"])]), decyzje: ["zatrudnij"], ekran: "rynek_pracy" } },
       { x: 684, y: 84, w: 182, h: 262, et: "Twoje ogłoszenia", teczka: { tytul: "Kogo szukasz", okruszek: "gablota", wstep: "Gdy wybrany kandydat pójdzie do innej firmy, gra zatrudni najbardziej podobnego do tego wzoru.", pola: [["Zawód", "Kucharz ▾"], ["Gwiazdki", "★★ ▾"]], decyzje: ["zatrudnij"], ekran: "rynek_pracy (zastępca)" } },
       { x: 884, y: 140, w: 202, h: 286, et: "Agencja", teczka: { tytul: "Zleć szukanie agencji", okruszek: "okienko agencji", wstep: "Agencja znajdzie pracownika spoza tablicy, za prowizję.", pola: [["Kogo szukać", "Kasjer ★★ ▾"], ["Prowizja agencji", "wg cennika"]], decyzje: ["zatrudnij"], ekran: "rynek_pracy (kanał agencja)" } },
-      { x: 1094, y: 160, w: 110, h: 246, et: "Headhunter", gdzie: "prawy-brzeg", teczka: { tytul: "Podkup pracownika", okruszek: "drzwi headhuntera", wstep: "Oferta dla pracownika innej firmy. Rywal może odpowiedzieć kontrofertą.", pola: [["Pracownik rywala", "wybierz ▾"], ["Twoja oferta", "7 200 zł"]], decyzje: ["podkup", "kontroferty"], ekran: "rynek_pracy (headhunter)" } },
+      { x: 1094, y: 160, w: 110, h: 246, et: "Headhunter", gdzie: "prawy-brzeg", teczka: { tytul: "Podkup pracownika", okruszek: "drzwi headhuntera", wstep: "Oferta dla pracownika innej firmy. Rywal może odpowiedzieć kontrofertą.", pola: [["Pracownik rywala", "wybierz ▾"], ["Twoja oferta", "wpisz ▾"]], decyzje: ["podkup", "kontroferty"], ekran: "rynek_pracy (headhunter)" } },
       { x: 600, y: 520, w: 230, h: 86, et: "Grafik i pensje", gdzie: "gora", odsyla: { kto: "Pracownica agencji", tekst: "Grafik i pensje zatrudnionych ustawia się u siebie, na zapleczu lokalu.", stan: "W zespole: 3 osoby", miejsce: "Mój kebab" } },
     ],
     osoby: [{ x: 985, stopy: 452, s: 0.98, h: 120, imie: "Pracownica agencji", tekst: "Dobrych rąk do rożna jest mało. Kto pierwszy zerwie pasek, ten ma pracownika.", powitanie: true, strona: "lewo" }],
