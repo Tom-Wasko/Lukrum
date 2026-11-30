@@ -9,7 +9,8 @@ Tryb: komp od 17:17
 | Wątek | Sesja | Gałąź | Stan |
 |---|---|---|---|
 | 05/radio | wyko | main | scalone 30.11 |
-| 05/wnetrza | wyko | worktree-podroz-05-wnetrza | start |
+| 05/wnetrza | wyko | main | scalone 30.11 |
+| 05/paczka | wyko (sesja wnetrza) | worktree-podroz-05-wnetrza | start 30.11 |
 | 05/mapa | wyko | main | scalone 30.11 (OSM częściowo → Z59) |
 | 05/filie | wyko | main | scalone 30.11 (bez zrzutów → Z59) |
 | Z58, Z24 | Archi | main | scalone 30.11 |

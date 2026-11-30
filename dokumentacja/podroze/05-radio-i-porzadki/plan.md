@@ -11,8 +11,8 @@ nazwy w UPRP.
 - [x] Szum tylko między stacjami
 - [x] Radio obok portmonetki, linki dyskretne
 - [x] Ikona Wydarzeń: kartka z pinezką
-- [ ] Ceny na rysunkach wnętrz z danych (Z55)
-- [ ] `parki.yaml` neutralne płciowo (Z54)
+- [x] Ceny na rysunkach wnętrz z danych (Z55)
+- [x] `parki.yaml` neutralne płciowo (Z54)
 - [x] Ikona lokalu wybrana, podgląd usunięty (Z7)
 - [ ] Punkty i billboardy sprawdzone w OSM (Z7, Z53) – częściowo: KUL, Thatcher; reszta → Z59
 - [x] Wydarzenia przypisane do filii (Z14)

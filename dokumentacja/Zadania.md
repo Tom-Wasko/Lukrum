@@ -1,5 +1,5 @@
 # Zadania
-Następny numer: Z60
+Następny numer: Z61
 
 Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej ważne. Zrobione dawniej:
 `historia/postep.md`. Pytania do zadań: `Stan.md`, „Czeka na szefa”. Uwagi z gier testowych 20 i 22.11 (szef,
@@ -9,11 +9,11 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 
 ## Następnie
 Podróż 05-radio-i-porzadki (start 30.11):
-- Z55 · ceny i oferty na rysunkach wnętrz z danych gry (`/api/katalogi`), nie przepisane z makiet (dziś np. `sceny/bank*.js`: „14,9%”, „35 ZŁ”); wzór w gałęzi `wnetrza-cenniki` (`swiat/cennik.js`, 22.11, sprzed przeniesienia repo, nie do scalenia wprost; gałąź usunąć po zrobieniu)
-- Z54 · przegląd pozostałych nowych historii (`parki.yaml`) pod kątem neutralności płciowej (2 formy męskie poprawione 25.11)
 - Z39 · moduły panelu w jednym pliku (paczka), jeśli preload z 03/wydajnosc nie wystarczy przez hostuj/Cloudflare; najpierw zmierzyć. Pomiar 25.11 (statyczny): app.js ładuje 75 modułów (1164 KB), łańcuch importów ma 11 poziomów; czas przez hostuj/Cloudflare niezmierzony; paczka wymaga kroku budowania (nowe narzędzie): decyzja szefa
 
 ## Zrobione w tej podróży
+- Z55 · ceny na rysunkach wnętrz z danych gry (`swiat/cennik.js`, 24 sceny), test pilnuje braku kwot na sztywno ✓
+- Z54 · `parki.yaml` neutralne płciowo w zwrotach do gracza (6 poprawek) ✓
 - Z57 · radio: pokrętła głośności i strojenia (mysz, palec, kółko, strzałki), płynne strojenie z szumem między stacjami, bez stacji „szum” i „Następne nagranie”, ikona między Legendą a portfelem ✓
 - Z7 · ikona lokalu: rożen z mięsem (wybór szefa 30.11), podgląd usunięty ✓
 - Z53 · billboardy: zrodlo, niezależne od strefy (test), test debetu, CSS, mina, notatka funkcji; KUL i Thatcher zgodne z OSM (≤ 40 m) ✓
@@ -22,6 +22,7 @@ Podróż 05-radio-i-porzadki (start 30.11):
 - Z24 · nazwa w UPRP i znaki towarowe (zwłaszcza poza szkołami), publikacja za zgodą szefa ✓ (raport `wiedza/analizy/uprp-lukrum.md`)
 
 ## Zaplanowane
+- Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). Dodać do YAML ze `zrodlo`? (decyzja szefa)
 - Z59 · mapa w OSM (reszta Z7/Z53): 10 punktów orientacyjnych + Auchan, błonia, Lidl i billboard Dmowskiego porównać z OSM (próg 80 m; Overpass bywa przeciążony, działa overpass.kumi.systems); „zakrystia akustyczna” i most Lutosławskiego; zrzuty tablicy ogłoszeń z filią (gra testowa z 2 lokalami); lokal wypadku ważony ruchem lokalu
 
 ### Lekkie poprawki
