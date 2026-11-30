@@ -9,6 +9,7 @@ PY -X utf8 -m pytest -q -p no:cacheprovider testy/<plik>.py   # w trakcie: tylko
 PY -X utf8 -m pytest -q -p no:cacheprovider 2>&1 | tail -5    # raz na koniec (ok. 7 min)
 PY -m ruff check .                                            # linia ≤ 100 znaków
 PY -X utf8 -m silnik.dane sprawdz                             # po każdej zmianie dane/*.yaml
+PY -X utf8 narzedzia/paczka.py                                # po każdej zmianie modułu JS (paczka do tego samego commita)
 PY -X utf8 manage.py graj --port <PORT> --bez-przegladarki    # serwer w tle; potem go zatrzymaj
 ```
 

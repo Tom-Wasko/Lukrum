@@ -17,9 +17,9 @@ nazwy w UPRP.
 - [ ] Punkty i billboardy sprawdzone w OSM (Z7, Z53) – częściowo: KUL, Thatcher; reszta → Z59
 - [x] Wydarzenia przypisane do filii (Z14)
 - [x] Opis „popytu z mapy” z wariantami (Z14)
-- [ ] Czas wczytania zmierzony, paczka działa (Z39)
+- [x] Czas wczytania zmierzony, paczka działa (Z39)
 - [x] Raport UPRP (Z24)
-- [ ] Pełne testy zielone, `ruff` czysty
+- [x] Pełne testy zielone, `ruff` czysty
 
 ## Wątki
 | Wątek | Kto | Zadania | Plik |

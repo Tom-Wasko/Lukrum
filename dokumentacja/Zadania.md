@@ -1,5 +1,5 @@
 # Zadania
-Następny numer: Z61
+Następny numer: Z62
 
 Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej ważne. Zrobione dawniej:
 `historia/postep.md`. Pytania do zadań: `Stan.md`, „Czeka na szefa”. Uwagi z gier testowych 20 i 22.11 (szef,
@@ -9,9 +9,9 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 
 ## Następnie
 Podróż 05-radio-i-porzadki (start 30.11):
-- Z39 · moduły panelu w jednym pliku (paczka), jeśli preload z 03/wydajnosc nie wystarczy przez hostuj/Cloudflare; najpierw zmierzyć. Pomiar 25.11 (statyczny): app.js ładuje 75 modułów (1164 KB), łańcuch importów ma 11 poziomów; czas przez hostuj/Cloudflare niezmierzony; paczka wymaga kroku budowania (nowe narzędzie): decyzja szefa
 
 ## Zrobione w tej podróży
+- Z39 · paczka panelu `static/paczka/app.min.js` (esbuild): wczytanie lokalnie 1,27 → 0,86 s, Fast 3G 14,8 → 13,3 s; gra działa też bez paczki ✓
 - Z55 · ceny na rysunkach wnętrz z danych gry (`swiat/cennik.js`, 24 sceny), test pilnuje braku kwot na sztywno ✓
 - Z54 · `parki.yaml` neutralne płciowo w zwrotach do gracza (6 poprawek) ✓
 - Z57 · radio: pokrętła głośności i strojenia (mysz, palec, kółko, strzałki), płynne strojenie z szumem między stacjami, bez stacji „szum” i „Następne nagranie”, ikona między Legendą a portfelem ✓
@@ -22,6 +22,7 @@ Podróż 05-radio-i-porzadki (start 30.11):
 - Z24 · nazwa w UPRP i znaki towarowe (zwłaszcza poza szkołami), publikacja za zgodą szefa ✓ (raport `wiedza/analizy/uprp-lukrum.md`)
 
 ## Zaplanowane
+- Z61 · szybsze wczytywanie przy słabej sieci: przy 3G dominuje rozmiar (ok. 2,4 MB grafik, fontów, stylów), nie liczba plików; odchudzić grafiki i włączyć kompresję odpowiedzi; zmierzyć przez link hostuj (nie był mierzony)
 - Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). Dodać do YAML ze `zrodlo`? (decyzja szefa)
 - Z59 · mapa w OSM (reszta Z7/Z53): 10 punktów orientacyjnych + Auchan, błonia, Lidl i billboard Dmowskiego porównać z OSM (próg 80 m; Overpass bywa przeciążony, działa overpass.kumi.systems); „zakrystia akustyczna” i most Lutosławskiego; zrzuty tablicy ogłoszeń z filią (gra testowa z 2 lokalami); lokal wypadku ważony ruchem lokalu
 
