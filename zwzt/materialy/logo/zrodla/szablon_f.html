@@ -1,0 +1,74 @@
+<title>Logo LUKRUM: L z ogonem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@600&family=PT+Sans:wght@400;700&@@FAM@@&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: jedno dopracowane L z czcionki Yellowtail z wyciągniętym ogonem + przegląd innych darmowych czcionek
+   IDEA ogon to przedłużenie dolnej kreski litery, zwęża się jak pociągnięcie pędzla i kończy przy mecie
+   PICTURE logo jasne i ciemne, 3 małe znaki, siatka L z 12 czcionek
+   COLOUR zestaw 1   TYPE Alfa Slab One, Oswald, PT Sans + czcionki pisane z Google Fonts
+   LAYOUT pasma jedno pod drugim; siatka czcionek auto-fill */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 24px/1.2 Oswald,sans-serif;margin:0 0 6px}
+.lead{color:var(--ink2);max-width:70ch;margin:8px 0 0}
+.z{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.rzad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pole{padding:22px 12px;display:grid;place-items:center}
+.pole svg{width:100%;max-width:440px;height:auto}
+.znaki{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;padding:18px}
+.zn{display:flex;align-items:center;gap:10px}.zn svg{width:76px;height:76px}
+.zn b{font:600 15px Oswald,sans-serif;opacity:.7}
+.o{padding:12px 18px 16px}.o p{margin:4px 0 0;color:var(--ink2)}
+.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.f .L{font-size:96px;line-height:1.15;color:#c2302a;text-align:center}
+.f .s{font-size:30px;line-height:1.3;text-align:center;white-space:nowrap;overflow:hidden}
+.f h3{font:600 16px Oswald,sans-serif;margin:6px 0 0}.f p{margin:0;color:var(--ink2);font-size:14px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<main class="band">
+ <h1>Logo LUKRUM: L z ogonem</h1>
+ <p class="lead">L z czcionki Yellowtail (darmowa, licencja Apache 2.0, można ją przerabiać). Dolną kreskę litery wyciągnąłem w długi ogon, który zwęża się jak pociągnięcie pędzla, biegnie pod polami i kończy przy złotej mecie. Kolory z zestawu 1, mały znak ma to samo czerwone L.</p>
+ <article class="z"><div class="rzad">
+  <div class="pole" style="background:#e9ede3" id="dzien"></div>
+  <div class="pole" style="background:#121815" id="noc"></div></div>
+ <div class="rzad">
+  <div class="znaki" style="background:#e9ede3;color:#1d2721" id="zd"></div>
+  <div class="znaki" style="background:#121815;color:#ecebe5" id="zn"></div></div>
+ <div class="o"><h2>Logo i trzy małe znaki</h2><p>1: ciemne pole, czerwone L, złota kropka mety na końcu ogona. 2: jasne pole START w ramce. 3: neon, czyli świecące L w niebieskiej ramce pola.</p></div></article>
+</main>
+<section class="band">
+ <h2>Inne darmowe czcionki pisane</h2>
+ <p class="lead">Wszystkie są w Google Fonts na wolnej licencji (OFL albo Apache), więc można ich użyć w logo i je przerobić. Z każdej bierzemy tylko L i robimy mu ogon tak jak wyżej. Wybierz 1–3, a zrobię z nich logo w tej samej formie.</p>
+ <div class="siatka">@@KARTY@@</div>
+</section>
+<script>
+{
+const DL=@@DL@@,KR=@@KR@@;
+const D={L:"#c2302a",pola:"#1d2721",meta:"#e0a526",wn:"#f6f4ea"},N={L:"#ff5a4e",pola:"#62c3e6",meta:"#ffd166"};
+const lit=(p,tr,k,noc)=>noc?`<path transform="${tr}" d="${p}" fill="none" stroke="${k.L}" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:`<path transform="${tr}" d="${p}" fill="${k.L}"/>`;
+const pionek=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-29" r="7.5" fill="${c}"/><path d="M-5 -21 H5 L9 -4 H-9 Z" fill="${c}"/><rect x="-12" y="-5" width="24" height="5" rx="2.5" fill="${c}"/></g>`;
+function poziome(k,noc){let o="";
+ "LUKRUM".split("").forEach((l,i)=>{const x=64+i*52,m=i===5,s=i===0,st=m?k.meta:s?k.L:k.pola;
+  o+=`<rect x="${x}" y="44" width="46" height="56" rx="7" fill="${noc?"none":m?k.meta:D.wn}" stroke="${noc?st:(m?k.pola:st)}" stroke-width="2.6"/>`;
+  if(!s)o+=`<text x="${x+23}" y="86" text-anchor="middle" font-family="Alfa Slab One" font-size="34" fill="${m?(noc?k.meta:k.pola):(noc?k.L:k.pola)}">${l}</text>`;});
+ o+=pionek(351,42,.82,noc?k.meta:k.pola)+lit(DL,"translate(14 108) scale(.0732 -.0732)",k,noc);
+ return `<svg viewBox="0 0 390 132" role="img" aria-label="LUKRUM"><g ${noc?'filter="url(#gl)"':""}>${o}</g></svg>`;}
+const TR="translate(12 72) scale(.028 -.028)",KON=[79,66];
+function maly(typ,px){let o;
+ if(typ===1)o=`<rect x="6" y="6" width="88" height="88" rx="20" fill="#1d2721"/>`+lit(KR,TR,{L:"#ff5a4e"},false);
+ else if(typ===2)o=`<rect x="6" y="6" width="88" height="88" rx="20" fill="#f6f4ea" stroke="#1d2721" stroke-width="5"/>`+lit(KR,TR,D,false);
+ else o=`<g filter="url(#gl)"><rect x="6" y="6" width="88" height="88" rx="20" fill="#121815" stroke="#62c3e6" stroke-width="3"/>`+lit(KR,TR,N,true)+`</g>`;
+ o+=`<circle cx="${KON[0]}" cy="${KON[1]}" r="6.5" fill="${typ===2?D.meta:N.meta}"/>`;
+ return `<svg ${px?`style="width:${px}px;height:${px}px"`:""} viewBox="0 0 100 100" role="img" aria-label="znak LUKRUM">${o}</svg>`;}
+const zestaw=()=>[1,2,3].map(t=>`<div class="zn"><b>${t}</b>${maly(t)}${maly(t,32)}${maly(t,16)}</div>`).join("");
+document.getElementById("dzien").innerHTML=poziome(D,false);document.getElementById("noc").innerHTML=poziome(N,true);
+document.getElementById("zd").innerHTML=zestaw();document.getElementById("zn").innerHTML=zestaw();
+}
+</script>
