@@ -26,7 +26,7 @@
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
-- 2026-11-30 · Temat w formularzu: „Społeczeństwo obywatelskie” (rada mentorki); szef potwierdza przy wysyłce.
+- 2026-11-30 · Temat w formularzu: „Społeczeństwo obywatelskie” (rada mentorki); szef potwierdził 01.12.
 - 2026-11-30 · Regulaminy ZwzT 2026/27 (PDF od szefa) w `materialy/regulaminy/`; potwierdzają min. 100 beneficjentów dla projektu technologicznego (§120, tabela pól).
 - 2026-11-30 · Propozycje logo jako strona z wariantami: `materialy/logo/propozycje.html` (artefakt https://claude.ai/artifact/7M9bSndtVCoBMmFZfmLgwf).
 - 2026-12-01 · Eksport logo: litery w polach (Alfa Slab One) i podpis (Oswald 600) zamienione na krzywe skryptem `materialy/logo/zrodla/eksport.py`; wersje ciemne z tłem, jasne przezroczyste.
