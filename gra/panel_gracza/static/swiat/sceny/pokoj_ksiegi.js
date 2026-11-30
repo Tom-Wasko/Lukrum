@@ -24,11 +24,11 @@ export default function (R) {
     },
     punkty: [
       { x: 424, y: 340, w: 312, h: 108, et: "Księga firmy", stan: "!", opisStanu: "6 dokumentów do zaksięgowania", gdzie: "gora", teczka: { tytul: "Księga przychodów i rozchodów", okruszek: "biurko", zakladki: ["Do zaksięgowania", "Księga", "Podsumowanie"], wstep: "Każdy dokument z poprzedniego tygodnia trafia do właściwej kolumny ze stawką VAT. Za błędy grożą kary.",
-        pola: [["Faktura: mięso, Zakłady „Rożen”", "kolumna 10 ▾ · VAT 5% ▾"], ["Faktura: czynsz lokalu", "kolumna 13 ▾ · VAT 23% ▾"], ["Raport kasy: sprzedaż tygodnia", "kolumna 7 ▾ · VAT 8% ▾"]], decyzje: ["ksiegowosc"], ekran: "kpir", funkcja: "ksiegowosc" } },
+        pola: [["Faktura: mięso, Zakłady „Rożen”", "kolumna 10 ▾ · stawka VAT ▾"], ["Faktura: czynsz lokalu", "kolumna 13 ▾ · stawka VAT ▾"], ["Raport kasy: sprzedaż tygodnia", "kolumna 7 ▾ · stawka VAT ▾"]], decyzje: ["ksiegowosc"], ekran: "kpir", funkcja: "ksiegowosc" } },
       { x: 268, y: 350, w: 134, h: 96, et: "Dokumenty", gdzie: "dol", teczka: { tytul: "Pudełko z dokumentami", okruszek: "biurko", wstep: "Wszystko, co przyszło w tym tygodniu: faktury, paragony, wyciągi.", pola: [["Faktury kosztowe", "4"], ["Raporty kasy", "1"], ["Wyciąg bankowy", "1"]], ekran: "kpir (dokumenty)", funkcja: "ksiegowosc" } },
       { x: 694, y: 74, w: 262, h: 182, et: "Terminy", gdzie: "dol", odsyla: { kto: "Kartka na kalendarzu", tekst: "Deklaracje VAT i zaliczkę na podatek składa się w okienkach urzędu skarbowego.", stan: "Najbliższy termin: 25., VAT", miejsce: "Urzędy (ratusz)" } },
       { x: 1026, y: 106, w: 148, h: 300, et: "Oddaj księgi biuru", gdzie: "prawy-brzeg", odsyla: { kto: "Tabliczka na drzwiach", tekst: "Za dużo papierów? Biuro rachunkowe zrobi to za Ciebie, za opłatą.", stan: "Dziś księgujesz samodzielnie.", miejsce: "Kamienica rachmistrzów" } },
     ],
-    plakietki: [{ x: 20, y: 548, html: "Księgowość: <b>samodzielnie</b>. Oszczędność na biurze: ok. 160 zł tygodniowo." }],
+    plakietki: [{ x: 20, y: 548, html: "Księgowość: <b>samodzielnie</b>.." }],
   };
 }

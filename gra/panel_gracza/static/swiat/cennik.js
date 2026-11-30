@@ -151,3 +151,11 @@ export function polisyFirmy(R) {
   const u = widok(R).ubezpieczenia;
   return u ? { posiadane: Object.entries(u.posiadane || {}), wyplaty: zlGr(u.odszkodowania_razem) } : null;
 }
+
+// ---- podatki firmy (widok drużyny: v.podatki, rozliczenie z silnika) ----
+
+/** Stan rozliczeń podatkowych firmy jako napisy (nadwyżka VAT, zapłacone, dochód) albo null. */
+export function podatkiFirmy(R) {
+  const s = widok(R).podatki?.stan;
+  return s ? { nadwyzkaVat: zlGr(s.vat_nadwyzka), zaplacone: zlGr(s.zaplacone), dochod: zlGr(s.dochod), zaliczki: zlGr(s.zaliczki) } : null;
+}
