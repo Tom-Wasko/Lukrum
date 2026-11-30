@@ -35,7 +35,7 @@ export const widok = (R) => R.gra?.v || {};
 export function bank(R, nazwa) {
   const d = katalogi(R).mapa?.banki, b = d?.banki?.find((x) => x.nazwa === nazwa);
   if (!b) return null;
-  const kredyt = (produkt) => (b.kredyty || []).find((k) => k.produkt === produkt) || null;
+  const kredyt = (produkt) => { const k = (b.kredyty || []).find((x) => x.produkt === produkt); return k ? { ...k, procent: proc(k.oprocentowanie) } : null; };
   const lokata = (n) => b.lokaty?.[n] ?? b.lokaty?.[String(n)];
   return {
     nazwa: b.nazwa, kredyt, lokata,
