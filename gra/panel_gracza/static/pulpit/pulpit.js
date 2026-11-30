@@ -24,7 +24,7 @@ export const PULPIT = document.body.classList.contains("pulpit");
 const T_WYSLIJ = "List z decyzjami", T_FINANSE = "Finanse", T_KONTO = "Konto", T_ZAKUPY = "Zakupy tygodnia";
 const IKONY_PASKA = [   // klucz, ikona, napis (osobny przycisk „List z decyzjami” leży na dole paska: LIST_PASKA)
   ["konto", "osoba", "Konto"], ["jak", "ksiazka", "Jak grać"], ["koszyk", "sprzedaz", "Zakupy"],
-  ["wydarzenia", "zdarzenia", "Wydarzenia"], ["mapa", "mapa", "Mapa miasta"]];   // radio: ikona obok portfela (pp-radio-ik), nie na pasku
+  ["wydarzenia", "ogloszenia", "Wydarzenia"], ["mapa", "mapa", "Mapa miasta"]];   // radio: ikona obok portfela (pp-radio-ik), nie na pasku
 let filtr = null;   // wybrana kategoria miejsc na mapie (filtr w prawym górnym rogu) albo null
 
 let zamontowany = false, oknoRunda = null, ostatniC = null;

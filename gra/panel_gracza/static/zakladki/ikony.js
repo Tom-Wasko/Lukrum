@@ -37,6 +37,7 @@ const P = {
   uwaga: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
   portfel: '<path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/>',
   rynek_pracy: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M1.5 19c.5-3 2.6-4.6 5.5-4.6s5 1.6 5.5 4.6M11.5 19c.5-3 2.6-4.6 5.5-4.6s5 1.6 5.5 4.6M9.5 12.5l5-1"/>',
+  ogloszenia: '<path d="M5.5 6 18 4.5l1.4 15.5L6.8 21.3z"/><path d="M9 10.5l7-.6M9.3 13.8l7-.6M9.6 17.1l4.5-.4"/><circle cx="12" cy="5.2" r="2.1" fill="currentColor"/><path d="M13.4 6.6l1.4 1.6"/>',
   zdarzenia: '<path d="M12 22v-6M8 22h8"/><path d="M12 16c-4 0-6-2.5-6-5.5C6 7.5 8.7 4 12 2c3.3 2 6 5.5 6 8.5S16 16 12 16z"/>',
   urzad: '<path d="M3 21h18M4 9h16M12 3l8 6H4l8-6z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9M4 18h16"/>',
   handel: '<path d="M3 8h14l-3-3M21 16H7l3 3"/>',
