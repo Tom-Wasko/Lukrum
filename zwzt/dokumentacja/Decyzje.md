@@ -20,6 +20,7 @@
 - 2026-11-30 · Logo (Z10): kolory zestaw 1 (czerwone L, niebieskie pola nocą, złota meta); mały znak ma to samo czerwone L co duże logo; L ma być własnym, spójnym elementem (jedna linia z zawijasem), nie literą z fontu z dorysowaną kreską.
 - 2026-11-30 · Logo (Z10): wracamy do wersji D, bez pola (prostokąta) za L; przerabiany ogon litery odrzucony; porównać L z czcionek Yellowtail, Norican, Grand Hotel, Cookie, Satisfy, z małym znakiem do każdej.
 - 2026-11-30 · Logo (Z10): bez kreski (zawijasu) pod polami; pełne zestawy (poziome, pionowe, małe) dla L z czcionek Yellowtail, Norican i Cookie do wyboru.
+- 2026-11-30 · Logo (Z10): zostaje L z Yellowtail; mały znak = pisane L w czerwonym polu (B2 wraca mimo skojarzenia z Adobe), iteracje bez dodatków i z dodatkami; kolumna: pomysł z napisem bokiem.
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.

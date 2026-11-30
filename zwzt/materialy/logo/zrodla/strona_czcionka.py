@@ -15,7 +15,7 @@ DOLNE = [p for _, a in rp.value for p in a if p[1] < YMIN + 0.28 * (YMAX - YMIN)
 KX = max(p[0] for p in DOLNE)                       # koniec dolnej kreski
 
 DZ = dict(L="#c2302a", pola="#1d2721", lit="#1d2721", meta="#e0a526", pion="#1d2721", wn="#f6f4ea", tlo="#e9ede3")
-NC = dict(L="#ff5a4e", pola="#62c3e6", lit="#ff5a4e", meta="#ffd166", pion="#ffd166", wn="none", tlo="#121815")
+NC = dict(L="#ff5a4e", pola="#62c3e6", lit="#ff5a4e", meta="#ffd166", pion="#fff1cf", wn="none", tlo="#121815")
 
 def litera(k, noc, x0, dol, wys, maxszer=999, sw=2.6):
     """Zwraca (svg, prawa krawędź, x końca dolnej kreski, szerokość)."""
@@ -51,26 +51,31 @@ def svg(vb, o, noc, kl):
     return f'<svg class="{kl}" viewBox="{vb}" role="img" aria-label="LUKRUM"><g{g}>{o}</g></svg>'
 
 # --- logo poziome ---
-def poziome(k, noc):
+def poziome_tresc(k, noc):
     el, prawo, kon, _ = litera(k, noc, 10, 112, 104, 132)
     xt = max(kon + 4, 92); o = ""
     for i, l in enumerate("UKRUM"):
         o += pole(k, noc, xt + i * 52, 44, 46, 56, l, i == 4, 34)
     xm = xt + 4 * 52
-    o += pionek(xm + 23, 42, .82, k["pion"]) + el
-    return svg(f"0 0 {xm + 56:.0f} 124", o, noc, "poz")
+    o += pionek(xm + 23, 39 if noc else 42, .82, k["pion"]) + el   # nocą pionek wyżej, żeby nie zlewał się z polem M
+    return o, xm + 56, 124
+
+def poziome(k, noc):
+    o, w, h = poziome_tresc(k, noc)
+    return svg(f"0 0 {w:.0f} {h}", o, noc, "poz")
 
 # --- układy pionowe ---
 def dwa_pietra(k, noc):
     el, prawo, kon, _ = litera(k, noc, 12, 86, 84, 92)
-    xt = max(kon + 4, prawo - 8, 70); o = el
+    xt = max(kon + 4, prawo + 6, 70); o = el
     for i, l in enumerate("UK"):
         o += pole(k, noc, xt + i * 64, 26, 58, 64, l, False, 42)
+    x2 = xt - 64
     for i, l in enumerate("RUM"):
-        o += pole(k, noc, xt - 64 + i * 64, 102, 58, 64, l, i == 2, 42)
-    xm = xt + 64
-    o += pionek(xm + 76, 166, .9, k["pion"]) + podpis(k, noc, (xt - 64 + xm + 58) / 2, 196, "GRA EKONOMICZNA", 13)
-    return svg(f"0 0 {xm + 96:.0f} 206", o, noc, "pion")
+        o += pole(k, noc, x2 + i * 64, 102, 58, 64, l, i == 2, 42)
+    xm = x2 + 128
+    o += pionek(xm + 76, 166, .9, k["pion"]) + podpis(k, noc, (x2 + xm + 58) / 2, 196, "GRA EKONOMICZNA", 13)
+    return svg(f"0 0 {max(xm + 96, xt + 128):.0f} 206", o, noc, "pion")
 
 def znak_nad(k, noc):
     sz = szer_l(112, 130); el, prawo, kon, _ = litera(k, noc, 120 - sz / 2, 128, 112, 130); o = el
@@ -80,57 +85,57 @@ def znak_nad(k, noc):
     o += podpis(k, noc, 120, 204, "GRA EKONOMICZNA", 13)
     return svg("0 0 240 214", o, noc, "pion")
 
-def kolumna(k, noc):
-    sz = szer_l(84, 110); el, prawo, kon, _ = litera(k, noc, 90 - sz / 2, 96, 84, 110); o = el
+def bokiem(k, noc):
+    # całe logo poziome obrócone: czyta się od dołu do góry, L na dole
+    o, w, h = poziome_tresc(k, noc)
+    return svg(f"0 0 {h} {w:.0f}", f'<g transform="translate(0 {w:.0f}) rotate(-90)">{o}</g>', noc, "pion")
+
+def bokiem_l_prosto(k, noc):
+    # L stoi prosto na górze, pola z literami obrócone (czyta się z góry na dół), pionek na mecie
+    sz = szer_l(84, 110); el, prawo, kon, _ = litera(k, noc, 70 - sz / 2, 96, 84, 110); o = el
     for i, l in enumerate("UKRUM"):
-        o += pole(k, noc, 70, 108 + i * 46, 40, 42, l, i == 4, 30)
-    o += pionek(132, 108 + 4 * 46 + 42, .7, k["pion"])
-    return svg("0 0 180 344", o, noc, "pion")
+        y = 108 + i * 50; meta = i == 4
+        o += f'<g transform="translate(70 {y + 23}) rotate(90) translate(-23 -28)">' + pole(k, noc, 0, 0, 46, 56, l, meta, 34) + "</g>"
+    o += f'<g transform="translate(112 {108 + 4 * 50 + 23}) rotate(90)">' + pionek(0, 0, .8, k["pion"]) + "</g>"
+    return svg("0 0 150 366", o, noc, "pion")
 
-PION = [("Dwa piętra", "L i dwa pierwsze pola na górze, RUM pod spodem; pionek stoi na mecie.", dwa_pietra),
+PION = [("Dwa piętra", "L, a obok dwa pierwsze pola; RUM pod spodem, pionek przy mecie.", dwa_pietra),
         ("Znak nad napisem", "Duże L z pionkiem, pod nim reszta nazwy w małych polach. Najlepsze na ekran startowy gry.", znak_nad),
-        ("Kolumna", "L na górze, pola jedno pod drugim jak trasa w dół planszy. Na wąski pasek boczny.", kolumna)]
+        ("Bokiem", "Całe logo poziome obrócone, czyta się od dołu. Na wąski pasek boczny, jak grzbiet książki.", bokiem),
+        ("Bokiem, L prosto", "L stoi prosto na górze, a pola z literami biegną w dół bokiem.", bokiem_l_prosto)]
 
-# --- małe znaki (to samo czerwone L) ---
-def m_l(k, noc, wys=64, x0=None, dol=78, maxszer=66):
-    sz = szer_l(wys, maxszer); x0 = 50 - sz / 2 if x0 is None else x0
-    return litera(k, noc, x0, dol, wys, maxszer, 2.2)
+# --- małe znaki: pisane L w czerwonym polu ---
+CZ, KREM, TUSZ = "#c2302a", "#f6f4ea", "#1d2721"
+def m_l(kol, noc, wys=66, dol=80, maxszer=70, x0=None):
+    sz = szer_l(wys, maxszer); x0 = 50 - sz / 2 - 2 if x0 is None else x0
+    return litera(dict(L=kol), noc, x0, dol, wys, maxszer, 2.4)[0]
 
-def maly1(noc):
-    k = NC if noc else dict(DZ, L="#ff5a4e")
-    el = m_l(k, noc)[0]
-    return (f'<rect x="6" y="6" width="88" height="88" rx="20" fill="{NC["tlo"] if noc else DZ["pola"]}" '
-            f'stroke="{NC["pola"] if noc else DZ["pola"]}" stroke-width="3"/>' + el
-            + f'<circle cx="80" cy="78" r="6" fill="{NC["meta"]}"/>')
+def kw(fill, st=None, sw=0, rx=20):
+    s = f' stroke="{st}" stroke-width="{sw}"' if st else ""
+    return f'<rect x="6" y="6" width="88" height="88" rx="{rx}" fill="{fill}"{s}/>'
 
-def maly2(noc):
-    k = NC if noc else DZ
-    el = m_l(k, noc)[0]
-    return (f'<rect x="6" y="6" width="88" height="88" rx="20" fill="{"none" if noc else DZ["wn"]}" '
-            f'stroke="{k["pola"]}" stroke-width="{3 if noc else 5}"/>' + el
-            + f'<circle cx="80" cy="78" r="6" fill="{k["meta"]}"/>')
+def neon_lub(noc, dzien):
+    """Nocna wersja każdego znaku: ciemne pole, czerwona neonowa ramka i L."""
+    if noc:
+        return kw("#121815", "#ff5a4e", 3) + m_l("#ff5a4e", True)
+    return dzien
 
-def maly3(noc):
-    k = NC if noc else dict(DZ, L="#ff5a4e")
-    el = m_l(k, noc, 60, 14, 80, 54)[0]
-    return (f'<rect x="6" y="6" width="88" height="88" rx="20" fill="{NC["tlo"] if noc else DZ["pola"]}" '
-            f'stroke="{NC["pola"] if noc else DZ["pola"]}" stroke-width="3"/>' + el + pionek(76, 80, .95, NC["meta"]))
-
-def maly4(noc):
-    k = NC if noc else DZ
-    el = m_l(k, noc, 52, None, 60, 56)[0]
-    o = (f'<rect x="6" y="6" width="88" height="88" rx="20" fill="{"none" if noc else DZ["wn"]}" '
-         f'stroke="{k["pola"]}" stroke-width="{3 if noc else 5}"/>' + el)
-    for i in range(3):
-        meta = i == 2; st = (k["meta"] if meta else k["pola"]) if noc else k["pola"]
-        fill = "none" if noc else (k["meta"] if meta else DZ["wn"])
-        o += f'<rect x="{19 + i * 22}" y="68" width="18" height="14" rx="3" fill="{fill}" stroke="{st}" stroke-width="2.4"/>'
-    return o
-
-MALE = [("Ciemne pole i meta", "Czerwone L i złota kropka mety. Najmocniejszy kontrast.", maly1),
-        ("Jasne pole", "Krem z ciemną ramką, jak pole planszy.", maly2),
-        ("L i pionek", "Ciemne pole, L i złoty pionek obok.", maly3),
-        ("L nad rundami", "L stoi nad trzema polami, ostatnie to złota meta.", maly4)]
+MALE = [
+ ("Czerwone pole, ramka", "Bez dodatków", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))),
+ ("Czerwone pole, płaskie", "Bez dodatków", lambda noc: neon_lub(noc, kw(CZ) + m_l(KREM, False))),
+ ("Odwrócone", "Bez dodatków", lambda noc: kw("#121815", "#ff5a4e", 3) + m_l("#ff5a4e", True) if noc
+     else kw(KREM, CZ, 5) + m_l(CZ, False)),
+ ("Okrągłe", "Bez dodatków", lambda noc: (f'<circle cx="50" cy="50" r="44" fill="#121815" stroke="#ff5a4e" stroke-width="3"/>' + m_l("#ff5a4e", True, 60, 78, 62)) if noc
+     else f'<circle cx="50" cy="50" r="44" fill="{CZ}"/>' + m_l(KREM, False, 60, 78, 62)),
+ ("Złota meta", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))
+     + f'<circle cx="79" cy="77" r="7" fill="{"#ffd166" if noc else "#e0a526"}"/>'),
+ ("Złoty pionek", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False, 62, 80, 56, 12))
+     + pionek(78, 82, .8, "#ffd166" if noc else "#e0a526")),
+ ("Złoty narożnik", "Z dodatkiem: złoto", lambda noc: neon_lub(noc, kw(CZ, TUSZ, 4) + m_l(KREM, False))
+     + f'<path d="M94 64 V74 A20 20 0 0 1 74 94 H64 Z" fill="{"#ffd166" if noc else "#e0a526"}"/>'),
+ ("Niebieska ramka", "Z dodatkiem: niebieski neon", lambda noc: (kw("#121815", "#62c3e6", 3) + m_l("#ff5a4e", True)) if noc
+     else kw(CZ, "#1f4f66", 5) + m_l(KREM, False)),
+]
 
 def maly_svg(fn, noc, px=None):
     st = f' style="width:{px}px;height:{px}px"' if px else ""
@@ -144,8 +149,10 @@ pion_html = "".join(
     f'<div class="o"><h3>{n}</h3><p>{o}</p></div></article>' for n, o, fn in PION)
 male_html = "".join(
     f'<article class="k"><div class="dn">'
-    f'<div class="zn" style="background:{DZ["tlo"]}">{maly_svg(fn, False)}{maly_svg(fn, False, 32)}{maly_svg(fn, False, 16)}</div>'
-    f'<div class="zn" style="background:{NC["tlo"]}">{maly_svg(fn, True)}{maly_svg(fn, True, 32)}{maly_svg(fn, True, 16)}</div></div>'
+    f'<div class="zn" style="background:{DZ["tlo"]}">{maly_svg(fn, False)}{maly_svg(fn, False, 32)}{maly_svg(fn, False, 16)}'
+    f'<span class="tab">{maly_svg(fn, False, 16)}LUKRUM: gra</span></div>'
+    f'<div class="zn" style="background:{NC["tlo"]}">{maly_svg(fn, True)}{maly_svg(fn, True, 32)}{maly_svg(fn, True, 16)}'
+    f'<span class="tab ciem">{maly_svg(fn, True, 16)}LUKRUM: gra</span></div></div>'
     f'<div class="o"><h3>{i+1}. {n}</h3><p>{o}</p></div></article>' for i, (n, o, fn) in enumerate(MALE))
 
 html = f'''<title>Logo LUKRUM: {NAZWA}</title>
@@ -175,7 +182,8 @@ svg.poz{{width:100%;max-width:440px;height:auto}}
 svg.pion{{width:100%;max-width:200px;max-height:300px;height:auto}}
 .siatka{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:14px}}
 .zn{{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 10px}}
-.zn svg{{width:72px;height:72px}}
+.zn{{flex-wrap:wrap}}.zn svg{{width:72px;height:72px}}
+.tab{{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:8px 8px 0 0;background:#fbf8ef;color:#1d2721;border:1px solid #d9d8cf}}.tab.ciem{{background:#232825;color:#ecebe5;border-color:#3a403b}}
 .o{{padding:12px 18px 16px}}.o p{{margin:4px 0 0;color:var(--ink2)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -189,7 +197,7 @@ svg.pion{{width:100%;max-width:200px;max-height:300px;height:auto}}
  <div class="z"><div class="dn"><div class="pole" style="background:{DZ["tlo"]}">{poziome(DZ, False)}</div>
  <div class="pole" style="background:{NC["tlo"]}">{poziome(NC, True)}</div></div></div></section>
 <section class="band"><h2>Logo pionowe (do gry)</h2><div class="siatka">{pion_html}</div></section>
-<section class="band"><h2>Małe znaki</h2><p class="lead">Ikonka aplikacji, karta przeglądarki, awatar. Każdy w 72, 32 i 16 pikselach.</p><div class="siatka">{male_html}</div></section>
+<section class="band"><h2>Małe znaki: pisane L w czerwonym polu</h2><p class="lead">Na bazie najlepszego znaku z wersji B. Pierwsze cztery bez dodatkowych kolorów, kolejne cztery ze złotem albo niebieskim. Każdy w 72, 32 i 16 pikselach i w karcie przeglądarki; po prawej wersja nocna (neon).</p><div class="siatka">{male_html}</div></section>
 '''
 open(WYJ, "w", encoding="utf-8").write(html)
 print("ok", WYJ)
