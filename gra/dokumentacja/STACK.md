@@ -148,3 +148,13 @@ cd gra
 - Końce linii LF (`.gitattributes`), z wyjątkiem `*.bat` w CRLF.
 - Historia liniowa na `main`: jeden commit na skończoną część etapu, a postęp w `dokumentacja/Stan.md`. Zasady pracy agentów
   opisuje `AGENTS.md`.
+
+## Paczka panelu (Z39)
+- Panel ładuje ok. 75 modułów ES. Dla szybszego wczytania przez link (`hostuj`) jest **paczka**: wszystkie moduły
+  w jednym pliku `panel_gracza/static/paczka/app.min.js` (esbuild, ESM, minifikacja), **commitowana do repozytorium**
+  (serwer szkoły nie ma node). Budowa: `python -X utf8 narzedzia/paczka.py` z folderu `gra/` (potrzebny node i `npx`;
+  esbuild jest pobierany przez `npx`, nie wchodzi do `requirements.txt`). Po każdej zmianie modułu JS przebuduj paczkę.
+- Pierwsza linia paczki to znacznik źródeł (skrót `static/**/*.js` bez `paczka/` i `vendor/`). Szablon `gra.html`
+  używa paczki tylko gdy plik istnieje i znacznik zgadza się ze źródłami (`panel_gracza/paczka.py`), inaczej ładuje
+  `app.js` z `modulepreload`, jak dawniej. `?paczka=0` w adresie i `DEBUG` wyłączają paczkę. Test
+  `testy/aplikacja/test_paczka.py` pada przy nieaktualnej paczce.

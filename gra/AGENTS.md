@@ -37,6 +37,7 @@ PY -X utf8 -m balans.symuluj 12 sredni 7                      # gra botów, 12 r
 PY -X utf8 manage.py graj --port <PORT> --bez-przegladarki    # serwer (w tle); gra testowa: manage.py gra_pokazowa
 cp plik.js "$TEMP/t.mjs" && node --check "$TEMP/t.mjs"        # składnia modułu JS
 PY -X utf8 narzedzia/zrzuty.py --port <PORT> --kroki k.json   # zrzuty ekranu bez przeglądarki (opis w pliku)
+PY -X utf8 narzedzia/paczka.py                                # po zmianie modułu JS: przebuduj static/paczka/app.min.js (npx esbuild)
 ```
 Po pracy zatrzymaj uruchomiony serwer.
 

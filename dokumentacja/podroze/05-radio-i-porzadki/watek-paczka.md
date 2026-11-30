@@ -34,4 +34,59 @@
 - **Dokumenty:** `gra/AGENTS.md`, `gra/dokumentacja/STACK.md`, README tylko jeśli zmienia się uruchamianie.
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
+**Stan: zrobione.** Paczka `static/paczka/app.min.js` (954 KB, esbuild 0.25.5) zbudowana i scommitowana.
+Archi wypełnił cache npx, więc budowa poszła offline.
+
+### Pomiary: czas od nawigacji do narysowanej mapy (s, zimna pamięć, nowy profil Chrome, 3 próby)
+| Warunki | bez paczki (97 żądań) | z paczką (23 żądania) |
+|---|---|---|
+| lokalnie, bez ograniczeń | 1,14 / 1,30 / 1,26 oraz 1,22 / 1,29 / 1,39 (śr. 1,27) | 0,90 / 0,84 / 0,94 oraz 0,82 / 0,83 / 0,85 (śr. 0,86) |
+| lokalnie, „Fast 3G” (150 ms, 1,6 Mb/s) | 14,85 / 14,69 / 14,71 (śr. 14,75) | 13,46 / 13,27 / 13,02 (śr. 13,25) |
+Zysk: ok. 32% lokalnie i ok. 10% przy 3G. Przy 3G dominuje łączny rozmiar (ok. 2,4 MB, głównie grafiki, fonty i
+style), a nie liczba żądań, więc paczka tylko część poprawia. Dalsze skrócenie wymagałoby odchudzenia grafik albo
+kompresji odpowiedzi (propozycja, poza zakresem).
+**Link `hostuj` nie był mierzony:** tunel Cloudflare wymaga sieci, której sesja w tle nie ma. Zgodnie z briefem
+zmierzyłem lokalnie z ograniczeniem sieci („Fast 3G”). Serwer z `LUKRUM_DEBUG=0` (jak `hostuj`), bo przy `DEBUG`
+paczka jest wyłączona. Skrypt pomiarowy: `_robocze/paczka/pomiar.py` (poza gitem, w worktree). Pierwszy pomiar po
+starcie serwera (8,5 s) to rozgrzewka serwera, pominięty.
+
+### Poprawka w module JS
+`zakladki/finanse.js:318`: `const html` było potem przypisywane (`html += …`), a esbuild odmówił budowy
+(„Cannot assign to html because it is a constant”). Zmiana na `let html`. To był też błąd w przeglądarce (wyjątek
+przy `oplata > 0` w zakładce banków). Poza tym modułów nie ruszałem.
+
+### Gra z paczką i bez
+Zrzuty (bar jasny) w `C:/Users/PC/Pulpit/lukrum/_robocze/05-paczka/`: `mapa_z_paczka.png` (skrypt `app.min.js` na
+stronie), `mapa_bez_paczki.png` (`?paczka=0`, moduły). Wnętrze (pierzeja bankowa, ładowana leniwie przez `import()`)
+otwiera się też z paczką (esbuild wciąga leniwe moduły do jednego pliku). `import.meta.url` w mapie i grafikach działa.
+Gra jest zakończona, więc mapa wygląda „nocnie”: to stan gry, nie błąd.
+
+### Testy
+```
+pytest (pełny)  → 1 failed, 1083 passed w 430 s; failed = test_wczytywanie::test_strona_gry_ma_preload
+                  (pod pytest DEBUG=False, więc strona używała paczki; test teraz prosi o ?paczka=0)
+pytest test_wczytywanie.py test_paczka.py → 7 passed
+ruff check . → All checks passed!
+node --check finanse.js, paczka/app.min.js → ok
+```
+Po poprawce testu uruchomiłem tylko te dwa pliki (nie powtarzałem pełnego przebiegu). `test_mistrz_gry_widzi_klub` nie padł.
+Serwer 8789 zatrzymany. **Uwaga na przyszłość:** każda zmiana modułu JS wymaga `python -X utf8 narzedzia/paczka.py`
+i dołączenia paczki do commita (inaczej `test_paczka_w_repo_jest_aktualna` pada, a gra wraca do modułów).
+
+### Zrobione
+- `panel_gracza/paczka.py`: znacznik źródeł (skrót `static/**/*.js` bez `paczka/`, `vendor/`), odczyt znacznika z pierwszej
+  linii paczki, `adres_paczki` (paczka tylko gdy plik istnieje, znacznik zgodny, nie `DEBUG`, nie `?paczka=0`).
+- `panel_gracza/widoki.py` + `gra.html`: z aktualną paczką jeden `<script type=module>` bez `modulepreload`,
+  inaczej `app.js` i preload jak dotąd.
+- `narzedzia/paczka.py`: budowa przez `npx esbuild@0.25.5` (ESM, minifikacja, `--target=es2022`), `--sprawdz`.
+  `import.meta.url` (tylko `mapa/lublin.js` i `swiat/swiat.js`) zamieniany w kopii roboczej na adres liczony od korzenia
+  `static/`, żeby paczka w `paczka/` ładowała pliki z właściwych miejsc; modułów JS w repo nie zmieniałem.
+  Dynamiczne `import()` scen wnętrz esbuild wciąga do paczki (jeden plik, zgodnie z briefem).
+- `AGENTS.md` (Polecenia), `dokumentacja/STACK.md` (sekcja „Paczka panelu”), `.gitignore` (`paczka/*.map`).
+- `testy/aplikacja/test_paczka.py`: 4 testy przechodzą (znacznik, aktualność, wybór w szablonie), a
+  `test_paczka_w_repo_jest_aktualna` **celowo pada**, dopóki paczka nie jest zbudowana.
+```
+pytest testy/aplikacja/test_paczka.py → 1 failed, 4 passed   (failed = brak paczki)
+ruff check . → All checks passed (po --fix importów)
+```
+Nie uruchamiałem pełnych testów (pada jeden, opisany wyżej).

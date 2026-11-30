@@ -6,3 +6,4 @@ notatki/
 .claude/worktrees/
 .claude/settings.local.json
 *.log
+paczka/*.map
