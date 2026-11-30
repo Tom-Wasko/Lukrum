@@ -43,7 +43,10 @@ const okno = { lukrum: { dzwiek: { przycisz: (t) => przyciszenia.push(t) } }, ad
 globalThis.window = new Proxy(okno, { get: (t, k) => (k in t ? t[k] : luzny()) });
 globalThis.localStorage = { getItem: (k) => zapis[k] ?? null, setItem: (k, v) => { zapis[k] = v; } };
 const DANE = { nadawca: { nazwa: "Fala Koziołka", opis: "Radio testowe" }, prowadzacy: { co_ile: 2, powitania: ["x"], wtracenia: ["x"], zapowiedzi: ["x"] },
-  stacje: ["a", "b", "c"].map((id, i) => ({ id, rodzaj: "szum", nazwa: `Stacja ${id}`, fala: `6${i},0`, opis: `opis ${id}` })) };
+  strojenie: { margines: 1, czysto: 0.3, przenikanie: 1 },
+  stacje: ["a", "b", "c"].map((id, i) => ({ id, rodzaj: "muzyka", nazwa: `Stacja ${id}`, fala: `6${i * 2},0`, opis: `opis ${id}`,
+    nagrania: [{ tytul: "t", wykonawca: "w", rok: 1920, url: `/x/${id}.mp3` }] })) };
+globalThis.Audio = class { constructor() { this.volume = 1; this.l = {}; } addEventListener() {} play() { return Promise.resolve(); } pause() {} };
 globalThis.fetch = async () => ({ ok: true, json: async () => DANE });
 
 const st = path.resolve(process.argv[2]);
@@ -57,15 +60,55 @@ await sprawdz("otwarcie", async () => {
   await R.AKCJE_RADIA["pp-radio"]();
   return { przed, po: R.radioOtwarte(), stacje: panel().dzieci.length, ikona_aria: elementy.get("pp-radio").attrs["aria-expanded"], wl: elementy.get("pp-radio-wl")?.textContent };
 });
+const zdarzenie = (id, typ, e = {}) => { for (const f of elementy.get(id).sluchacze[typ] || []) f({ preventDefault() {}, stopPropagation() {}, button: 0, pointerId: 1, ...e }); };
+const fala = () => JSON.parse(zapis["lukrum-radio"]).fala;
 await sprawdz("zmiana_stacji_na_odbiorniku", async () => {
-  await R.AKCJE_RADIA["radio-stacja"]({ dataset: { s: "b" } });
-  const klik = aktywna();
-  await R.AKCJE_RADIA["radio-strojenie"]({ dataset: { d: "1" } });
-  const gałka_dalej = aktywna();
+  await R.AKCJE_RADIA["radio-stacja"]({ dataset: { s: "b" } });   // klik w nazwę stacji: prosto na nią
+  const klik = aktywna(), fala_b = fala();
+  await R.AKCJE_RADIA["radio-strojenie"]({ dataset: { d: "1" } });   // strzałka na skali: następna stacja
+  const dalej = aktywna();
   await R.AKCJE_RADIA["radio-strojenie"]({ dataset: { d: "1" } });
   const zawiniecie = aktywna();
   await R.AKCJE_RADIA["radio-strojenie"]({ dataset: { d: "-1" } });
-  return { klik, gałka_dalej, zawiniecie, wstecz: aktywna(), zapisana: JSON.parse(zapis["lukrum-radio"]).stacja, wskazowka: panel().zmienne["--i"], kat: elementy.get("pp-radio-stroj").zmienne["--kat"] };
+  return { klik, fala_b, dalej, zawiniecie, wstecz: aktywna(), zapisana: fala(), wskazowka: panel().zmienne["--f"] };
+});
+await sprawdz("pokretlo_strojenia", async () => {
+  const s = elementy.get("pp-radio-stroj");
+  zdarzenie("pp-radio-stroj", "keydown", { key: "ArrowRight" });
+  const po_strzalce = fala();
+  zdarzenie("pp-radio-stroj", "wheel", { deltaY: 100 });
+  const po_kolku = fala();
+  zdarzenie("pp-radio-stroj", "keydown", { key: "End" });
+  const koniec = fala();
+  zdarzenie("pp-radio-stroj", "keydown", { key: "Home" });
+  const poczatek = fala();
+  s.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 });
+  zdarzenie("pp-radio-stroj", "pointerdown", { clientX: 100, clientY: 50 });   // 0° (godzina 3)
+  zdarzenie("pp-radio-stroj", "pointermove", { clientX: 50, clientY: 100 });   // 90°: ćwierć obrotu w prawo
+  zdarzenie("pp-radio-stroj", "pointerup", {});
+  const po_przeciagnieciu = fala();
+  return { po_strzalce, po_kolku, koniec, poczatek, po_przeciagnieciu, kat: s.zmienne["--kat"], now: s.attrs["aria-valuenow"], min: s.attrs["aria-valuemin"], max: s.attrs["aria-valuemax"], tekst: s.attrs["aria-valuetext"], rola_ok: elementy.get("pp-radio-stroj")._html !== undefined };
+});
+await sprawdz("pokretlo_glosnosci", async () => {
+  const g = elementy.get("pp-radio-galka"), zap = () => JSON.parse(zapis["lukrum-radio"]).glosnosc;
+  zdarzenie("pp-radio-galka", "keydown", { key: "End" });
+  const max = zap();
+  zdarzenie("pp-radio-galka", "keydown", { key: "ArrowLeft" });
+  const strzalka = zap();
+  zdarzenie("pp-radio-galka", "wheel", { deltaY: 100 });
+  const kolko = zap();
+  zdarzenie("pp-radio-galka", "keydown", { key: "Home" });
+  return { max, strzalka, kolko, min: zap(), kat: g.zmienne["--kat"], now: g.attrs["aria-valuenow"], tekst: g.attrs["aria-valuetext"] };
+});
+await sprawdz("szum_miedzy_stacjami", async () => {
+  // fale stacji: 60, 62, 64; od 62 po 3 krokach (62,3) jeszcze czysto, po 5 (62,5) przenika, po 10 (63,0) sam szum
+  await R.AKCJE_RADIA["radio-stacja"]({ dataset: { s: "b" } });
+  const tekst = () => elementy.get("pp-radio-stroj").attrs["aria-valuetext"], wynik = { stacja: tekst() };
+  for (const [n, nazwa] of [[3, "po_3"], [2, "po_5"], [5, "po_10"]]) {
+    for (let i = 0; i < n; i++) zdarzenie("pp-radio-stroj", "keydown", { key: "ArrowRight" });
+    wynik[nazwa] = tekst();
+  }
+  return wynik;
 });
 await sprawdz("przyciszanie_gwaru", async () => {
   const po_starcie = [...przyciszenia];   // zmiana stacji uruchomiła radio

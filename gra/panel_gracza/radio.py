@@ -18,7 +18,7 @@ from django.conf import settings
 PLIK = Path(settings.BASE_DIR) / "dane" / "radio.yaml"
 KATALOG_PLIKOW = Path(settings.BASE_DIR) / "panel_gracza" / "static" / "radio"
 LICENCJE = ("domena publiczna", "CC0", "CC BY ", "CC BY-SA", "Licencja Wolnej Sztuki 1.3")
-RODZAJE = ("muzyka", "sluchowisko", "szum")
+RODZAJE = ("muzyka", "sluchowisko")
 
 
 def licencja_dozwolona(licencja: str) -> bool:
@@ -43,7 +43,8 @@ def dla_odbiornika() -> dict:
                "nagrania": [{"tytul": n["tytul"], "wykonawca": n["wykonawca"], "rok": n.get("rok"),
                              "url": f"/static/radio/{n['plik']}"} for n in s.get("nagrania", [])]}
               for s in d["stacje"]]
-    return {"nadawca": d["nadawca"], "stacje": stacje, "prowadzacy": d["prowadzacy"]}
+    return {"nadawca": d["nadawca"], "stacje": stacje, "prowadzacy": d["prowadzacy"],
+            "strojenie": d["strojenie"]}
 
 
 def _czas(sekundy: int) -> str:
