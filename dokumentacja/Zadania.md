@@ -8,10 +8,10 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 ## W toku
 
 ## Następnie
-- Z59 · reszta podróży 05: mapa w OSM ✓ (wszystkie punkty ≤ 80 m, raport `podroze/05-radio-i-porzadki/osm-z59.md`); w toku: lokal wypadku ważony ruchem, gra testowa z filią i zrzuty (wątek 05/filie2)
 Podróż 05-radio-i-porzadki (start 30.11):
 
 ## Zrobione w tej podróży
+- Z59 · mapa zgodna z OSM (raport `osm-z59.md`), lokal wypadku ważony ruchem, `gra_pokazowa --filia`, zrzuty z filią
 - Z39 · paczka panelu `static/paczka/app.min.js` (esbuild): wczytanie lokalnie 1,27 → 0,86 s, Fast 3G 14,8 → 13,3 s; gra działa też bez paczki ✓
 - Z55 · ceny na rysunkach wnętrz z danych gry (`swiat/cennik.js`, 24 sceny), test pilnuje braku kwot na sztywno ✓
 - Z54 · `parki.yaml` neutralne płciowo w zwrotach do gracza (6 poprawek) ✓
