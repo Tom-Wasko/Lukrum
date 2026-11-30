@@ -14,6 +14,7 @@
 - 2026-11-30 · Rywalizacja potwierdzona po sprawdzeniu warunków (Wilki: progi punktów, film do 3 min).
 - 2026-11-30 · Nowe logo LUKRUM (Z10): znak L▲ (zysk) + napis jak szyld, klimat neonów; bez kebaba; kolory z palety gry (dopasowanie do branży).
 - 2026-11-30 · Logo (Z10), runda 2–3: kierunek „szyld nad planszą”: pisany neon (zawijasy) w ramce szyldu, pod nim pola-rundy z pionkiem do mety; tablica nastrojów: wybrane neon pisany i pola planszy.
+- 2026-11-30 · Logo (Z10): wybrana wersja A „Plansza” (litery na polach, START → złota meta z pionkiem); do zrobienia: lepszy mały znak, cały pionek, pionowe logo do gry.
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
