@@ -24,6 +24,9 @@ RYWALE = ("zrownowazony", "tani", "premium", "agresywny")
 # pomiar (4 ziarna, rywale średni): zrównoważony trudny – średnio 1,75 miejsca, premium 2,0,
 # „jak człowiek – dobry” 2,5
 STRATEGIA, POZIOM, POZIOM_RYWALI = "zrownowazony", "trudny", "sredni"
+# ziarno gry z filią (`--filia`), w którym wypadek trafia w filię w rundzie 14 (drużyna ma lokale
+# politechnika_1 i dworzec_2); sprawdzone przy `--filia 2`
+ZIARNO_FILII = 8
 REFLEKSJA = "Gra pokazowa – decyzje podjął bot."
 
 
@@ -47,18 +50,33 @@ def zaloz(rund: int, ziarno: int | None, strategia: str = STRATEGIA, poziom: str
                            poziomy={n: rywale for n, _ in boty})
 
 
-def runda_bota(g: GraSilnika, strategia: str = STRATEGIA, poziom: str = POZIOM) -> int:
-    """Decyzje drużyny „Pokazowa” od bota, wysłanie i przeliczenie rundy; zwraca numer rundy."""
+def lokal_filii(g: GraSilnika, r: int) -> str | None:
+    """Najtańszy wolny lokal do wynajęcia w rundzie r (filia drużyny „Pokazowa”)."""
+    zajete = {lok.id for f in g.stan(r - 1).firmy.values() for lok in f.lokale}
+    wolne = [x for x in g.dane.lokale.values()
+             if x["id"] not in zajete and x.get("czynsz") is not None and x.get("od_rundy", 1) <= r]
+    return min(wolne, key=lambda x: (x["czynsz"], x["id"]))["id"] if wolne else None
+
+
+def runda_bota(g: GraSilnika, strategia: str = STRATEGIA, poziom: str = POZIOM,
+               filia: int | None = None) -> int:
+    """Decyzje drużyny „Pokazowa” od bota, wysłanie i przeliczenie rundy; zwraca numer rundy.
+
+    `filia` – od tej rundy drużyna (gdy ma jeden lokal) wynajmuje drugi (`--filia`)."""
     r = g.runda
     konf = konfiguracja_bota(g.konfiguracja, NAZWA, poziom)
-    g.ustaw_decyzje(NAZWA, decyzje_bota(g.dane, g.stan(r - 1), NAZWA, strategia, r, konf))
+    decyzje = decyzje_bota(g.dane, g.stan(r - 1), NAZWA, strategia, r, konf)
+    if (filia and r >= filia and "lokal" not in decyzje
+            and len(g.stan(r - 1).firmy[NAZWA].lokale) == 1 and (id_ := lokal_filii(g, r))):
+        decyzje = {**decyzje, "lokal": {"id": id_, "forma": "najem"}}
+    g.ustaw_decyzje(NAZWA, decyzje)
     g.wyslij(NAZWA, refleksja=REFLEKSJA)
     g.przelicz()
     return r
 
 
 def rozegraj(id_: str, strategia: str, poziom: str, wypisz=lambda t: None,
-             do_rundy: int | None = None) -> None:
+             do_rundy: int | None = None, filia: int | None = None) -> None:
     """Rundy po kolei, każda w osobnej zmianie gry – jak przy zamykaniu rundy.
 
     `do_rundy` – gra zatrzymuje się na początku tej rundy (do dalszej gry ręcznie)."""
@@ -66,7 +84,7 @@ def rozegraj(id_: str, strategia: str, poziom: str, wypisz=lambda t: None,
         with serwisy.zmiana(id_) as g:
             if g.zakonczona or (do_rundy and g.runda >= do_rundy):
                 return
-            r = runda_bota(g, strategia, poziom)
+            r = runda_bota(g, strategia, poziom, filia)
         wypisz(f"runda {r} rozegrana")
 
 
@@ -83,12 +101,16 @@ class Command(BaseCommand):
         dodaj("--rywale", default=POZIOM_RYWALI, help="poziom pozostałych botów")
         dodaj("--do-rundy", type=int, default=None,
               help="zatrzymaj grę na początku tej rundy (dalej gra człowiek); 1 – bez rozgrywania")
+        dodaj("--filia", type=int, nargs="?", const=2, default=None, metavar="RUNDA",
+              help="od tej rundy (domyślnie 2) drużyna Pokazowa wynajmuje drugi lokal – wypadki "
+                   "mogą trafić w filię (zwykła gra pokazowa jej nie ma); bez --ziarno: ziarno "
+                   f"{ZIARNO_FILII} (wypadek w filii w rundzie 14: --do-rundy 14)")
         dodaj("--nazwa", default=NAZWA, help="nazwa gry (inna niż Pokazowa nie kasuje poprzedniej)")
         dodaj("--konto", action="append", metavar="LOGIN",
               help="konto w drużynie Pokazowa (można kilka; domyślnie wszyscy mistrzowie gry)")
 
     def handle(self, *args, rund, ziarno, strategia, poziom, rywale, konto, do_rundy, nazwa,
-               **opcje):
+               filia, **opcje):
         Uzytkownik = get_user_model()
         if konto:
             konta = list(Uzytkownik.objects.filter(username__in=konto))
@@ -98,6 +120,8 @@ class Command(BaseCommand):
         else:
             mg = Q(groups__name=MISTRZ_GRY) | Q(is_superuser=True)
             konta = list(Uzytkownik.objects.filter(mg).distinct())
+        if filia and ziarno is None:
+            ziarno = ZIARNO_FILII
         g = zaloz(rund, ziarno, strategia, poziom, rywale, nazwa)
         for stara in Gra.objects.filter(nazwa=nazwa).values_list("pk", flat=True):
             serwisy.usun(stara)
@@ -107,5 +131,5 @@ class Command(BaseCommand):
         loginy = ", ".join(u.username for u in konta) or "brak"
         self.stdout.write(f"gra {id_}: {rund} rund, ziarno {g.konfiguracja['ziarno']}, "
                           f"drużyna {NAZWA} ({strategia}, {poziom}) – konta: {loginy}")
-        rozegraj(id_, strategia, poziom, self.stdout.write, do_rundy)
+        rozegraj(id_, strategia, poziom, self.stdout.write, do_rundy, filia)
         self.stdout.write(self.style.SUCCESS(f"Gra pokazowa gotowa: {id_}"))

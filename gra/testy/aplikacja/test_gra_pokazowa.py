@@ -28,6 +28,15 @@ def test_gra_pokazowa_od_nowa_rozegrana_do_konca(mistrz, django_user_model):
     assert gry[0].pk in gry_ucznia(mistrz) and not gry_ucznia(uczen)
 
 
+def test_gra_pokazowa_z_filia_ma_dwa_lokale_a_zwykla_jeden():
+    call_command("gra_pokazowa", "--rund", "8", "--ziarno", "8", "--filia")
+    g = serwisy.wczytaj(Gra.objects.get(nazwa="Pokazowa").pk)
+    assert len(g.stan(g.runda).firmy["Pokazowa"].lokale) == 2
+    call_command("gra_pokazowa", "--rund", "8", "--ziarno", "8")
+    g = serwisy.wczytaj(Gra.objects.get(nazwa="Pokazowa").pk)
+    assert len(g.stan(g.runda).firmy["Pokazowa"].lokale) == 1
+
+
 def test_gra_pokazowa_wybrane_konto(django_user_model):
     django_user_model.objects.create_user("autor", password="x")
     call_command("gra_pokazowa", "--rund", "2", "--ziarno", "3", "--konto", "autor")
