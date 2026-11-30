@@ -7,9 +7,9 @@ Następny numer: Z11
 ## W toku
 
 ## Następnie
-- Z1 · formularze ZwzT: szef wysyła poprawione Inicjację i Planowanie (lista `wiedza/zwzt-do-wklejenia.md`, WBS 3, koszt druku 130), potem reakcja na ocenę mentorki; termin 16.12
 
 ## Zaplanowane
+- Z1 · formularze ZwzT wysłane ponownie 01.12; czeka na ocenę mentorki (poprawki do 16.12, przejście do Realizacji)
 - Z2 · strategia marketingu LUKRUM (szef 30.11; dawne lukrum Z56): Facebook projektu (konto firmowe), strona projektu, plakaty, lokalne media, wzmianki; zasięgi z formularza: FB 300, strona 500, plakaty 130, pokaz 70, 1 wzmianka
 - Z3 · strona internetowa o projekcie LUKRUM z Google Analytics (kanał „strona” w ZwzT); gra uczniów bez śledzenia (decyzja 30.11); domena ok. 50 zł
 - Z4 · organizacja lekcji z kapitanem (NLO Altum): klasy i terminy z dyrekcją (do 22.12), lekcja pilotażowa (do 29.01), cykl lekcji (II–III 2027); pilot w szkole (dawniej część lukrum Z27)
