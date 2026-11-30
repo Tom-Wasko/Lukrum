@@ -75,6 +75,7 @@ export function biuro(R, id) {
     kadry: `${k.w_cenie ? `do ${k.w_cenie} osób w cenie, potem ` : ""}${zlGr(k.etat)} za etat`,
     ryzyko: `${pomylki}; ${b.oc ? "ubezpieczenie OC" : "bez OC, mandat płaci firma"}`,
     pomylki, pakiet: (p) => ({ cena: zl(pak(p)?.cena), dokumenty: pak(p)?.dokumenty, doplata: zlGr(pak(p)?.doplata) }),
+    wiersz: b.bez_limitu ? "bez limitu dokumentów, żadnych dopłat" : `${b.zamkniete_w_swieta ? "w tygodniu ze świętem zamknięte, " : ""}${b.zmiana_pakietu_po ? `zmiana pakietu trwa ${tygodnie(b.zmiana_pakietu_po)}, ` : ""}dopłata ${zlGr(Math.min(...doplaty))} za dokument ponad limit`,
     pod: `pakiet S ${zl(pak("S")?.cena)}${b.oc ? " · OC" : ""}`,
     mandat: zl(katalogi(R).mapa?.biura?.kara_bledu_biura),
     dokumenty: pak(pakietDomyslny(R))?.dokumenty,
@@ -84,7 +85,7 @@ const pakietDomyslny = (R) => katalogi(R).mapa?.biura?.pakiet_domyslny || "M";
 /** Id biura firmy (stan gry) albo null. */
 export const biuroFirmy = (R) => widok(R).stan?.biuro || null;
 /** Czy `id` to biuro firmy. */
-export const mojeBiuro = (R, id) => !!id && biuroFirmy(R) === id;
+export const mojeBiuro = (R, id) => { const m = biuroFirmy(R); return !!id && !!m && (m === id || m === biuro(R, id)?.nazwa); };
 
 // ---- pożyczka u Harpagona (dane/mapa/harpagon.yaml) ----
 
