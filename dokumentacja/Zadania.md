@@ -1,5 +1,5 @@
 # Zadania
-Następny numer: Z56
+Następny numer: Z57
 
 Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej ważne. Zrobione dawniej:
 `historia/postep.md`. Pytania do zadań: `Stan.md`, „Czeka na szefa”. Uwagi z gier testowych 20 i 22.11 (szef,
@@ -20,6 +20,7 @@ Podróż 04-wyglad-i-dzwiek (start 24.11):
 - Z20 · zgłoszenie do „Zwolnieni z Teorii” z datą lekcji (31.03.2027, niepotwierdzone); `METODA.md` (jawność AI) po pobraniu regulaminu (`wiedza/analizy/regulamin-zwzt-a-ai.md`) · **26.11: Inicjacja i Planowanie wysłane, w weryfikacji; poprawki od mentora do 16.12**
 
 ### Mniej ważne
+- Z56 · strategia marketingu LUKRUM (szef 30.11): kanały (Facebook projektu, osobna strona projektu z Google Analytics, bez śledzenia w samej grze), plakaty, media; pod ZwzT
 - Z7 · mapa (reszta): współrzędne OSM dla 10 punktów orientacyjnych i Auchan/błoni/Lidla porównać z `xy`/`geo` (próg 80 m; wymaga sieci, Nominatim był zablokowany); „zakrystia akustyczna” w katedrze i który most Lutosławskiego (opis „most”) do potwierdzenia; wybór ikony lokalu (6 wariantów, dziś 3) i usunięcie `/static/mapa/podglad_lokali.html` (decyzja szefa). Zrobione 25.11: geo lokali w `lokale.yaml`, odsyłacze usunięte, opisy sprawdzone (poprawione Trybunał 1579 i Czwartek), raport w `podroze/04-wyglad-i-dzwiek/watek-punkty-zrodla.md`
 - Z14 · wydarzenia dla filii, popyt z mapy (nastrój zespołu na twarzach zrobiony 25.11, wątek 04/nastroj: miny obsługi w kebabie z nastroju)
 - Z53 · po przeglądzie Z22 (`podroze/04-wyglad-i-dzwiek/przeglad-z22.md`): położenia 3 billboardów w `reklama.yaml` do sprawdzenia w OSM + `zrodlo` (Rondo 100-lecia KUL ok. 3,7 km od centrum); billboardy niezależne od strefy kampanii (decyzja szefa); test nowej ścieżki debetu (Z52) + pomiar balansu; drobne: CSS `.lm-billboard`, mina „zmęczone osoby”, notatka `funkcje/` dla historii parkowych i billboardów

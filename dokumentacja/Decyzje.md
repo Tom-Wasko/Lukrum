@@ -313,3 +313,8 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - Podróż 04 zamknięta. Na razie bez nowej podróży (szef wypełnia zgłoszenie do ZzT).
 - Zdalne gałęzie `podroz-03` i `podroz-04` usunięte z GitHuba.
 - Gałąź `wnetrza-cenniki`: pomysł jako Z55, gałąź zostaje do jego zrobienia (Archi).
+
+## Decyzje szefa 30.11 (ZwzT, poprawki po mentorce)
+- Liczba beneficjentów w ZwzT: 60 (mniej, bezpieczniej); cel SMART z tą liczbą.
+- Partner projektu na razie tylko NLO Altum (bez opiekuna, drukarni i mediów w tabeli).
+- Zasięg „strona”: osobna strona o projekcie z Google Analytics; gra uczniów bez śledzenia. Strategia marketingu do obmyślenia (Z56).
