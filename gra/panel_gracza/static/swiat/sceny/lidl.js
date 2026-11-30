@@ -3,6 +3,7 @@
 // KOLEJNOSC: 55
 // Dyskont jak Biedronka (★ i ★★, odbiór 1,5 godz., limit 4 opakowań, gazetka 3 pozycje), ale ma falafel i pitę mrożoną:
 // „tydzień kuchni śródziemnomorskiej co tydzień”. Dane: dane/dostawcy.yaml → Lidl.
+import { cenaDostawcy, cenaNapis } from "../cennik.js";
 export default function (R) {
   const ID = "lidl", YP = 400, MARKA = "var(--akcent-2)";
   return {
@@ -18,7 +19,7 @@ export default function (R) {
       // wyspa tygodnia: podest, baner z chorągiewkami, falafel i pita, oliwki
       s += `<path class="k1 bez" d="M620 150q170 30 340 0"/>` + Array.from({ length: 9 }, (_, i) => `<path class="k1" d="M${636 + i * 37} ${154 + Math.sin(i / 2.6) * 10}l9 16 9-16z" fill="${[R.KOL[0], "var(--g-biel)", R.KOL[3]][i % 3]}"/>`).join("")
         + R.plakat(660, 186, 260, 70, ["TYDZIEŃ", "ŚRÓDZIEMNOMORSKI"], "var(--akcent)", 19) + `<rect class="k3" x="640" y="330" width="300" height="100" fill="var(--g-drewno2)"/><rect class="k" x="630" y="318" width="320" height="16" fill="var(--g-drewno)"/>`
-        + [0, 1, 2, 3, 4].map((i) => `<path class="k1" d="M${650 + i * 58} 318h44l-6-22h-32z" fill="${[R.KOL[3], "var(--g-skora2)", "var(--uwaga)", R.KOL[3], "var(--g-biel)"][i]}"/>`).join("") + R.cenowka(668, 348, "FALAFEL 64,89", 110) + R.cenowka(800, 366, "PITA MROŻ. 33,59", 126);
+        + [0, 1, 2, 3, 4].map((i) => `<path class="k1" d="M${650 + i * 58} 318h44l-6-22h-32z" fill="${[R.KOL[3], "var(--g-skora2)", "var(--uwaga)", R.KOL[3], "var(--g-biel)"][i]}"/>`).join("") + R.cenowka(668, 348, "FALAFEL " + cenaNapis(cenaDostawcy(R, "Lidl", "Falafel mrożony")), 110) + R.cenowka(800, 366, "PITA MROŻ. " + cenaNapis(cenaDostawcy(R, "Lidl", "Pita mrożona")), 126);
       // pierwszy plan: zamrażarki skrzyniowe, stojak z gazetką, kasa
       s += R.zamrazarka(420, 600, 190, "MROŻONKI") + R.zamrazarka(620, 600, 190, "FRYTKI");
       s += `<path class="k" d="M110 604v-140M84 604h52" stroke-width="5"/><rect class="k" x="64" y="456" width="92" height="104" fill="var(--g-biel)"/><rect x="64" y="456" width="92" height="28" fill="${MARKA}" class="k"/>` + R.t(110, 476, "GAZETKA", 13.5, { fill: "var(--papier)" }) + [0, 1, 2].map((i) => `<rect class="k1" x="${72 + i * 28}" y="494" width="22" height="26" fill="${R.KOL[i + 1]}"/>`).join("");
