@@ -1,0 +1,154 @@
+<title>Logo LUKRUM: wersja C</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: wersja C: A z pisanym L, mały znak B2 w nowych kolorach
+   IDEA jedna rodzina znaków: poziomy, pionowy, mały; wszystko z pól planszy i pionka
+   PICTURE poziome logo (poprawione), 3 pionowe układy, 6 małych znaków w 64/32/16 px i jako ikonka aplikacji
+   COLOUR paleta gry (bar / pewex / amarant / kawiarnia), dzień i noc
+   TYPE Alfa Slab One w polach, Oswald podpisy, PT Sans tekst
+   LAYOUT sekcje jedna pod drugą, siatki zawijają się na telefonie */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--p-papier:#e9ede3;--p-biel:#f6f4ea;--p-tusz:#1d2721;--p-akcent:#c2302a;--p-noc:#121815;--p-neon:#ff5a4e;--p-neon2:#62c3e6;--zloto:#e0a526;--zloto-n:#ffd166}
+:root[data-pal=pewex]{--p-papier:#efe7d6;--p-biel:#faf5ea;--p-tusz:#2a2118;--p-akcent:#a84a0e;--p-noc:#1b1510;--p-neon:#ff8a3d;--p-neon2:#4fd1a8}
+:root[data-pal=zwzt]{--p-papier:#f6eef2;--p-biel:#fdf8fa;--p-tusz:#24161e;--p-akcent:#d6007d;--p-noc:#170f14;--p-neon:#ff3fa4;--p-neon2:#62c3e6}
+:root[data-pal=kawa]{--p-papier:#f3ece2;--p-biel:#fbf7f0;--p-tusz:#2b1d14;--p-akcent:#8a4b1c;--p-noc:#1a120c;--p-neon:#ffb347;--p-neon2:#8fd16a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1360px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 26px/1.2 Oswald,sans-serif;margin:0 0 6px}
+h3{font:600 20px/1.2 Oswald,sans-serif;margin:0}
+.lead,.pod{color:var(--ink2);max-width:66ch;margin:8px 0 0}
+.gora{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.palety{display:flex;flex-wrap:wrap;gap:8px}
+.palety button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.palety button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.kr{width:14px;height:14px;border-radius:50%;display:inline-block}
+.para{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:14px}
+.pole{padding:24px 16px;display:grid;place-items:center}
+.pole svg.poz{width:100%;max-width:420px;height:auto}
+.dzien{background:var(--p-papier)}.noc{background:var(--p-noc)}
+.siatka{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.k .dn{display:grid;grid-template-columns:1fr 1fr}
+.k .pole svg.pion{width:100%;max-width:200px;height:auto}
+.k .o{padding:12px 16px 16px}
+.k .o p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.male{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px}
+.apka{width:72px;height:72px;border-radius:18px;background:var(--p-noc);display:grid;place-items:center;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.apka svg{width:58px;height:58px}
+.karta{display:flex;align-items:center;gap:6px;background:var(--p-biel);border:1px solid #0002;border-radius:8px 8px 0 0;padding:5px 10px;font-size:12px;color:#333}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<header class="band">
+  <div class="gora">
+    <div><h1>Logo LUKRUM: wersja C</h1>
+    <p class="lead">Wszystko z wersji A (plansza), tylko pierwsze pole ma pisane L z szyldu. Mały znak to pisane L w polu (B2) w kilku zestawach kolorów, bo czerwony kwadrat z białą literą przypomina Adobe.</p></div>
+    <div class="palety" id="palety" role="group" aria-label="Paleta"></div>
+  </div>
+</header>
+
+<section class="band">
+  <h2>Poziome</h2>
+  <p class="pod">Pole START z pisanym L łączy planszę z neonem szyldu.</p>
+  <div class="para"><div class="pole dzien" id="poz-d"></div><div class="pole noc" id="poz-n"></div></div>
+</section>
+
+<section class="band">
+  <h2>Pionowe (do gry)</h2>
+  <p class="pod">Do ekranu startowego, menu albo instrukcji. Pod spodem podpis, który zmienia się z branżą.</p>
+  <div class="siatka" id="pionowe"></div>
+</section>
+
+<section class="band">
+  <h2>Małe znaki</h2>
+  <p class="pod">Pisane L w polu (B2) w sześciu zestawach kolorów. Każdy na jasnym i ciemnym tle, jako ikonka aplikacji, na karcie przeglądarki oraz w 64, 32 i 16 px.</p>
+  <div class="k" style="margin-top:14px;padding:14px 18px"><h3>Co mówi teoria kolorów</h3><ul style="margin:6px 0 0;padding-left:18px">
+   <li><b>Unikać skojarzeń z wielkimi markami.</b> Czerwony kwadrat z białą literą to ikonka Adobe, więc kolor tła musi być inny albo czerwień idzie do litery.</li>
+   <li><b>Jeden kolor tła i jeden mocno kontrastowy znak.</b> Tak działają czytelne ikonki; przy 16 px drobiazgi znikają (zalecenia Microsoftu dla ikon aplikacji).</li>
+   <li><b>Sprawdzać na jasnym i ciemnym tle</b>, bo ciemna ikonka na ciemnym pasku przeglądarki znika.</li>
+   <li><b>Kolor ma pasować do charakteru marki i branży</b>, a nie do „znaczenia z tabelki”; badania pokazują, że liczy się dopasowanie koloru do produktu.</li>
+   <li><b>Złoto</b> kojarzy się z sukcesem i nagrodą (u nas: meta), <b>ciemna zieleń</b> ze stabilnością i pieniędzmi, <b>czerwień</b> z energią, ale też z alarmem.</li>
+  </ul></div>
+  <div class="siatka" id="male"></div>
+</section>
+
+<script>
+{
+const PALETY=[["bar","Bar mleczny","#c2302a"],["pewex","Pewex","#a84a0e"],["zwzt","Amarant ZwzT","#d6007d"],["kawa","Inna branża (kawiarnia)","#8a4b1c"]];
+const K=noc=>noc
+ ?{akc:"var(--p-neon)",lin:"var(--p-neon2)",lit:"var(--p-neon)",zl:"var(--zloto-n)",pion:"var(--zloto-n)",tlo:"none",start:"var(--p-neon)",tx:"var(--p-neon2)",g:'filter="url(#gl)"',noc:true}
+ :{akc:"var(--p-akcent)",lin:"var(--p-tusz)",lit:"var(--p-tusz)",zl:"var(--zloto)",pion:"var(--p-tusz)",tlo:"var(--p-biel)",start:"var(--p-biel)",tx:"var(--p-tusz)",g:"",noc:false};
+/* pionek: stopa na (x,y), wysokość 37*s */
+const pionek=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-29" r="7.5" fill="${c}"/><path d="M-5 -21 H5 L9 -4 H-9 Z" fill="${c}"/><rect x="-12" y="-5" width="24" height="5" rx="2.5" fill="${c}"/></g>`;
+/* pole z literą; rola: s=start, m=meta, z=zwykłe */
+function pole(c,x,y,w,h,l,rola,fs){
+ const fill=c.noc?"none":rola==="s"?c.akc:rola==="m"?c.zl:c.tlo;
+ const st=c.noc?(rola==="s"?c.akc:rola==="m"?c.zl:c.lin):c.lin;
+ const lf=c.noc?(rola==="m"?c.zl:c.lit):rola==="s"?c.start:c.lit;
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.14}" fill="${fill}" stroke="${st}" stroke-width="${Math.max(2,w*.05)}"/>`+
+  (l==="L"?`<text x="${x+w*.47}" y="${y+h*.8}" text-anchor="middle" font-family="Yellowtail,cursive" font-size="${(fs||w*.75)*1.35}" fill="${lf}">L</text>`
+ :l?`<text x="${x+w/2}" y="${y+h*.76}" text-anchor="middle" font-family="Alfa Slab One" font-size="${fs||w*.75}" fill="${lf}">${l}</text>`:"");}
+const rola=i=>i===0?"s":i===5?"m":"z";
+const svg=(vb,o,c,kl)=>`<svg class="${kl||""}" viewBox="${vb}" role="img" aria-label="LUKRUM"><g ${c.g}>${o}</g></svg>`;
+const podpis=(c,x,y,t,fs=11)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="${fs}" letter-spacing="2" fill="${c.noc?c.akc:c.tx}">${t}</text>`;
+
+/* poziome */
+function poziome(c){let o="";"LUKRUM".split("").forEach((l,i)=>o+=pole(c,8+i*54,44,48,58,l,rola(i),36));
+ return svg("0 0 336 128",o+podpis(c,32,120,"START")+pionek(278,42,.85,c.pion),c,"poz");}
+
+/* pionowe */
+const PION=[
+ {n:"Dwa piętra",o:"LUK nad RUM, jak dwa rzędy planszy. Pionek stoi przy mecie.",
+  r:c=>{let o="";"LUKRUM".split("").forEach((l,i)=>o+=pole(c,10+(i%3)*66,14+Math.floor(i/3)*74,60,68,l,rola(i),46));
+   return svg("0 0 240 214",o+pionek(222,156,1.2,c.pion)+podpis(c,104,204,"GRA EKONOMICZNA",13),c,"pion");}},
+ {n:"Znak nad napisem",o:"Duże pole L z pionkiem, pod nim cała nazwa w małych polach. Najlepsze na ekran startowy.",
+  r:c=>{let o=pole(c,70,40,80,92,"L","s",68)+pionek(170,62,1.1,c.pion);
+   "LUKRUM".split("").forEach((l,i)=>o+=pole(c,12+i*36,146,32,38,l,rola(i),24));
+   return svg("0 0 240 214",o+podpis(c,120,204,"GRA EKONOMICZNA",13),c,"pion");}},
+ {n:"Kolumna",o:"Pola jedno pod drugim, jak trasa w dół planszy. Pasuje na wąski pasek boczny w grze.",
+  r:c=>{let o="";"LUKRUM".split("").forEach((l,i)=>o+=pole(c,70,10+i*46,40,42,l,rola(i),30));
+   return svg("0 0 180 290",o+pionek(132,280,.7,c.pion)+podpis(c,40,36,"START",10),c,"pion");}}
+];
+
+/* małe znaki: pisane L (B2) w różnych kolorach; t=tło pola, l=litera, r=ramka, d=dodatek */
+const PL=(t,l,r,d="")=>`<rect x="8" y="8" width="84" height="84" rx="18" fill="${t}" stroke="${r}" stroke-width="3"/>${d}<text x="48" y="76" text-anchor="middle" font-family="Yellowtail,cursive" font-size="86" fill="${l}">L</text>`;
+const MALE=[
+ {n:"0. Czerwone pole, białe L",o:"Punkt wyjścia (B2). Czerwony kwadrat z białą literą to układ, który ludzie znają z ikonki Adobe, więc go odrzucamy.",
+  r:c=>PL("var(--p-akcent)","#fff","var(--p-akcent)")},
+ {n:"1. Tusz i złoto",o:"Ciemne pole koloru tuszu z gry, złote L jak meta. Złoto mówi „zysk”, ciemne tło odróżnia od czerwonych ikon.",
+  r:c=>PL("var(--p-tusz)","var(--zloto)","var(--p-tusz)")},
+ {n:"2. Złote pole mety",o:"Całe pole złote, L w kolorze tuszu: znak to meta z planszy. Najcieplejszy i najbardziej „growy”.",
+  r:c=>PL("var(--zloto)","var(--p-tusz)","var(--p-tusz)")},
+ {n:"3. Papier i czerwień",o:"Jasne pole jak szyld malowany, czerwone L i ramka. Czerwień zostaje, ale jako litera, nie tło.",
+  r:c=>PL("var(--p-biel)","var(--p-akcent)","var(--p-tusz)")},
+ {n:"4. Neon nocą",o:"Ciemne pole, L świeci czerwonym neonem, w rogu złote pole mety. Jak wersja nocna gry.",
+  r:c=>`<g filter="url(#gl)">`+PL("var(--p-noc)","none","var(--p-neon2)",`<rect x="66" y="66" width="16" height="16" rx="3" fill="none" stroke="var(--zloto-n)" stroke-width="2.4"/>`).replace('fill="none">L','fill="none" stroke="var(--p-neon)" stroke-width="3">L')+`</g>`},
+ {n:"5. Start i meta",o:"Pole przecięte na skos: czerwony START i złota meta, białe L pośrodku. Cała gra w jednym znaku.",
+  r:c=>`<clipPath id="kc"><rect x="8" y="8" width="84" height="84" rx="18"/></clipPath><g clip-path="url(#kc)"><rect x="8" y="8" width="84" height="84" fill="var(--p-akcent)"/><path d="M92 8 V92 H8 Z" fill="var(--zloto)"/></g><rect x="8" y="8" width="84" height="84" rx="18" fill="none" stroke="var(--p-tusz)" stroke-width="3"/><text x="48" y="76" text-anchor="middle" font-family="Yellowtail,cursive" font-size="86" fill="var(--p-biel)" stroke="var(--p-tusz)" stroke-width="2" paint-order="stroke">L</text>`},
+ {n:"6. Morski PRL",o:"Głęboki morski niebieski (drugi kolor gry), kremowe L, złota kropka mety. Spokojny, wiarygodny, niepodobny do znanych ikon.",
+  r:c=>PL("#2f6f8f","var(--p-biel)","#1f4f66",`<circle cx="78" cy="78" r="7" fill="var(--zloto)"/>`)}
+];
+
+function rysuj(){
+ document.getElementById("poz-d").innerHTML=poziome(K(false));
+ document.getElementById("poz-n").innerHTML=poziome(K(true));
+ document.getElementById("pionowe").innerHTML=PION.map(w=>`<article class="k"><div class="dn"><div class="pole dzien">${w.r(K(false))}</div><div class="pole noc">${w.r(K(true))}</div></div><div class="o"><h3>${w.n}</h3><p>${w.o}</p></div></article>`).join("");
+ document.getElementById("male").innerHTML=MALE.map(w=>{const d=svg("0 0 100 100",w.r(K(false)),K(false)),n=d;
+  const roz=n=>d.replace("<svg",`<svg width="${n}" height="${n}"`);
+  return `<article class="k"><div class="male dzien"><div class="apka">${n}</div>${roz(64)}${roz(32)}${roz(16)}</div><div class="male noc" style="padding-block:10px">${roz(32)}${roz(16)}</div>
+   <div class="male dzien" style="padding-top:0"><span class="karta">${roz(16)} LUKRUM: gra</span></div>
+   <div class="o"><h3>${w.n}</h3><p>${w.o}</p></div></article>`;}).join("");
+}
+const pal=document.getElementById("palety");
+pal.innerHTML=PALETY.map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${k==="bar"}"><span class="kr" style="background:${c}"></span>${n}</button>`).join("");
+pal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.documentElement.dataset.pal=b.dataset.k;pal.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+rysuj();document.fonts&&document.fonts.ready.then(rysuj);
+}
+</script>
