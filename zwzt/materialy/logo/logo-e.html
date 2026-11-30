@@ -1,0 +1,81 @@
+<title>Logo LUKRUM: nowe L</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: trzy własne L rysowane jedną linią (jak neon z jednej rurki), zestaw kolorów 1
+   IDEA L i zawijas pod polami to jeden element; mały znak ma to samo czerwone L
+   PICTURE wiersz na L: poziome jasne i ciemne, pod spodem 2 małe znaki na jasnym i ciemnym
+   COLOUR zestaw 1: czerwone L, tusz i niebieski neon pól, złota meta
+   TYPE Alfa Slab One (pola), Oswald, PT Sans
+   LAYOUT jak wersja D */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#141614);--ink:light-dark(#1b1d1b,#ecebe5);--ink2:light-dark(#54574f,#b4b6ad);--line:light-dark(#d9d8cf,#2e312d);--card:light-dark(#fff,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'PT Sans','Segoe UI',sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Alfa Slab One',serif;margin:0}
+h2{font:600 22px/1.2 Oswald,sans-serif;margin:0}
+.lead{color:var(--ink2);max-width:70ch;margin:10px 0 0}
+.z{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.rzad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pole{padding:18px 12px;display:grid;place-items:center}
+.pole svg{width:100%;max-width:420px;height:auto}
+.znaki{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;padding:16px}
+.zn{display:flex;align-items:center;gap:10px}
+.zn svg{width:76px;height:76px}
+.zn b{font:600 14px Oswald,sans-serif;color:inherit;opacity:.7}
+.o{padding:12px 18px 16px}.o p{margin:4px 0 0;color:var(--ink2)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#e0a52633;margin-left:8px;vertical-align:3px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<header class="band">
+  <h1>Logo LUKRUM: nowe L</h1>
+  <p class="lead">Kolory z zestawu 1. L jest narysowane jedną linią, jak neon z jednej rurki: zawijas pod polami to jego ogon, a nie dorysowana kreska. Trzy różne L, a przy każdym dwa małe znaki z tym samym czerwonym L.</p>
+  <div id="lista"></div>
+</header>
+
+<script>
+{
+const D={tlo:"#e9ede3",L:"#c2302a",pola:"#1d2721",lit:"#1d2721",meta:"#e0a526",pion:"#1d2721",wn:"#f6f4ea",ciem:"#1d2721",jas:"#f6f4ea"};
+const N={tlo:"#121815",L:"#ff5a4e",pola:"#62c3e6",lit:"#ff5a4e",meta:"#ffd166",pion:"#ffd166",ciem:"#121815",jas:"#121815"};
+/* duze: ścieżka L w układzie poziomym (viewBox 0 0 390 142); male: to samo L w kwadracie 100×100; kon: koniec ogona w małym */
+const W=[
+ {t:"1. Pętla",o:"L zaczyna się zawijasem u góry, na dole robi pętlę i biegnie pod wszystkimi polami aż do mety. Najbliżej Twojego szkicu.",rek:true,
+  duze:"M70 36 C78 14 108 4 106 18 C104 30 88 34 82 30 C76 52 70 84 60 100 C52 114 30 120 30 108 C30 96 52 98 70 108 C130 136 280 134 364 114 C372 112 378 108 380 102",
+  male:"M40 30 C44 14 66 8 64 20 C62 28 52 30 48 28 C46 46 42 62 36 72 C31 80 18 82 18 75 C18 68 32 69 42 76 C56 86 70 86 80 78",kon:[80,78]},
+ {t:"2. Wzrost",o:"Duża pętla u góry, a ogon pod polami na końcu idzie w górę jak wykres zysku i wskazuje złotą metę.",
+  duze:"M96 30 C70 32 62 6 84 6 C104 6 100 30 84 44 C74 60 70 84 56 104 C48 116 32 116 36 106 C40 98 60 102 76 110 C150 134 260 134 322 118 L338 110 M324 106 L338 110 L330 122",
+  male:"M62 30 C42 32 38 10 54 10 C68 10 66 28 54 38 C48 52 44 64 36 74 C32 80 22 80 24 74 C26 68 38 70 48 76 C60 82 70 80 80 70 L86 62 M76 62 L86 62 L86 72",kon:[86,62]},
+ {t:"3. Podpis",o:"Szybkie L jak podpis na szyldzie: ostry róg na dole zamiast pętli, długi ogon pod polami i zawinięcie na końcu.",
+  duze:"M108 14 C96 2 70 8 74 28 C77 46 68 80 56 108 C110 104 250 132 356 114 C378 110 386 122 368 124 C358 125 352 118 358 112",
+  male:"M66 18 C56 8 36 12 40 28 C42 44 36 62 28 78 C46 76 64 82 78 76 C88 72 90 82 82 84 C76 85 74 80 78 76",kon:[82,84]}
+];
+const pionek=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-29" r="7.5" fill="${c}"/><path d="M-5 -21 H5 L9 -4 H-9 Z" fill="${c}"/><rect x="-12" y="-5" width="24" height="5" rx="2.5" fill="${c}"/></g>`;
+const linia=(d,c,sw)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function poziome(w,k,noc){let o="";
+ "LUKRUM".split("").forEach((l,i)=>{const x=64+i*52,m=i===5,s=i===0;
+  const st=m?k.meta:s?k.L:k.pola, fill=noc?"none":m?k.meta:k.wn;
+  o+=`<rect x="${x}" y="48" width="46" height="56" rx="7" fill="${fill}" stroke="${noc?st:(m?k.pola:st)}" stroke-width="2.6"/>`;
+  if(!s)o+=`<text x="${x+23}" y="90" text-anchor="middle" font-family="Alfa Slab One" font-size="34" fill="${m?(noc?k.meta:k.pola):k.lit}">${l}</text>`;});
+ o+=pionek(351,46,.82,k.pion)+linia(w.duze,k.L,noc?3.4:6.5);
+ return `<svg viewBox="0 0 390 142" role="img" aria-label="LUKRUM"><g ${noc?'filter="url(#gl)"':""}>${o}</g></svg>`;}
+/* a: ciemne pole, czerwone L, złota kropka mety na końcu ogona; b: pole START z ramką, czerwone L, złoty pionek */
+function maly(w,k,noc,typ,px){const sw=noc?5:8;let o;
+ if(typ==="a")o=`<rect x="6" y="6" width="88" height="88" rx="20" fill="${k.ciem}" stroke="${noc?k.pola:k.ciem}" stroke-width="3"/>`+linia(w.male,noc?k.L:"#ff5a4e",sw)+`<circle cx="${w.kon[0]}" cy="${w.kon[1]}" r="7" fill="${k.meta}"/>`;
+ else o=`<rect x="6" y="6" width="88" height="88" rx="20" fill="${noc?"none":k.jas}" stroke="${noc?k.pola:k.pola}" stroke-width="${noc?3:5}"/>`+linia(w.male,k.L,sw)+pionek(76,40,.62,noc?k.meta:k.meta);
+ const s=px?`style="width:${px}px;height:${px}px"`:"";
+ return `<svg ${s} viewBox="0 0 100 100" role="img" aria-label="znak LUKRUM"><g ${noc?'filter="url(#gl)"':""}>${o}</g></svg>`;}
+const zestaw=(w,k,noc,typ)=>`<div class="zn"><b>${typ}</b>${maly(w,k,noc,typ)}${maly(w,k,noc,typ,32)}${maly(w,k,noc,typ,16)}</div>`;
+document.getElementById("lista").innerHTML=W.map(w=>`
+ <article class="z"><div class="rzad">
+  <div class="pole" style="background:${D.tlo}">${poziome(w,D,false)}</div>
+  <div class="pole" style="background:${N.tlo}">${poziome(w,N,true)}</div></div>
+ <div class="rzad">
+  <div class="znaki" style="background:${D.tlo};color:#1d2721">${zestaw(w,D,false,"a")}${zestaw(w,D,false,"b")}</div>
+  <div class="znaki" style="background:${N.tlo};color:#ecebe5">${zestaw(w,N,true,"a")}${zestaw(w,N,true,"b")}</div></div>
+ <div class="o"><h2>${w.t}${w.rek?'<span class="tag">polecam</span>':""}</h2><p>${w.o} Mały znak a: ciemne pole i złota kropka mety na końcu ogona. Mały znak b: jasne pole START i złoty pionek.</p></div></article>`).join("");
+}
+</script>

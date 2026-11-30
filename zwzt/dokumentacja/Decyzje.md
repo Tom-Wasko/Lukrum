@@ -17,6 +17,7 @@
 - 2026-11-30 · Logo (Z10): wybrana wersja A „Plansza” (litery na polach, START → złota meta z pionkiem); do zrobienia: lepszy mały znak, cały pionek, pionowe logo do gry.
 - 2026-11-30 · Logo (Z10) wersja C: wszystko z A, ale L w polu START pisane (Yellowtail); mały znak = pisane L w polu (B2), ale nie czerwone tło z białą literą (jak Adobe): nowe kolory do wyboru.
 - 2026-11-30 · Logo (Z10) wersja D wg szkicu szefa: wielkie pisane L wychodzi z pola START, zawijas pod polami; logo uniwersalne (bez palet branż), tylko jasne i ciemne; kolorystyka do wyboru (6 zestawów).
+- 2026-11-30 · Logo (Z10): kolory zestaw 1 (czerwone L, niebieskie pola nocą, złota meta); mały znak ma to samo czerwone L co duże logo; L ma być własnym, spójnym elementem (jedna linia z zawijasem), nie literą z fontu z dorysowaną kreską.
 
 ## Archiego
 - 2026-11-30 · Numeracja zadań zwzt od Z1; przeniesione z lukrum: Z20 → Z1, Z56 → Z2, pilot z Z27 → Z4.
