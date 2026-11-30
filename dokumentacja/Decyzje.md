@@ -318,3 +318,4 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - Liczba beneficjentów w ZwzT: 60 (mniej, bezpieczniej); cel SMART z tą liczbą.
 - Partner projektu na razie tylko NLO Altum (bez opiekuna, drukarni i mediów w tabeli).
 - Zasięg „strona”: osobna strona o projekcie z Google Analytics; gra uczniów bez śledzenia. Strategia marketingu do obmyślenia (Z56).
+- 2026-11-30 · ZwzT, organizacja lekcji i promocja to osobny projekt `zwzt/` (własny Archi); Archi lukrum zostaje od rozwoju technicznego gry. Z20 i Z56 przeniesione tam.

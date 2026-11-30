@@ -16,6 +16,8 @@ PY -X utf8 manage.py graj --port <PORT> --bez-przegladarki    # serwer w tle; po
 - `dokumentacja/`: `Stan.md` (teraz), `Zadania.md`, `Decyzje.md`, `Wyglad.md`, `Mapa.md`, `Plan.md`,
   `funkcje/` (opisy funkcji gry), `wiedza/` (współpraca, nawiązania literackie, analizy), `historia/`, `podroze/`.
 - `gra/dokumentacja/`: opis gry, stack, logowanie Microsoft, scenariusze lekcji (część gry).
+- `zwzt/`: osobny projekt cyberiady (`archi zwzt`): Olimpiada „Zwolnieni z Teorii”, lekcje w szkole, promocja.
+  Archi lukrum prowadzi rozwój techniczny gry; spraw ZwzT nie prowadzi (prośby od zwzt przychodzą w `Stan.md`).
 - `_robocze/` (kopie robocze gałęzi) i `_archiwum/` (stary warsztat, notatki, dokumenty prawne) są poza gitem.
 
 ## Ludzie
