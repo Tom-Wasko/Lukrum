@@ -27,6 +27,13 @@ def litera(k, noc, x0, dol, wys, maxszer=999, sw=2.6):
           else f'<path d="{d}" fill="{k["L"]}"/>')
     return el, dx + XMAX * s, dx + KX * s, (XMAX - XMIN) * s
 
+def litera_c(k, noc, x0, dol, wys, maxszer=999):
+    """Duże L ze złotym cieniem przesuniętym w prawo w dół (decyzja szefa 01.12); kolor cienia = złoto mety."""
+    d = wys * .055
+    cien = litera(dict(L=k["meta"]), noc, x0 + d, dol + d, wys, maxszer)[0]
+    el, prawo, kon, w = litera(k, noc, x0, dol, wys, maxszer)
+    return cien + el, prawo + d, kon + d, w
+
 def szer_l(wys, maxszer=999):
     return min(wys / (YMAX - YMIN), maxszer / (XMAX - XMIN)) * (XMAX - XMIN)
 
@@ -52,7 +59,7 @@ def svg(vb, o, noc, kl):
 
 # --- logo poziome ---
 def poziome_tresc(k, noc):
-    el, prawo, kon, _ = litera(k, noc, 10, 112, 104, 132)
+    el, prawo, kon, _ = litera_c(k, noc, 10, 112, 104, 132)
     xt = max(kon + 4, 92); o = ""
     for i, l in enumerate("UKRUM"):
         o += pole(k, noc, xt + i * 52, 44, 46, 56, l, i == 4, 34)
@@ -66,7 +73,7 @@ def poziome(k, noc):
 
 # --- układy pionowe ---
 def dwa_pietra(k, noc):
-    el, prawo, kon, _ = litera(k, noc, 12, 86, 84, 92)
+    el, prawo, kon, _ = litera_c(k, noc, 12, 86, 84, 92)
     xt = max(kon + 4, prawo + 6, 70); o = el
     for i, l in enumerate("UK"):
         o += pole(k, noc, xt + i * 64, 26, 58, 64, l, False, 42)
@@ -78,7 +85,7 @@ def dwa_pietra(k, noc):
     return svg(f"0 0 {max(xm + 96, xt + 128):.0f} 206", o, noc, "pion")
 
 def znak_nad(k, noc):
-    sz = szer_l(112, 130); el, prawo, kon, _ = litera(k, noc, 120 - sz / 2, 128, 112, 130); o = el
+    sz = szer_l(112, 130); el, prawo, kon, _ = litera_c(k, noc, 120 - sz / 2, 128, 112, 130); o = el
     o += pionek(min(prawo + 18, 214), 128, 1.0, k["pion"])
     for i, l in enumerate("UKRUM"):
         o += pole(k, noc, 28 + i * 38, 144, 32, 38, l, i == 4, 24)
