@@ -1,5 +1,5 @@
 # Zadania
-Następny numer: Z62
+Następny numer: Z63
 
 Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej ważne. Zrobione dawniej:
 `historia/postep.md`. Pytania do zadań: `Stan.md`, „Czeka na szefa”. Uwagi z gier testowych 20 i 22.11 (szef,
@@ -8,11 +8,11 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 ## W toku
 
 ## Następnie
-Podróż 05-radio-i-porzadki (start 30.11):
 
 ## Zrobione w tej podróży
 
 ## Zaplanowane
+- Z62 · nowe logo wszędzie w grze (polecenie szefa 01.12 przez zwzt): pliki `zwzt/materialy/logo/eksport/` (poziome, „Dwa piętra”, mały znak, favicona; jasne i ciemne); nagłówek każdej strony, favicona i ikony 180/192, ekran logowania („Dwa piętra”), panel MG, /jak-grac, INSTRUKCJA.md/.pdf, README, karty drużyn, plakaty, wyniki; stare logo usunąć; 3 palety × jasny/ciemny w zrzutach; podgląd https://claude.ai/artifact/43FH9gebjw7GGGVACcCSYT
 - Z61 · szybsze wczytywanie przy słabej sieci: przy 3G dominuje rozmiar (ok. 2,4 MB grafik, fontów, stylów), nie liczba plików; odchudzić grafiki i włączyć kompresję odpowiedzi; zmierzyć przez link hostuj (nie był mierzony)
 - Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). do YAML ze `zrodlo` (decyzja szefa 30.11: tak, ze źródłami)
 
