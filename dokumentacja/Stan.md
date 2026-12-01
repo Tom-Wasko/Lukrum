@@ -1,9 +1,9 @@
 # Stan
-Archi żył: 2026-11-30 23:50
+Archi żył: 2026-12-01 17:30
 Tryb: komp od 17:17
 
 ## Podróż
-Brak podróży w toku (05-radio-i-porzadki zamknięta 30.11; następna: Z60, Z61).
+06-logo (start 01.12, Z62; resztę zakresu szef dopisze). Wątki: `06/logo` (wyko, w toku).
 
 ## Czeka na szefa
 - Radio (Z57): posłuchać w grze, czy szum między stacjami i przejście na stację brzmią dobrze (pasmo w `dane/radio.yaml` → `strojenie`).
