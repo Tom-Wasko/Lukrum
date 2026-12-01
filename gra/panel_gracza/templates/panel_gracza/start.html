@@ -3,6 +3,7 @@
 {% block podpis %}Moje gry{% endblock %}
 {% block tresc %}
   <main class="scena-p">
+    <div class="logo-start"><img class="lg-na-jasnym" src="{{ statyczne }}logo/lukrum-dwa-pietra-jasne.svg" alt="LUKRUM"><img class="lg-na-ciemnym" src="{{ statyczne }}logo/lukrum-dwa-pietra-ciemne.svg" alt="LUKRUM"></div>
     <div class="glowa-p"><div>
       <h1>{% if konto.nazwa %}Cześć, {{ konto.nazwa }}!{% else %}Twoje gry{% endif %}</h1>
       <p class="pod-tytul">Tu widzisz, co dzieje się w Twoich grach: którą rundę gracie, czy drużyna wysłała decyzje i co nowego czeka w tej rundzie.</p>

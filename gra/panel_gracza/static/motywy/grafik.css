@@ -46,7 +46,6 @@
   & .naglowek::before { display: none; }
   & .logo { color: var(--atrament); text-transform: none; font-size: 19px; font-weight: 700; letter-spacing: 0; line-height: 1; }
   & .logo br { display: none; }
-  & .logo .serce { width: 34px; height: 34px; border: 0; border-radius: 8px; background: var(--fiolet); }
   & .logo .firma { border-left-color: var(--ramka); color: var(--olowek); font-size: 15px; font-weight: 400; }
   & .konto { text-transform: none; font-size: 14px; font-weight: 400; }
   & .konto a { color: var(--atrament); }

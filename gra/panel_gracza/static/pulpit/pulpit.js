@@ -15,6 +15,8 @@ import { oznaczCel, zadanieZeszytu } from "../zakladki/wujek.js";
 import { nazwaStrefy } from "../zakladki/lokale.js";
 import { idzDoStrony, krokZeszytu, odswiezZeszyt, otworzZeszyt, rysujMalyZeszyt, zamknijZeszyt, zeszytOtwarty } from "./zeszyt.js";
 import { dokadWroc, mozeWrocic, pokazNaMapie, wejdzDoKroku, wroc, zapamietajWidok } from "./nawigacja.js";
+const ZNAK_JASNY = new URL("../logo/lukrum-znak-jasny.svg", import.meta.url).href;
+const ZNAK_CIEMNY = new URL("../logo/lukrum-znak-ciemny.svg", import.meta.url).href;
 import { ustawienia as dzwUstawienia, ustawMG, wczytajDane, zmien as dzwZmien } from "./dzwiek.js";
 import { AKCJE_RADIA, przelaczRadio, radioOtwarte, zamknijRadio } from "./radio.js";
 
@@ -84,7 +86,7 @@ function montuj() {
   rys.id = "pulpit";
   rys.className = "pp";
   rys.innerHTML = `<div class="pp-lewy"><div id="pp-ust" class="pp-ust"></div>
-      <nav class="pp-pasek" aria-label="Pasek LUKRUM"><div class="pp-szyld" aria-hidden="true">LUKRUM</div>${ikonyHtml}${listHtml}</nav>
+      <nav class="pp-pasek" aria-label="Pasek LUKRUM"><div class="pp-szyld" role="img" aria-label="LUKRUM"><img class="lg-na-jasnym" src="${ZNAK_JASNY}" alt=""><img class="lg-na-ciemnym" src="${ZNAK_CIEMNY}" alt=""></div>${ikonyHtml}${listHtml}</nav>
       <div class="pp-druzyna" id="pp-druzyna"></div></div>
     <button type="button" class="pp-wroc" id="pp-wroc" data-akcja="pp-wroc" hidden>← Wróć <small>(Esc)</small></button>
     <div class="pp-tydzien" id="pp-tydzien" role="status"></div>
