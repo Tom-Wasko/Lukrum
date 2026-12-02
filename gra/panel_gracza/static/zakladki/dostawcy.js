@@ -389,6 +389,25 @@ export const DZIALY = {
 export const dostawcaSceny = (v, klucz) => (klucz && Object.prototype.hasOwnProperty.call(v.ceny_dostawcow || {}, klucz) ? klucz : null);
 let SKLEP = null;   // sklep, którego okno jest otwarte: { dost, dzialy, widok, tytul }
 
+/** Runda bez zakupów (v.cennik_startowy): paragon do wglądu z cenami pierwszych zakupów, bez pól zamówienia. s: jak w otworzSklep. */
+export function otworzCennik(c, s) {
+  const { v, kat } = c, start = v.cennik_startowy, dost = s.dost, ceny = start.ceny[dost] || {}, x = start.info?.[dost] || {};
+  const rabaty = start.gazetki?.[dost] || {};
+  const wDziale = (z) => !(s.dzialy || []).length || s.dzialy.some((d) => (DZIALY[d] || []).includes(z));
+  const lista = Object.keys(ceny).filter((z) => kat.zasoby[z] && (s.widok === "gazetka" ? rabaty[z] : s.widok === "koszyk" || s.widok === "dowoz" || wDziale(z)));
+  const pozycje = lista.map((z) => {
+    const zas = kat.zasoby[z], r = rabaty[z];
+    return Object.entries(ceny[z]).map(([q, cena]) => `<div class="par-poz"><div class="par-wiersz"><span class="par-nazwa">${nazwaPoz(z, q)}${r ? ` <span class="par-rabat">−${Math.round(r * 100)}%</span>` : ""}</span><b class="par-kwota">${zl2(cena)}</b></div>
+      <small class="par-opis">${esc(`${zas.typ_opakowania} ${licz(zas.opakowanie)} ${zas.jednostka}`)}</small></div>`).join("");
+  }).join("");
+  const dowoz = x.odbior_osobisty ? "Odbiór osobisty." : x.koszt_dostawy ? `Dowóz ${zl2(x.koszt_dostawy)} za dostawę${x.darmowa_od ? `, darmowy od ${zl(x.darmowa_od)}` : ""}.` : "Dowóz w cenie.";
+  const uwagi = [dowoz, x.minimalne_zamowienie ? `Najmniejsze zamówienie: ${zl(x.minimalne_zamowienie)}.` : ""].filter(Boolean).map((t) => `<p class="par-uwaga">${t}</p>`).join("");
+  okno(s.tytul || dost, `<div class="pp-paragon par-sklep" role="document">${naglowekParagonu(v, dost, "CENNIK", null)}${uwagi}
+    ${pozycje || `<p class="pp-par-pusty">W tym dziale nie ma towaru w cenniku.</p>`}
+    <p class="pp-par-nota">Zakupy ruszają w tygodniu ${start.runda}: to ceny z tamtego tygodnia.</p>${zabParagonu}</div>`,
+    { przyciski: `<button class="btn" data-akcja="zamknij-okno">Zamknij</button>`, klasa: "pp-okno-paragon par-okno", styl: 0 });
+}
+
 /** Otwiera okno sklepu. s: { dost, dzialy?: [nazwy działów], widok?: "dzial" | "koszyk" | "dowoz" | "gazetka", tytul?: napis dla okna }. */
 export function otworzSklep(c, s) { SKLEP = { ...s, zmieniono: false }; oknoSklepu(c, SKLEP); }
 

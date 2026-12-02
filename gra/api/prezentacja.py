@@ -304,10 +304,43 @@ def nazwy_dan(dane: Dane, f: Firma) -> dict:
             "strefy": {z: {u: mn.nazwa_dania(dane, u, strefa=z) for u in spec} for z in sorted(mn.strefy_firmy(dane, f))}}
 
 
+def katalog_sanepidu(dane: Dane) -> dict | None:
+    """Poziomy higieny i widełki mandatu dla wnętrz (te same liczby, których używa kontrola); None – bez urzędu."""
+    if not urz.dane_urzedu(dane):
+        return None
+    z, H = mag.zasady_sanepidu(dane) or {}, urz.higiena(dane)
+    return {"poziomy": [{"id": k, "nazwa": p["nazwa"], "koszt_rundy": dane.na_runde(p["koszt"]), "mandat": p["mandat"],
+                         "odbior": p["odbior"]} for k, p in H["poziomy"].items()],
+            "domyslna": H["domyslna"], "mandat_min": z.get("mandat_min"), "mandat_max": z.get("mandat_max"),
+            "kontrole_od": mag.kontrole_od(dane)}
+
+
+def katalog_podatkow(dane: Dane) -> dict | None:
+    """Stawki VAT i podatku właściciela z danych podatkowych JDG; None – gra bez tych danych."""
+    p = dane.podatki
+    if not p:
+        return None
+    sprzedaz, zasoby = p["vat"]["sprzedaz"], p["vat"]["zasoby"]
+    return {"vat_sprzedazy": sprzedaz["domyslna"], "vat_uslug": sprzedaz.get("uslugi", {}),
+            "vat_zasobow": zasoby["domyslna"], "vat_zasobow_inne": zasoby.get("zasoby", {}),
+            "pit_liniowy": p["pit_liniowy"], "zdrowotna": p["zdrowotna"]["stawka"]}
+
+
+def cennik_startowy(dane: Dane, ziarno, runda: int, tryb: str) -> dict | None:
+    """Runda 1 nie ma zakupów, więc nie ma oferty: do wglądu cennik, którego silnik użyje w rundzie 2 (pierwsze
+    zakupy). None – runda ma już własne ceny."""
+    if runda > 1:
+        return None
+    ceny, gazetki = oferta_rundy(dane, ziarno, 2, tryb)
+    return {"runda": 2, "ceny": ceny, "gazetki": gazetki,
+            "info": {d: info_dostawcy(dane, d) for d in ceny}} if ceny else None
+
+
 def katalogi(dane: Dane) -> dict:
     uslugi = {u: {k: x for k, x in du.items() if k != "nazwy_stref"} for u, du in dane.uslugi.items()}
     return {"mapa": dane.mapa, "uslugi": uslugi, "sprzet": dane.sprzet, "sprzet_kasy": dane.sprzet_kasy, "zawody": dane.zawody, "zasoby": dane.zasoby,
             "oferty": dane.katalog_ofert, "placa_minimalna": dane.z["finanse"]["placa_minimalna"],
+            "sanepid": katalog_sanepidu(dane), "podatki": katalog_podatkow(dane),
             "parametry": {"kapital": dane.z["finanse"]["kapital_startowy"], "godziny": dane.z["operacje"]["godziny_pracownika"],
                           "godziny_sprzetu": dane.z["operacje"]["godziny_sprzetu"],   # poprawki 3 (sprawa 11): wykres obłożenia sprzętu
                           "zus": rz.zus_pracodawcy(dane), "zus_zlecenie": rz.zus_pracodawcy(dane, "zlecenie"),
@@ -473,6 +506,8 @@ def widok(gra: Gra, firma: str, runda: int | None = None) -> dict:
     v["ceny_dostawcow"], v["gazetki"] = oferta_rundy(dane, gra.konfiguracja["ziarno"], runda,
                                                      gra.konfiguracja.get("ceny_dostawcow", "dane"))
     v["dostawcy_info"] = {d: info_dostawcy(dane, d) for d in v["ceny_dostawcow"]}
+    v["cennik_startowy"] = cennik_startowy(dane, gra.konfiguracja["ziarno"], runda,
+                                           gra.konfiguracja.get("ceny_dostawcow", "dane"))
     v["ceny_sprzedazy_sprzetu"] = {n: {q: cena_sprzedazy_sprzetu(dane, c) for q, c in s["ceny"].items()}
                                    for n, s in dane.sprzet.items()}
 
