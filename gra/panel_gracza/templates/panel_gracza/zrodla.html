@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{{ statyczne }}logo/lukrum-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ statyczne }}logo/lukrum-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ statyczne }}logo/lukrum-favicon-16.png">
+  <link rel="shortcut icon" href="{{ statyczne }}logo/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ statyczne }}logo/lukrum-znak-jasny-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ statyczne }}logo/lukrum-znak-jasny-192.png">
   <title>LUKRUM – nawiązania i źródła</title>
   <link rel="stylesheet" href="{{ statyczne }}fonty/fonty.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/zmienne.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/dostepnosc.css">
+  <link rel="stylesheet" href="{{ statyczne }}motywy/logo.css">
   <script src="{{ statyczne }}lukrum.js"></script>
   <style>
     /* Strona „Nawiązania i źródła” (wątek 03/prawo, 23.11.2026): treść z dane/zrodla.yaml, kolory tylko ze zmiennych */
@@ -45,7 +52,7 @@
   </style>
 </head>
 <body>
-  <header class="naglowek"><b>LUKRUM</b><nav><a href="/jak-grac">Jak grać</a><a href="/">← Moje gry</a></nav></header>
+  <header class="naglowek na-karcie"><div class="logo"><img class="lg lg-na-ciemnym" src="{{ statyczne }}logo/lukrum-poziome-ciemne.svg" alt="LUKRUM"><img class="lg lg-na-jasnym" src="{{ statyczne }}logo/lukrum-poziome-jasne.svg" alt="LUKRUM"></div><nav><a href="/jak-grac">Jak grać</a><a href="/">← Moje gry</a></nav></header>
   <main>
     <h1>{{ tytul }}<span>.</span></h1>
     <p class="podtytul">{{ wstep }}</p>

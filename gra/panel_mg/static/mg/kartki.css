@@ -38,3 +38,13 @@
   .kartki-siatka { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .kartki-grupa + .kartki-grupa { break-before: page; }
 }
+
+/* podróż 06/logo: logo na kartce z hasłem; na ekranie wersja zależy od trybu, na papierze zawsze wersja na jasne tło */
+.kartka-logo img { display: block; height: 26px; width: auto; margin-bottom: 6px; }
+.kartka-logo .lg-na-ciemnym { display: none; }
+[data-tryb="ciemny"] .kartka-logo .lg-na-ciemnym { display: block; }
+[data-tryb="ciemny"] .kartka-logo .lg-na-jasnym { display: none; }
+@media print {
+  .kartka-logo .lg-na-jasnym { display: block !important; }
+  .kartka-logo .lg-na-ciemnym { display: none !important; }
+}

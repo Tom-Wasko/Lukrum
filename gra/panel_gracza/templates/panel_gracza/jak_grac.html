@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{{ statyczne }}logo/lukrum-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ statyczne }}logo/lukrum-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ statyczne }}logo/lukrum-favicon-16.png">
+  <link rel="shortcut icon" href="{{ statyczne }}logo/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ statyczne }}logo/lukrum-znak-jasny-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ statyczne }}logo/lukrum-znak-jasny-192.png">
   <title>LUKRUM – jak grać</title>
   <link rel="stylesheet" href="{{ statyczne }}fonty/fonty.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/zmienne.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/dostepnosc.css">
+  <link rel="stylesheet" href="{{ statyczne }}motywy/logo.css">
   <script src="{{ statyczne }}lukrum.js"></script>
   <style>
     :root { --szary: color-mix(in srgb, var(--tusz) 62%, var(--papier));
@@ -16,7 +23,6 @@
     body { margin: 0; background: var(--papier); color: var(--tusz); font: 17px/1.65 var(--font-tekst); }
     .naglowek { background: var(--tusz); color: var(--papier); padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
     .naglowek .logo { font: 400 18px/1.1 var(--font-gruby); display: flex; align-items: center; gap: 10px; }
-    .naglowek .serce { width: 34px; height: 34px; border-radius: 9px; background: var(--akcent); display: grid; place-items: center; }
     .naglowek a { color: var(--papier); opacity: .8; margin-left: auto; text-decoration: none; font-weight: 600; }
     .naglowek a:hover { opacity: 1; }
     .uklad { max-width: 1180px; margin: 0 auto; padding: 28px 16px 60px; display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: start; }
@@ -68,7 +74,9 @@
       h1 { font-size: 31px; }
       td:first-child { white-space: normal; }
     }
+    .logo-druk { display: none; }
     @media print {
+      .logo-druk { display: block; height: 56px; margin: 0 0 14px; }
       @page { size: A4; margin: 16mm 15mm; }
       body { background: #fff; color: #000; font-size: 11.5pt; }
       .naglowek, .spis, .karty, .przejscie { display: none; }
@@ -83,11 +91,12 @@
   </style>
 </head>
 <body>
-  <header class="naglowek"><div class="logo"><div class="serce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M8 6h8l-1 4H9z"/><path d="M7.5 10h9l-1 5h-7z"/><path d="M9 15h6l-1 3h-4z"/></svg></div><div>LUKRUM</div></div>
+  <header class="naglowek"><div class="logo"><img class="lg lg-na-ciemnym" src="{{ statyczne }}logo/lukrum-poziome-ciemne.svg" alt="LUKRUM"><img class="lg lg-na-jasnym" src="{{ statyczne }}logo/lukrum-poziome-jasne.svg" alt="LUKRUM"></div>
     <a href="{{ powrot }}">← {{ powrot_tekst }}</a></header>
   <div class="uklad">
     <nav class="spis"><b>Spis treści</b>{% for r in spis %}<a href="#{{ r.kotwica }}">{{ r.tytul }}</a>{% endfor %}</nav>
     <article>
+      <img class="logo-druk" src="{% if logo_druk %}{{ logo_druk }}{% else %}{{ statyczne }}logo/lukrum-poziome-jasne.svg{% endif %}" alt="LUKRUM">
       <h1>{{ tytul }}<span>.</span></h1>
       <p class="podtytul">Instrukcja dla graczy · symulacja lokalu z kebabem w Lublinie</p>
       <div id="instrukcja">{{ tresc|safe }}</div>

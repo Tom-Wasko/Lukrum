@@ -46,8 +46,6 @@ a { color: var(--akcent-2); }
 .naglowek { background: var(--tusz); color: var(--papier); border-bottom: 4px solid var(--akcent); height: 58px; }
 .naglowek::before { content: none; }
 .logo { color: var(--papier); font-family: var(--font-gruby); font-weight: 400; font-size: 20px; letter-spacing: .04em; }
-.logo .serce { border-color: var(--papier); background: var(--akcent); width: 34px; height: 34px; }
-.logo .serce svg { stroke: var(--papier); }
 .logo .firma { font-family: var(--font-szyld); font-size: 15px; letter-spacing: .06em; border-left-color: color-mix(in srgb, var(--papier) 50%, transparent); }
 .konto { font-family: var(--font-szyld); font-size: 13px; font-weight: 400; letter-spacing: .05em; }
 .konto > a, .konto > span > a { color: var(--papier); }

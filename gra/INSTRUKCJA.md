@@ -1,5 +1,7 @@
 # LUKRUM – jak grać
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="panel_gracza/static/logo/lukrum-poziome-ciemne.svg"><img src="panel_gracza/static/logo/lukrum-poziome-jasne.svg" alt="LUKRUM" width="260"></picture>
+
 Drużyna prowadzi **lokal z kebabem w Lublinie**. Od pierwszego tygodnia września do Nowego Roku decyduje o wszystkim:
 gdzie stanie lokal, co jest w menu, ile kosztuje kebab, kogo zatrudnić, u kogo kupić mięso i czy wydać ostatnie
 złotówki na plakat przy dworcu. Drużyny rywalizują ze sobą i z botami – o tych samych klientów, tych samych

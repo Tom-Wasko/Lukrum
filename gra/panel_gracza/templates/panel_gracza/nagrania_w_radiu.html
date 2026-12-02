@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{{ statyczne }}logo/lukrum-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ statyczne }}logo/lukrum-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ statyczne }}logo/lukrum-favicon-16.png">
+  <link rel="shortcut icon" href="{{ statyczne }}logo/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ statyczne }}logo/lukrum-znak-jasny-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ statyczne }}logo/lukrum-znak-jasny-192.png">
   <title>LUKRUM – nagrania w radiu</title>
   <link rel="stylesheet" href="{{ statyczne }}fonty/fonty.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/zmienne.css">
   <link rel="stylesheet" href="{{ statyczne }}motywy/dostepnosc.css">
+  <link rel="stylesheet" href="{{ statyczne }}motywy/logo.css">
   <script src="{{ statyczne }}lukrum.js"></script>
   <style>
     /* Spis nagrań radia „Fala Koziołka” (seria radio, 19.11.2026): dane z dane/radio.yaml, kolory tylko ze zmiennych */
@@ -36,7 +43,7 @@
   </style>
 </head>
 <body>
-  <header class="naglowek"><b>LUKRUM</b><span>Radio „{{ nadawca.nazwa }}”</span><a href="/">← Moje gry</a></header>
+  <header class="naglowek"><div class="logo"><img class="lg lg-na-ciemnym" src="{{ statyczne }}logo/lukrum-poziome-ciemne.svg" alt="LUKRUM"><img class="lg lg-na-jasnym" src="{{ statyczne }}logo/lukrum-poziome-jasne.svg" alt="LUKRUM"></div><span>Radio „{{ nadawca.nazwa }}”</span><a href="/">← Moje gry</a></header>
   <main>
     <h1>Nagrania w radiu<span>.</span></h1>
     <p class="podtytul">{{ nadawca.opis }} Razem {{ liczba }} nagrań, około {{ godziny }} h. Radio gra tylko dla nastroju i nie wpływa na wynik gry.</p>

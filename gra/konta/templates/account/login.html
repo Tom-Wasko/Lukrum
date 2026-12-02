@@ -3,6 +3,7 @@
 {% block head_title %}logowanie{% endblock %}
 {% block tytul %}Zaloguj się{% endblock %}
 {% block content %}
+  <div class="logo-start"><img class="lg-na-jasnym" src="{{ statyczne }}logo/lukrum-dwa-pietra-jasne.svg" alt="LUKRUM"><img class="lg-na-ciemnym" src="{{ statyczne }}logo/lukrum-dwa-pietra-ciemne.svg" alt="LUKRUM"></div>
   {% get_providers as dostawcy %}
   {% for d in dostawcy %}{% if d.id == "microsoft" %}
     <form method="post" action="{% provider_login_url 'microsoft' process='login' %}">{% csrf_token %}{{ redirect_field }}

@@ -4,8 +4,10 @@ const ZNAKI = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#3
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ZNAKI[c]);
 
 // grupy: [{ tytul, osoby: [{ nazwa, login, haslo|null }] }]; `haslo: null` – konto istniało już wcześniej
+const LOGO = (n) => new URL(`../logo/lukrum-poziome-${n}.svg`, import.meta.url).href;
+
 export function kartkiHtml(grupy, adres) {
-  const kartka = (o) => `<div class="kartka"><div class="kartka-uczen">${esc(o.nazwa)}</div>
+  const kartka = (o) => `<div class="kartka"><div class="kartka-logo"><img class="lg-na-jasnym" src="${LOGO("jasne")}" alt="LUKRUM"><img class="lg-na-ciemnym" src="${LOGO("ciemne")}" alt=""></div><div class="kartka-uczen">${esc(o.nazwa)}</div>
     <div class="kartka-wiersz"><span>Login</span><b>${esc(o.login)}</b></div>
     <div class="kartka-wiersz"><span>Hasło</span>${o.haslo ? `<code class="haslo">${esc(o.haslo)}</code>` : "<i>dotychczasowe</i>"}</div>
     <div class="kartka-adres">${esc(adres)}</div></div>`;

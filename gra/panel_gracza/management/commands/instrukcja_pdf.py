@@ -46,7 +46,8 @@ class Command(BaseCommand):
         else:
             zrodlo, tresc = Path(settings.BASE_DIR) / "INSTRUKCJA.md", instrukcja()
         plik = plik or str(zrodlo.with_suffix(".pdf"))
-        kontekst = tresc | {"powrot": "/", "powrot_tekst": ""}
+        logo = Path(settings.BASE_DIR) / "panel_gracza/static/logo/lukrum-poziome-jasne.svg"
+        kontekst = tresc | {"powrot": "/", "powrot_tekst": "", "logo_druk": logo.as_uri()}
         strona = render_to_string("panel_gracza/jak_grac.html", kontekst)
         with tempfile.TemporaryDirectory() as tmp:
             html = Path(tmp) / "instrukcja.html"

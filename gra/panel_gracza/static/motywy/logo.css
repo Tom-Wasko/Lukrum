@@ -1,0 +1,27 @@
+/* podróż 06/logo: logo poziome w nagłówku (SVG z pliku), wersja zależy od tła nagłówka.
+   Nagłówek gry ma tło --tusz (ciemne w trybie jasnym, jasne w ciemnym), więc w trybie jasnym stoi tam wersja
+   „ciemne” (jasne litery), w ciemnym „jasne”. Nagłówek z klasą .na-karcie (źródła, radio) ma tło karty: odwrotnie. */
+.logo .lg { display: block; height: 42px; width: auto; max-width: 100%; }
+.logo .lg-na-jasnym { display: none; }
+[data-tryb="ciemny"] .naglowek .logo .lg-na-ciemnym { display: none; }
+[data-tryb="ciemny"] .naglowek .logo .lg-na-jasnym { display: block; }
+.naglowek.na-karcie .logo .lg-na-ciemnym { display: none; }
+.naglowek.na-karcie .logo .lg-na-jasnym { display: block; }
+[data-tryb="ciemny"] .naglowek.na-karcie .logo .lg-na-ciemnym { display: block; }
+[data-tryb="ciemny"] .naglowek.na-karcie .logo .lg-na-jasnym { display: none; }
+.naglowek .logo { gap: 12px; }
+@media (max-width: 600px) { .logo .lg { height: 34px; } }
+
+/* ekran logowania: „Dwa piętra” na tle karty (jasne tło w trybie jasnym, ciemne w ciemnym) */
+.logo-start { display: block; margin: 4px auto 16px; }
+.logo-start img { display: block; margin: 0 auto; height: 150px; width: auto; max-width: 100%; }
+.logo-start .lg-na-ciemnym { display: none; }
+[data-tryb="ciemny"] .logo-start .lg-na-ciemnym { display: block; }
+[data-tryb="ciemny"] .logo-start .lg-na-jasnym { display: none; }
+
+/* pasek na pulpicie: znak w kafelku zamiast pionowego napisu */
+.pp-szyld img { display: block; width: 36px; height: 36px; transform: rotate(180deg); }
+.pp-szyld[role="img"] { width: 44px; padding: 4px 0; background: none; border: 0; box-shadow: none; }
+.pp-szyld .lg-na-ciemnym { display: none; }
+[data-tryb="ciemny"] .pp-szyld .lg-na-ciemnym { display: block; }
+[data-tryb="ciemny"] .pp-szyld .lg-na-jasnym { display: none; }
