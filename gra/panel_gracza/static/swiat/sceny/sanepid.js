@@ -18,7 +18,7 @@ export default function (R) {
       s += `<rect class="k1" x="712" y="200" width="20" height="60" fill="var(--g-biel)"/><rect x="718" y="224" width="8" height="32" fill="var(--strata)"/>` + R.t(722, 194, "+4°C", 12, { op: .8 });
       // tablica poziomów higieny
       const wybrany = widok(R).urzad?.higiena, poziomy = poziomyHigieny(R);
-      s += R.literki(996, 70, 214, 190, "HIGIENA", poziomy.length ? poziomy.map((p) => [`${p.id === wybrany ? "✓ " : p.odbior ? "" : "! "}${p.nazwa.toUpperCase()}`, p.krotko]) : [["–", ""]], 13)
+      s += R.literki(996, 70, 214, 190, "HIGIENA", poziomy.length ? poziomy.map((p) => [`${p.id === wybrany ? "✓ " : p.odbior ? "" : "! "}${p.id.toUpperCase()}`, p.krotko]) : [["–", ""]], 13)
         + R.kartka(852, 112, 130, 62, ["MANDAT", widelkiMandatu(R)], 2, 14);
       s += R.wieszak(1130, YP) + R.osoba("gosc-sasiadka", 180, 606, 0.82, "zwykla") + R.kosz(380, 566);
       s += R.doniczka(1150, 596, 1.1) + R.wycieraczka(60, 596, 120) + R.krzeslaRzad(900, 598, 2);
