@@ -15,6 +15,7 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 - Z62 · nowe logo wszędzie w grze (polecenie szefa 01.12 przez zwzt): pliki `zwzt/materialy/logo/eksport/` (poziome, „Dwa piętra”, mały znak, favicona; jasne i ciemne); nagłówek każdej strony, favicona i ikony 180/192, ekran logowania („Dwa piętra”), panel MG, /jak-grac, INSTRUKCJA.md/.pdf, README, karty drużyn, plakaty, wyniki; stare logo usunąć; 3 palety × jasny/ciemny w zrzutach; podgląd https://claude.ai/artifact/43FH9gebjw7GGGVACcCSYT
 
 ## Zaplanowane
+- Z63 · mechanika notowań giełdy i nagród pieniężnych ligi (dziś we wnętrzach „–”/„wkrótce”); po pilotażu, zakres do ustalenia z szefem (decyzja 02.12)
 - Z63 · wersje językowe gry: angielski (priorytet), potem francuski i niemiecki (dla zabawy); zlecił szef 02.12 w czacie Klapka trurl
 
 ### Lekkie poprawki

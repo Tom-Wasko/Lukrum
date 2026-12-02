@@ -335,3 +335,4 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - 2026-11-30 · Z7: ikona lokalu na mapie = wariant 3 „Rożen z mięsem” (lokal_rozen).
 - 2026-11-30 · Podróż 05: przed zamknięciem dokończyć Z59 (OSM, zrzuty z filią, lokal wypadku ważony ruchem).
 - 2026-11-30 · Z60: kara sanepidu, stawki VAT oraz katalogi bazaru, giełdy i redakcji dodać do danych ze źródłami.
+- 02.12 (szef): giełda i nagrody ligi bez mechaniki na pilota 7.12 („–”/„wkrótce”); mechanika jako Z63 po pilotażu.
