@@ -7,18 +7,24 @@ dziedziczą tę wersję. Adresy z wersją dostają `max-age=31536000, immutable`
 o nie przy kolejnych wejściach), adresy bez wersji `no-cache`. `graj` i `hostuj` uruchamiają
 serwer bez wbudowanej obsługi /static/, żeby szła tędy. Nagrania radia (`radio/*.mp3`) idą też
 kawałkami (nagłówek Range), żeby odtwarzacz mógł wrócić do miejsca, w którym przerwano
-słuchowisko.
+słuchowisko. Pliki tekstowe (JS, CSS, JSON, SVG) idą spakowane gzip (`lukrum/kompresja.py`).
 """
 
 import hashlib
+import mimetypes
+import os
+import posixpath
 import re
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.views import serve
 from django.http import HttpResponse
-from django.utils.cache import patch_cache_control
+from django.utils.cache import patch_cache_control, patch_vary_headers
 
+from .kompresja import przyjmuje_gzip, spakowany
+
+SPAKOWANE = (".js", ".css", ".json", ".svg", ".html", ".txt", ".map")
 _pamiec: dict = {}
 
 
@@ -69,8 +75,29 @@ def _kawalek(request, path):
     return odp
 
 
+def _gzip(request, path, odp):
+    """Ten sam plik tekstowy spakowany, gdy przeglądarka to przyjmuje; inaczej `odp` bez zmian."""
+    patch_vary_headers(odp, ["Accept-Encoding"])
+    if odp.status_code != 200 or not przyjmuje_gzip(request):
+        return odp
+    # `serve` już przyjął tę ścieżkę, więc plik istnieje i leży w katalogu statycznym
+    sciezka = finders.find(posixpath.normpath(path).lstrip("/"))
+    dane = spakowany(sciezka, os.path.getmtime(sciezka))
+    nowa = HttpResponse(dane, content_type=mimetypes.guess_type(sciezka)[0])
+    for naglowek in ("Content-Type", "Last-Modified", "Vary"):
+        if odp.has_header(naglowek):
+            nowa[naglowek] = odp[naglowek]
+    nowa["Content-Encoding"] = "gzip"
+    nowa["Content-Length"] = str(len(dane))
+    if plik := getattr(odp, "file_to_stream", None):
+        plik.close()
+    return nowa
+
+
 def widok(request, path):
     odp = _kawalek(request, path) or serve(request, path, insecure=True)
+    if path.endswith(SPAKOWANE):
+        odp = _gzip(request, path, odp)
     if path.endswith(".mp3"):
         odp["Accept-Ranges"] = "bytes"
     if re.match(r"^/static/v[0-9a-f]+/", request.path):
