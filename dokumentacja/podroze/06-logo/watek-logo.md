@@ -39,3 +39,37 @@
 - **Archi:** archi-lukrum
 
 ## Raport
+
+**Stan: zrobione.** Gałąź `worktree-podroz-06-logo`, commity `cd2e2ca` i `93d31a2` (plus commit raportu). Bez pushu.
+
+**Co zrobione**
+- Logo z `zwzt/materialy/logo/eksport/` skopiowane do `gra/panel_gracza/static/logo/` (z wersji ciemnych usunięte własne tło);
+  stary `static/favicon.svg`, serce w nagłówkach i reguły `.serce` usunięte.
+- Nagłówki: gracz, pulpit, MG, konta/logowanie, /jak-grac, /zrodla, nagrania w radiu; przełączanie wersji w `motywy/logo.css`.
+- Logowanie i start: „Dwa piętra”. Pasek pulpitu: sam znak zamiast pionowego napisu. Kartki drużyn: logo, w druku wersja jasna.
+- Favicony (svg, 16, 32, ico, apple-touch 180, 192) na każdej stronie. Manifestu w grze nie ma.
+- INSTRUKCJA.md (linia `<picture>`, strona „Jak grać” ją pomija), logo na wydruku, INSTRUKCJA.pdf przebudowana; oba README;
+  sekcja „Logo” w `dokumentacja/Wyglad.md`.
+- Ekrany wyników: logo mają w nagłówku strony. Osobnego generatora plakatów do druku nie znaleziono (jedyne drukowane
+  materiały z gry: kartki, instrukcja, strony źródeł i nagrań, które w druku ukrywają nagłówek).
+- Logo firm drużyn, silnik, dane gry i `zwzt/` bez zmian.
+
+**Dowody**
+- `pytest -q -p no:cacheprovider | tail` → `1093 passed in 426.48s (0:07:06)`
+- `ruff check .` → `All checks passed!`; `narzedzia/paczka.py --sprawdz` → `paczka aktualna`; `node --check` kartki.js, pulpit.js → `node-ok`
+- `git grep -c 'class="serce"' -- . ':!testy'` → pusto (kod 1)
+- Test: `gra/testy/aplikacja/test_logo.py`.
+- Zrzuty (18): `C:/Users/PC/Pulpit/lukrum/_robocze/06-logo/`. Kartki złożone z modułu `kartki.js` na przykładowych danych.
+  PDF nie obejrzany na oko (brak narzędzia do renderu stron); przebudowany bez błędu, warto zajrzeć na pierwszą stronę.
+
+**Kłopoty**
+- Zapis postępu do dziennika po commicie `93d31a2` dwa razy zwrócił `not found` (postęp i lista pracowników niezapisane).
+- `_robocze/logo/` w worktree (skrypty i kopia dokumentu dziennika) nie posprzątane: uprawnienia odmówiły usuwania.
+  Poza gitem, znika razem z worktree (tak samo testowa `gra/db.sqlite3`).
+
+**Propozycje (nie wdrożone)**
+- Napis „LUKRUM” w nagłówku paragonów (`pp-par-szyld`: `pulpit.js`, `dostawcy.js`, `inwestycje.js`) to tekst, nie stare logo;
+  można zamienić na logo, jeśli szef chce.
+- `dokumentacja/wiedza/wykaz-grafik-i-fontow.md` (wiersz `favicon.svg`) i ewentualnie strona /zrodla: dopisać pliki `static/logo/`
+  zamiast starej favicony (poza listą plików briefu).
+- Nieużywane reguły `.naglowek b` w `zrodla.html` i `nagrania_w_radiu.html`.
