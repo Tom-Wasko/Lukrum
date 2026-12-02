@@ -201,7 +201,7 @@ export function zasadyDostawcy(R, dostawca) {
 
 /** Poziomy higieny: [{ id, nazwa, koszt (napis za lokal za tydzień), mandat (dodatek do mandatu albo null), odbior }]. */
 export const poziomyHigieny = (R) => (katalogi(R).sanepid?.poziomy || []).map((p) => ({ id: p.id, nazwa: p.nazwa,
-  koszt: p.koszt_rundy ? `${zlGr(p.koszt_rundy)} za lokal na tydzień` : "bez kosztu", mandat: p.mandat ? zl(p.mandat) : null, odbior: p.odbior }));
+  krotko: zlGr(p.koszt_rundy || 0), koszt: p.koszt_rundy ? `${zlGr(p.koszt_rundy)} za lokal na tydzień` : "bez kosztu", mandat: p.mandat ? zl(p.mandat) : null, odbior: p.odbior }));
 /** Widełki mandatu sanepidu („300–3 000 zł”) albo „–”. */
 export function widelkiMandatu(R) {
   const s = katalogi(R).sanepid;
@@ -224,4 +224,52 @@ export function stawkiPodatkow(R) {
     vatZakupow: stawkiZWyjatkami(p?.vat_zasobow, p?.vat_zasobow_inne, (z) => z.toLowerCase()),
     pit: stawka(p?.pit_liniowy), zdrowotna: stawka(p?.zdrowotna),
   };
+}
+
+// ---- bazar: handel między drużynami (v.handel, silnik/rynek/handel.py) ----
+
+/** Cudze ogłoszenia z bieżącą ceną (prowadząca oferta albo wywoławcza) i stanem licytacji. */
+export function ogloszeniaBazaru(R) {
+  return (widok(R).handel?.ogloszenia || []).filter((o) => !o.moje).map((o) => {
+    const przebita = o.moja_oferta != null && !o.ja_prowadze;
+    return { kto: o.od_nazwa, co: o.co, cena: o.cena != null ? zlGr(o.cena) : `od ${zlGr(o.cena_min)}`, przebita,
+      stan: przebita ? "! oferta przebita" : o.ja_prowadze ? "▲ prowadzicie" : o.prowadzi_nazwa ? `prowadzi ${o.prowadzi_nazwa}` : "bez ofert" };
+  });
+}
+/** Zasady bazaru z widoku (limity z dane/zdarzenia/handel.yaml) jako napisy; „–”, gdy gra nie ma handlu. */
+export function zasadyBazaru(R) {
+  const h = widok(R).handel, l = h?.limity;
+  const p = (x) => (x == null ? "–" : proc(x, 0, 1));
+  return { rusza: h && !h.otwarty ? h.od_rundy : null, ogloszen: l ? String(l.maks_ogloszen) : "–",
+    wywolawcza: l ? `${p(l.cena_min)}–${p(l.cena_maks)} wartości` : "–", skok: l ? p(l.krok_przebicia) : "–" };
+}
+/** Ostatnie transakcje drużyny (v.handel.historia), najnowsze pierwsze. */
+export const transakcjeBazaru = (R) => (widok(R).handel?.historia || []).slice(0, 4).map((t) => ({ tydzien: t.runda, co: t.co,
+  opis: `${t.strona === "zakup" ? "kupno" : "sprzedaż"} za ${zlGr(t.cena)}` }));
+
+// ---- redakcja: ranking i wyniki tygodnia (v.ranking, v.karta_skumulowana, v.wyniki, v.historia) ----
+
+/** Tabela ligowa po ostatnim przeliczonym tygodniu: do `ile` miejsc, drużyna gracza zawsze w tabeli. */
+export function liga(R, ile = 5) {
+  const v = widok(R), rundy = v.ranking?.rundy || [], ost = rundy[rundy.length - 1];
+  const teraz = v.ranking?.miejsca?.[ost] || {}, przed = v.ranking?.miejsca?.[rundy[rundy.length - 2]] || {};
+  const wszystkie = Object.keys(teraz).sort((a, b) => teraz[a] - teraz[b]).map((f) => ({
+    miejsce: teraz[f], nazwa: v.marki?.[f]?.nazwa || f, wasza: f === v.firma,
+    punkty: v.karta_skumulowana?.[f] ? `${liczba(v.karta_skumulowana[f].punkty)} pkt` : "–",
+    znak: przed[f] == null ? "" : teraz[f] < przed[f] ? "▲" : teraz[f] > przed[f] ? "▼" : "=" }));
+  const gora = wszystkie.slice(0, ile), moja = wszystkie.find((w) => w.wasza);
+  if (moja && !gora.includes(moja)) gora[gora.length - 1] = moja;
+  return gora;
+}
+/** Świeży numer gazety: liczby ostatniego tygodnia. Wynik ukryty (samodzielna księgowość) albo brak danych → „–”. */
+export function gazeta(R) {
+  const v = widok(R), w = v.wyniki, h = v.historia || [];
+  const sprzedaz = Object.values(w?.sprzedaz || {});
+  const dochod = w?.kpir?.dochod_netto, przed = h.find((x) => x.runda === v.runda - 2)?.dochod_netto;
+  return { tydzien: w ? v.runda - 1 : null,
+    klienci: sprzedaz.length ? liczba(sprzedaz.reduce((a, x) => a + (x.sprzedaz || 0), 0)) : "–",
+    przychod: zl(w?.kpir?.przychody), dochod: zl(dochod),
+    znak: dochod == null || przed == null ? "" : dochod > przed ? "▲" : dochod < przed ? "▼" : "=",
+    punkty: w?.karta ? liczba(w.karta.punkty) : "–",
+    dzialy: Object.values(w?.karta?.dzialy || {}).map((d) => ({ nazwa: d.nazwa, punkty: d.punkty })) };
 }

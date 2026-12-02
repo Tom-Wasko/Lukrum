@@ -3,8 +3,11 @@
 // KOLEJNOSC: 96
 // Giełda handlu (decyzje `handel_wystaw`, `handel_licytuj`; funkcja handel; od tygodnia 6). Każdy stragan to ogłoszenie innej drużyny.
 // Limity z dane/zdarzenia/handel.yaml: najwyżej 5 ogłoszeń, cena wywoławcza i skok oferty wg zasad bazaru.
+import { ogloszeniaBazaru, transakcjeBazaru, zasadyBazaru } from "../cennik.js";
 export default function (R) {
-  const YP = 430, S = [["Rożen Express", "Tortilla ★★ × 3", "cena z ogłoszenia", "prowadzi najwyższa oferta"], ["Pita Pany", "Frytownica ★", "cena wywoławcza z ogłoszenia", "bez ofert"], ["Kebab u Koziołka", "Napój ★★ × 5", "cena wywoławcza z ogłoszenia", "! oferta przebita"]];
+  const YP = 430;
+  const stragany = (R) => { const o = ogloszeniaBazaru(R).slice(0, 3).map((x) => [x.kto, x.co, x.cena]), r = zasadyBazaru(R).rusza;
+    return [0, 1, 2].map((i) => o[i] || ["wolny stragan", r ? `rusza w tygodniu ${r}` : "bez ogłoszenia", "–"]); };
   const stragan = (x, i, [kto, co, od]) => `<path class="k" d="M${x + 110} ${YP - 10}v-190" stroke-width="5"/><path class="k3" d="M${x} ${YP - 196}q110-90 220 0z" fill="${R.KOL[i === 1 ? 4 : i]}"/>` + [0.25, 0.5, 0.75].map((f) => `<path d="M${x + 220 * f} ${YP - 196}q${(0.5 - f) * 60}-50 ${(0.5 - f) * 220}-66" fill="none" stroke="var(--papier)" stroke-width="3" opacity=".6"/>`).join("")
     + `<rect class="k3" x="${x + 10}" y="${YP - 80}" width="200" height="14" fill="var(--g-drewno2)"/><path class="k" d="M${x + 24} ${YP - 66}l-14 66M${x + 196} ${YP - 66}l14 66M${x + 60} ${YP - 66}l30 66M${x + 160} ${YP - 66}l-30 66" stroke-width="4"/>`
     + [0, 1, 2, 3].map((k) => `<rect class="k1" x="${x + 24 + k * 44}" y="${YP - 110 - (k % 2) * 8}" width="36" height="${30 + (k % 2) * 8}" fill="${R.KOL[(k + i) % 4]}"/>`).join("")
@@ -13,7 +16,7 @@ export default function (R) {
     id: "bazar", tytul: "Bazar", adres: "plac targowy (miejsce na mapie do ustalenia)", opis: "Plac targowy: trzy stragany pod parasolami z ogłoszeniami innych drużyn, własny stragan z pustym stołem, tablica Kupię / Sprzedam, licytator z dzwonkiem.",
     rysuj: (R) => {
       let s = `<rect width="1220" height="${YP}" fill="var(--g-niebo)"/>` + [0, 1, 2, 3, 4].map((i) => `<rect class="k" x="${i * 250 - 20}" y="${120 + (i % 2) * 40}" width="250" height="${YP - 120 - (i % 2) * 40}" fill="${["var(--g-sciana)", "var(--g-sciana2)", "var(--g-biel)"][i % 3]}"/>` + [0, 1, 2].map((k) => `<rect class="k1" x="${i * 250 + 10 + k * 70}" y="${170 + (i % 2) * 40}" width="36" height="50" fill="var(--g-szklo)"/>`).join("")).join("") + R.podloga("bruk", YP, "var(--g-podloga2)");
-      s += S.map((d, i) => stragan(50 + i * 260, i, d)).join("");
+      s += stragany(R).map((d, i) => stragan(50 + i * 260, i, d)).join("");
       // własny stragan: pusty stół, tabliczka
       s += `<path class="k" d="M970 ${YP - 10}v-190" stroke-width="5"/><path class="k3" d="M860 ${YP - 196}q110-90 220 0z" fill="var(--akcent)"/><rect class="k3" x="870" y="${YP - 80}" width="200" height="14" fill="var(--g-drewno2)"/><path class="k" d="M884 ${YP - 66}l-14 66M1056 ${YP - 66}l14 66" stroke-width="4"/><rect class="k" x="880" y="${YP - 176}" width="180" height="50" fill="var(--uwaga)"/>` + R.t(970, YP - 146, "TWÓJ STRAGAN", 15, { fill: "var(--g-czern)" }) + `<rect class="bez" x="890" y="${YP - 118}" width="160" height="36" stroke="var(--tusz)" stroke-width="2" stroke-dasharray="8 6"/>` + R.t(970, YP - 94, "wystaw towar albo sprzęt", 12, { f: "tekst", bez: true });
       // tablica Kupię / Sprzedam, waga szalkowa, licytator, kupujący
@@ -21,12 +24,16 @@ export default function (R) {
       s += `<path class="k" d="M330 560v-70M290 500h80" stroke-width="4"/><path class="k" d="M270 520h40l-6 14h-28zM350 512h40l-6 14h-28z" fill="var(--g-metal)"/><path class="k" d="M290 500v20M370 500v12"/>` + R.osoba("bywalec-papkin", 620, 606, 0.86) + `<path class="k" d="M664 470q0-18 14-18t14 18z" fill="var(--uwaga)"/><path class="k" d="M678 452v-10"/>` + R.osoba("gosc-sasiadka", 180, 606, 0.8) + R.osoba("gosc-student", 880, 606, 0.8, "zwykla");
       return s;
     },
-    punkty: [
-      { x: 44, y: 150, w: 790, h: 290, et: "Okazje", stan: "!", opisStanu: "ktoś przebił Waszą ofertę", teczka: { tytul: "Ogłoszenia innych drużyn", okruszek: "stragany", wstep: "Licytacja jest jawna i trwa cały tydzień. Kolejna oferta musi przebić prowadzącą o minimalny skok z zasad licytacji. Wygrywa najwyższa przy zamknięciu tygodnia.",
-        pola: S.map(([kto, co, od, stan]) => [`${kto}: ${co}`, od, stan]).concat([["Twoja oferta", "kwota"]]), decyzje: ["handel_licytuj"], ekran: "handel", funkcja: "handel" } },
-      { x: 854, y: 150, w: 232, h: 290, et: "Twój stragan", teczka: { tytul: "Wystaw towar albo sprzęt", okruszek: "własny stragan", wstep: "Liczba ogłoszeń i widełki ceny wywoławczej wynikają z zasad bazaru. Licytacja w następnym tygodniu.", pola: [["Co", "Napój ★★ ▾"], ["Ile opakowań", "2"], ["Cena wywoławcza", "wpisz ▾"]], decyzje: ["handel_wystaw"], ekran: "handel", funkcja: "handel" } },
-      { x: 1094, y: 190, w: 112, h: 150, et: "Zakończone", gdzie: "prawy-brzeg", teczka: { tytul: "Zakończone transakcje", okruszek: "tablica", wstep: "Co kto kupił i za ile. Obie strony dostały fakturę.", pola: [["Tydzień 6: Pita mrożona ★ × 2", "sprzedano"]], ekran: "handel (historia)", funkcja: "handel" } },
-    ],
+    punkty: (R) => {
+      const o = ogloszeniaBazaru(R), z = zasadyBazaru(R), t = transakcjeBazaru(R), przebite = o.some((x) => x.przebita);
+      const teraz = z.rusza ? `Bazar rusza w tygodniu ${z.rusza}.` : o.length ? `Teraz na straganach: ${o.slice(0, 3).map((x) => `${x.kto}: ${x.co}, ${x.cena}`).join("; ")}${o.length > 3 ? ` i jeszcze ${o.length - 3}` : ""}.` : "Na straganach nie ma dziś cudzych ogłoszeń.";
+      return [
+        { x: 44, y: 150, w: 790, h: 290, et: "Okazje", ...(przebite ? { stan: "!", opisStanu: "ktoś przebił Waszą ofertę" } : {}), teczka: { tytul: "Ogłoszenia innych drużyn", okruszek: "stragany", wstep: `Licytacja jest jawna i trwa cały tydzień. Kolejna oferta musi przebić prowadzącą o co najmniej ${z.skok}. Wygrywa najwyższa przy zamknięciu tygodnia. ${teraz}`,
+          pola: o.length ? o.map((x) => [`${x.kto}: ${x.co}`, x.cena, x.stan]) : [["Ogłoszenia", "–"]], decyzje: ["handel_licytuj"], ekran: "handel", funkcja: "handel" } },
+        { x: 854, y: 150, w: 232, h: 290, et: "Twój stragan", teczka: { tytul: "Wystaw towar albo sprzęt", okruszek: "własny stragan", wstep: `Cena wywoławcza: ${z.wywolawcza}. Najwięcej ogłoszeń w tygodniu: ${z.ogloszen}. Licytacja w następnym tygodniu.`, pola: [["Cena wywoławcza", z.wywolawcza], ["Ogłoszeń na tydzień", z.ogloszen]], decyzje: ["handel_wystaw"], ekran: "handel", funkcja: "handel" } },
+        { x: 1094, y: 190, w: 112, h: 150, et: "Zakończone", gdzie: "prawy-brzeg", teczka: { tytul: "Zakończone transakcje", okruszek: "tablica", wstep: `Co kto kupił i za ile. Obie strony dostały fakturę. ${t.length ? `Ostatnio, tydzień ${t[0].tydzien}: ${t[0].co}, ${t[0].opis}.` : "Nie ma jeszcze żadnej transakcji."}`, pola: t.length ? t.map((x) => [`Tydzień ${x.tydzien}: ${x.co}`, x.opis]) : [["Transakcje", "brak"]], ekran: "handel (historia)", funkcja: "handel" } },
+      ];
+    },
     osoby: [{ x: 620, stopy: 606, s: 0.86, imie: "Licytator", tekst: "Kto da więcej? Nadwyżka u jednych to okazja dla drugich.", powitanie: true }],
   };
 }
