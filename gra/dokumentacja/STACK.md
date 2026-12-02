@@ -149,6 +149,21 @@ cd gra
 - Historia liniowa na `main`: jeden commit na skończoną część etapu, a postęp w `dokumentacja/Stan.md`. Zasady pracy agentów
   opisuje `AGENTS.md`.
 
+## Wczytywanie przy słabej sieci (Z61)
+- **Kompresja gzip** (biblioteka standardowa, bez nowych zależności). Strony i API: `lukrum.kompresja.Kompresja`
+  (GZipMiddleware Django ograniczony do typów tekstowych). Pliki statyczne `.js .css .json .svg .html .txt .map .xml`:
+  `lukrum/statyczne.py` pakuje je poziomem 9 raz na wersję pliku i trzyma w pamięci. Nagrania radia i fonty woff2 idą
+  bez zmian. Brotli nie ma: wymagałby nowej zależności.
+- **Długa pamięć przeglądarki:** adresy `/static/v<wersja>/…` mają `max-age=31536000, immutable`.
+- **Fonty:** pliki woff2 są przycięte do łaciny (U+0000–017F), interpunkcji i znaczków z tekstów gry. Po dodaniu albo
+  podmianie fontu: `python -X utf8 narzedzia/fonty.py` (potrzebne `pip install fonttools brotli`, tylko na komputerze,
+  na którym się przycina), potem sprawdzić `unicode-range` w `static/fonty/fonty.css`.
+- **Grafiki:** same SVG z generatora (`narzedzia/grafiki/`), już bez zbędnych odstępów; ręczne odchudzanie dawało
+  poniżej 0,2%, więc wystarcza gzip. Pierwsze wejście na mapę ich nie pobiera.
+- **Pomiar** (serwer z `LUKRUM_DEBUG=0` w tle, Chrome na tym komputerze):
+  `python -X utf8 narzedzia/pomiar.py --port 8793 --sciezka "/gra/<gra>/<firma>" [--siec fast3g] [--pliki]`.
+  Wynik: czas do narysowanej mapy przy pustej pamięci przeglądarki (średnia z 3 prób) i bajty przez sieć.
+
 ## Paczka panelu (Z39)
 - Panel ładuje ok. 75 modułów ES. Dla szybszego wczytania przez link (`hostuj`) jest **paczka**: wszystkie moduły
   w jednym pliku `panel_gracza/static/paczka/app.min.js` (esbuild, ESM, minifikacja), **commitowana do repozytorium**
