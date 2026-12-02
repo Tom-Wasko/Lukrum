@@ -1,6 +1,6 @@
-# Podróż 06: logo, liczby, wczytywanie
+# Podróż 06: logo, liczby, wczytywanie, angielski
 Start: 2026-12-01 · tryb: komp · gałąź: `main`
-Zadania: Z62, Z60, Z61
+Zadania: Z62, Z60, Z61, Z64 (dodane 02.12, podróż wznowiona po zamknięciu)
 
 ## Cel
 Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze źródłami; szybsze wczytywanie przy słabej sieci (przed lekcją 7.12).
@@ -17,6 +17,11 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 - [x] Mniej bajtów, kompresja działa (Z61)
 - [x] Czas przy 3G przed/po (Z61)
 - [x] Pełne testy zielone, `ruff` czysty
+- [ ] Gracz przełącza język w ustawieniach (Z64)
+- [ ] Cała gra gracza po angielsku (Z64)
+- [ ] Tryb polski bez zmian (Z64)
+- [ ] Instrukcja po angielsku (Z64)
+- [ ] Pokrycie tłumaczeń zmierzone, testy zielone (Z64)
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |
@@ -24,9 +29,12 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 | logo | wyko | `watek-logo.md` | scalony 02.12 |
 | liczby | wyko | `watek-liczby.md` | scalony 02.12 |
 | wczytywanie | wyko | `watek-wczytywanie.md` | scalony 02.12 |
+| jezyk | wyko | `watek-jezyk.md` | w toku |
+| tresci-en | wyko | `watek-tresci-en.md` | w toku |
+| instrukcja-en | wyko | `watek-instrukcja-en.md` | w toku |
 
 ## Podsumowanie
-Zamknięta 2026-12-02 (decyzja szefa).
+Zamknięta 2026-12-02 (decyzja szefa), wznowiona tego samego dnia dla Z64 (angielski na pilotaż 7.12).
 - **Zrobione:** Z62 (nowe logo w nagłówkach, faviconie, ikonach, na logowaniu, kartkach, w instrukcji i README),
   Z61 (gzip i przycięte fonty: „Fast 3G” 12,71 → 5,03 s, 2275 → 897 KB), Z60 (kwoty z danych gry w sanepidzie, ratuszu,
   hurtowniach w rundzie 1, bazarze i redakcji). Pełne testy po scaleniu: 1105 passed, `ruff` czysty.

@@ -6,6 +6,7 @@ Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej 
 majster) w nawiasach: numer z listy szefa albo „m” (majster).
 
 ## W toku
+- Z64 · wersje językowe gry: angielski (priorytet), potem francuski i niemiecki (dla zabawy); zlecił szef 02.12 w czacie Klapka trurl; 02.12: angielski na pilotaż 7.12, wybór języka przez gracza, realia z objaśnieniem
 
 ## Następnie
 
@@ -13,7 +14,6 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 
 ## Zaplanowane
 - Z63 · mechanika notowań giełdy i nagród pieniężnych ligi (dziś we wnętrzach „–”/„wkrótce”); po pilotażu, zakres do ustalenia z szefem (decyzja 02.12)
-- Z64 · wersje językowe gry: angielski (priorytet), potem francuski i niemiecki (dla zabawy); zlecił szef 02.12 w czacie Klapka trurl
 
 ### Lekkie poprawki
 

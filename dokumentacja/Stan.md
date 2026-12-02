@@ -3,7 +3,7 @@ Archi żył: 2026-12-02 20:40
 Tryb: komp od 17:17
 
 ## Podróż
-Brak podróży w toku (06-logo zamknięta 02.12; dalej: pilotaż 7.12, potem Z63, Z64).
+06-logo wznowiona 02.12 dla Z64 (angielski na 7.12). Wątki w toku: `06/jezyk`, `06/tresci-en`, `06/instrukcja-en` (wyko).
 
 ## Czeka na szefa
 - Przed 7.12: zmierzyć grę przez link hostuj (`gra/narzedzia/pomiar.py --baza <link>`), bo sesja wyko nie miała sieci.

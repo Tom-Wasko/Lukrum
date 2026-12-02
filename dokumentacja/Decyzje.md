@@ -336,3 +336,5 @@ Wygląd tych elementów: [Wygląd](Wyglad.md). Kolejność prac: [Zadania](Zadan
 - 2026-11-30 · Podróż 05: przed zamknięciem dokończyć Z59 (OSM, zrzuty z filią, lokal wypadku ważony ruchem).
 - 2026-11-30 · Z60: kara sanepidu, stawki VAT oraz katalogi bazaru, giełdy i redakcji dodać do danych ze źródłami.
 - 02.12 (szef): giełda i nagrody ligi bez mechaniki na pilota 7.12 („–”/„wkrótce”); mechanika jako Z63 po pilotażu.
+- 02.12 (szef): Z64 w podróży 06; na 7.12 angielski; cała gra gracza; każdy gracz wybiera język sam; nazwy z Lublina po polsku, instytucje z objaśnieniem.
+- 02.12 (Archi): tłumaczenie warstwą w przeglądarce (słowniki JSON, źródła po polsku, tryb pl bez zmian); 3 wyko: jezyk, tresci-en, instrukcja-en.
