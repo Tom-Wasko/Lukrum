@@ -1,5 +1,5 @@
 # Zadania
-Następny numer: Z63
+Następny numer: Z64
 
 Kolejność ustalona 22.11: najpierw lekkie poprawki, potem ważne, potem mniej ważne. Zrobione dawniej:
 `historia/postep.md`. Pytania do zadań: `Stan.md`, „Czeka na szefa”. Uwagi z gier testowych 20 i 22.11 (szef,
@@ -13,6 +13,7 @@ majster) w nawiasach: numer z listy szefa albo „m” (majster).
 ## Zrobione w tej podróży
 
 ## Zaplanowane
+- Z63 · wersje językowe gry: angielski (priorytet), potem francuski i niemiecki (dla zabawy); zlecił szef 02.12 w czacie Klapka trurl
 - Z61 · szybsze wczytywanie przy słabej sieci: przy 3G dominuje rozmiar (ok. 2,4 MB grafik, fontów, stylów), nie liczba plików; odchudzić grafiki i włączyć kompresję odpowiedzi; zmierzyć przez link hostuj (nie był mierzony)
 - Z60 · liczby we wnętrzach bez danych: kara sanepidu i stawki VAT (ratusz, sanepid), katalogi bazaru, giełdy i redakcji; ceny dostawców w rundzie 1 puste („–”). do YAML ze `zrodlo` (decyzja szefa 30.11: tak, ze źródłami)
 
