@@ -21,7 +21,7 @@
 
 /* pasek na pulpicie: znak w kafelku zamiast pionowego napisu */
 .pp-szyld img { display: block; width: 36px; height: 36px; transform: rotate(180deg); }
-.pp-szyld { width: 44px; padding: 4px 0; background: none; border: 0; box-shadow: none; }
+.pp-szyld[role="img"] { width: 44px; padding: 4px 0; background: none; border: 0; box-shadow: none; }
 .pp-szyld .lg-na-ciemnym { display: none; }
 [data-tryb="ciemny"] .pp-szyld .lg-na-ciemnym { display: block; }
 [data-tryb="ciemny"] .pp-szyld .lg-na-jasnym { display: none; }

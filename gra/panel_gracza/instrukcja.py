@@ -34,7 +34,7 @@ def _bloki(linie: list[str], spis: list[dict]) -> str:
     wynik, i = [], 0
     while i < len(linie):
         w = linie[i]
-        if not w.strip():
+        if not w.strip() or w.startswith("<picture>"):   # logo w pliku .md; strona ma własne
             i += 1
         elif m := re.match(r"(#{1,3}) (.+)", w):
             poziom, tekst = len(m[1]), m[2].strip()

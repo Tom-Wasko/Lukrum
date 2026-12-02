@@ -58,6 +58,20 @@ Cztery rodzaje: opinie o cenie i smaku, plotki z miasta, propozycje i kłopoty, 
 ## Jeszcze niewdrożone z ustalonego
 Lista (dźwięk, pora dnia we wnętrzach, wizyty wujka, pełne wnętrza poza kebabem) jest w [Zadania](Zadania.md), etap 3.
 
+## Logo
+Pliki: `gra/panel_gracza/static/logo/` (kopie z `zwzt/materialy/logo/eksport/`; źródło: `zwzt/materialy/logo/zrodla/eksport.py`).
+Wersje „jasne” są na jasne tło, „ciemne” na ciemne; przełącza je `motywy/logo.css` razem z trybem.
+
+| Gdzie | Która wersja |
+|---|---|
+| nagłówek każdej strony, kartki drużyn, instrukcja (PDF), README | poziome (`lukrum-poziome-*`); w druku zawsze jasne |
+| ekran logowania i startowy | „Dwa piętra” (`lukrum-dwa-pietra-*`) |
+| pasek pulpitu | sam znak (`lukrum-znak-*`) |
+| karta przeglądarki, ikona na telefonie | `lukrum-favicon*`, `favicon.ico`, `lukrum-znak-jasny-180/192.png` |
+
+W nagłówku gry tło jest odwrócone względem trybu (kolor `--tusz`), więc w trybie jasnym stoi tam wersja „ciemne”.
+Logo to zawsze plik z `alt="LUKRUM"`, nie napis ani rysunek wpisany w kod. Logo firm drużyn to osobna rzecz.
+
 ## Grafiki
 Własne płaskie grafiki SVG bez wpisanych kolorów (zmienne CSS i `currentColor`). Spis i zasady użycia:
 `panel_gracza/static/grafiki/README.md`. Generator: `narzedzia/grafiki/`. Żadna grafika nie

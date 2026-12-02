@@ -53,3 +53,9 @@ def test_wyrenderowane_strony_publiczne_maja_logo(client):
         html = client.get(adres).content.decode()
         assert "logo/lukrum-poziome-jasne.svg" in html and "logo/lukrum-favicon.svg" in html, adres
         assert 'class="serce"' not in html, adres
+
+
+def test_instrukcja_ma_logo_na_wydruku_a_linia_z_obrazem_nie_trafia_do_tresci(client):
+    assert (GRA / "INSTRUKCJA.md").read_text(encoding="utf-8").count("<picture>") == 1
+    html = client.get("/jak-grac").content.decode()
+    assert 'class="logo-druk"' in html and "&lt;picture&gt;" not in html and "<picture>" not in html

@@ -1,5 +1,7 @@
 # LUKRUM
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="panel_gracza/static/logo/lukrum-poziome-ciemne.svg"><img src="panel_gracza/static/logo/lukrum-poziome-jasne.svg" alt="LUKRUM" width="320"></picture>
+
 **LUKRUM** (z łac. *lucrum*, czyli zysk) to przeglądarkowa symulacja biznesowa dla szkół średnich. Drużyny uczniów
 prowadzą kebaby na wspólnej mapie Lublina. Każda runda to tydzień: drużyny ustalają menu i ceny, zamawiają towar,
 zatrudniają ludzi, biorą kredyty, rozliczają podatki i reklamują się. Konkurują przy tym ze sobą i z botami.

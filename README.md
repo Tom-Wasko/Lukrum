@@ -1,5 +1,7 @@
 # LUKRUM
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="gra/panel_gracza/static/logo/lukrum-poziome-ciemne.svg"><img src="gra/panel_gracza/static/logo/lukrum-poziome-jasne.svg" alt="LUKRUM" width="320"></picture>
+
 Przeglądarkowa symulacja biznesowa dla szkół średnich: drużyny uczniów prowadzą kebaby na mapie Lublina,
 a nauczyciel jako mistrz gry prowadzi rundy. Pomoc do lekcji WOS i podstaw przedsiębiorczości; projekt
 na konkurs „Zwolnieni z Teorii”. Opis gry: [`gra/README.md`](gra/README.md).
