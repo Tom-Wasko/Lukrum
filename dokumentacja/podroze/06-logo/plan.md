@@ -26,3 +26,11 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 | wczytywanie | wyko | `watek-wczytywanie.md` | scalony 02.12 |
 
 ## Podsumowanie
+Zamknięta 2026-12-02 (decyzja szefa).
+- **Zrobione:** Z62 (nowe logo w nagłówkach, faviconie, ikonach, na logowaniu, kartkach, w instrukcji i README),
+  Z61 (gzip i przycięte fonty: „Fast 3G” 12,71 → 5,03 s, 2275 → 897 KB), Z60 (kwoty z danych gry w sanepidzie, ratuszu,
+  hurtowniach w rundzie 1, bazarze i redakcji). Pełne testy po scaleniu: 1105 passed, `ruff` czysty.
+- **Odłożone / nowe:** Z63 mechanika giełdy i nagród ligi (po pilotażu). Pomiar przez link hostuj czeka na szefa.
+- **Propozycje wyko (niewdrożone):** logo na paragonach, wykaz grafik z plikami logo, `teczka.pola` we wnętrzach,
+  stan VAT w ratuszu z widoku, leniwe wczytywanie wykresów i rzadkich zakładek.
+- **Koszt (tokeny ważone, od 01.12):** Archi 3,4 mln, wyko 5,5 mln (liczby 2,8, logo 1,6, wczytywanie 1,1); razem 8,9 mln.
