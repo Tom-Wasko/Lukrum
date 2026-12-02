@@ -14,8 +14,8 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 - [x] 3 palety × jasny/ciemny w zrzutach
 - [ ] Sanepid, ratusz, hurtownie z kwotami (Z60)
 - [ ] Nowe liczby w YAML ze źródłem (Z60)
-- [ ] Mniej bajtów, kompresja działa (Z61)
-- [ ] Czas przy 3G przed/po (Z61)
+- [x] Mniej bajtów, kompresja działa (Z61)
+- [x] Czas przy 3G przed/po (Z61)
 - [ ] Pełne testy zielone, `ruff` czysty
 
 ## Wątki
@@ -23,6 +23,6 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 |---|---|---|---|
 | logo | wyko | `watek-logo.md` | scalony 02.12 |
 | liczby | wyko | `watek-liczby.md` | w toku |
-| wczytywanie | wyko | `watek-wczytywanie.md` | w toku |
+| wczytywanie | wyko | `watek-wczytywanie.md` | scalony 02.12 |
 
 ## Podsumowanie
