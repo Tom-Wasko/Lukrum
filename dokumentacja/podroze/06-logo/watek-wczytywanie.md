@@ -36,3 +36,56 @@
 - **Archi:** archi-lukrum
 
 ## Raport
+Zrobione (2.12). Gałąź `worktree-podroz-06-wczytywanie`, bez pusha.
+
+### Wyniki
+Mapa nowej gry, serwer z `LUKRUM_DEBUG=0`, pusta pamięć przeglądarki, średnia z 3 prób (`narzedzia/pomiar.py`):
+
+| | przed | po |
+|---|---|---|
+| lokalnie | 0,90 s | 0,70 s |
+| „Fast 3G” (150 ms, 200 kB/s) | 12,71 s | 5,03 s |
+| przez sieć (31 żądań) | 2275 KB | 897 KB |
+| `app.min.js` przez sieć | 954 KB | 322 KB |
+| `mapa/lublin.json` przez sieć | 348 KB | 136 KB |
+| fonty, wszystkie pliki woff2 na dysku | 455 756 B | 393 716 B |
+
+Przez link `hostuj`: **nie zmierzone** (sesja bez sieci, w worktree nie ma `cloudflared`). Nie sprawdzałem, czy
+Cloudflare sam coś pakował, więc zysku przez link nie zakładam równego temu z tabeli. Do sprawdzenia przed 7.12:
+`python -X utf8 narzedzia/pomiar.py --baza <adres linku> --sciezka "/gra/<gra>/<firma>"` (przy logowaniu przez link
+może być potrzebne konto testowe).
+
+### Co zmienione
+- **gzip** bez nowych zależności: `lukrum/kompresja.py` (strony i API, tylko typy tekstowe), `lukrum/statyczne.py`
+  (pliki tekstowe, poziom 9, raz na wersję pliku), jedna linia w `settings.py`. mp3 i woff2 bez zmian.
+- **brotli** pominięty: nie ma go w venv, a serwer szkoły potrzebowałby nowej zależności.
+- **Długa pamięć** dla `/static/v<wersja>/` była już wcześniej; bez zmian.
+- **Fonty** przycięte (`narzedzia/fonty.py`), `unicode-range` plików latin-ext w `fonty.css` zawężone. Żaden znak
+  używany w plikach gry, który był w foncie, nie wypadł (porównanie z wersją sprzed zmiany). Do przycinania użyłem
+  fontTools z systemowego Pythona i brotli z node (jednorazowa zaślepka, nie ma jej w repo); gra tego nie wymaga.
+- **Grafiki** bez zmian: to same SVG, już ciasno zapisane; odchudzenie dawało 92 297 → 92 171 B po gzip. Sam gzip:
+  548 044 → 92 297 B. Przy wejściu na mapę nie są pobierane.
+- **Pomiar:** `narzedzia/pomiar.py`; opis w `STACK.md`, polecenie w `AGENTS.md`. README bez zmian (uruchamianie to samo).
+
+### Zrzuty
+`C:/Users/PC/Pulpit/lukrum/_robocze/06-wczytywanie/`: `przed-mapa.png`, `po-mapa.png`, `przed-wnetrze.png`,
+`po-wnetrze.png` (bar jasny). Oglądane: różnic nie widać; porównanie pikseli (próg 16/255): 0,000% w obu.
+
+### Dowody
+- pełne testy: `python -X utf8 -m pytest -q -p no:cacheprovider` → `1091 passed in 417.22s (0:06:57)`
+- nowe testy: `testy/aplikacja/test_kompresja.py` (`Content-Encoding`, 304, mp3/woff2, strona i API)
+- `python -m ruff check .` → `All checks passed!`
+- `narzedzia/paczka.py --sprawdz` → `paczka aktualna`
+- `node --check` na kopii `app.min.js` → `node --check OK` (żadnego modułu JS nie zmieniałem)
+
+### Uwagi
+- **Niesprzątnięte:** usunięcie plików roboczych zostało dwa razy odrzucone przez uprawnienia sesji, więc dalej nie
+  próbowałem. W worktree zostały (poza gitem): `_robocze/wczytywanie/` (skrypty, logi), `gra/db.sqlite3` i
+  `gra/lokalne.json` (gry pomiarowe). Znikną razem z worktree albo można je usunąć ręcznie. Serwer zatrzymany.
+- Dziennik: zapis postępu (`db_write`) za każdym razem zwracał `not found`, więc ten wątek nie ma wpisów w panelu.
+- Konfliktów z wątkami `logo` i `liczby` w plikach nie przewiduję: szablonów, logo, `dane/` i scen nie ruszałem.
+
+### Propozycje (nie wdrożone)
+- `chart.umd.min.js` (68 KB po gzip) wczytywać dopiero przy pierwszym wykresie.
+- Podzielić paczkę (322 KB po gzip): rzadkie zakładki doładowywane później.
+- Uprościć `mapa/lublin.json` (136 KB po gzip) albo font Caveat (73 KB, największy z fontów).
