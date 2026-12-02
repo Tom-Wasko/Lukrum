@@ -2,6 +2,7 @@
 // TYTUL: Sanepid (gabinet inspektora: próbki, tablica poziomów higieny) | Urzędy
 // KOLEJNOSC: 71
 // Poziom higieny (decyzja `higiena`, dane/zdarzenia/urzad.yaml: brak, podstawowa, firma, haccp) i kontrole. Inspektor Pimko (aluzja).
+import { poziomyHigieny, widelkiMandatu, widok, zlGr } from "../cennik.js";
 export default function (R) {
   const YP = 400;
   return {
@@ -21,12 +22,19 @@ export default function (R) {
       s += R.doniczka(1150, 596, 1.1) + R.wycieraczka(60, 596, 120) + R.krzeslaRzad(900, 598, 2);
       return s;
     },
-    punkty: [
-      { x: 1004, y: 64, w: 202, h: 202, et: "Poziom higieny", teczka: { tytul: "Wybierz poziom higieny", okruszek: "tablica", wstep: "Wyższy poziom kosztuje co tydzień, ale zmniejsza ryzyko mandatu i zatrucia. <b class=\"strata\">! Poziom „brak”: sanepid nie odbierze lokalu.</b>",
-        pola: [["Brak: sprzątamy, jak się pobrudzi", "bez kosztu", "mandat przy prawie każdej kontroli; lokal nie przejdzie odbioru"], ["Podstawowa: mop i grafik na lodówce", "wybrana ✓"], ["Firma sprzątająca", "koszt tygodniowy"], ["HACCP: procedury i szkolenie", "koszt tygodniowy"]], decyzje: ["higiena"], ekran: "sanepid", funkcja: "urzedy" } },
-      { x: 650, y: 280, w: 340, h: 256, et: "Kontrole", stan: "!", opisStanu: "mandat w poprzednim tygodniu", teczka: { tytul: "Protokoły kontroli i mandaty", okruszek: "biurko inspektora", wstep: "Co inspektor znalazł i ile to kosztowało.", pola: [["Tydzień 5: kontrola planowa", "! mandat", "przeterminowany towar w chłodni"], ["Tydzień 4: odbiór lokalu", "✓ bez uwag"]], ekran: "sanepid (historia)", funkcja: "urzedy" } },
-      { x: 404, y: 84, w: 242, h: 322, et: "Świeżość towaru", odsyla: { kto: "Inspektor", tekst: "Co leży w chłodni i do kiedy jest ważne, zobaczą Państwo u siebie, na zapleczu.", stan: "Przeterminowane w tym tygodniu: 2 opakowania", miejsce: "Mój kebab" } },
-    ],
+    punkty: (R) => {
+      const U = widok(R).urzad, poziomy = poziomyHigieny(R), wybrany = U?.higiena;
+      const kontrole = [...(U?.kontrole || [])].reverse().slice(0, 4), ostatni = kontrole[0]?.mandat > 0;
+      const higiena = poziomy.length ? poziomy.map((p) => [`${p.nazwa}${p.id === wybrany ? " ✓ wybrana" : ""}`, p.koszt,
+        [p.mandat ? `! do mandatu dochodzi ${p.mandat}` : "", p.odbior ? "" : "lokal nie przejdzie odbioru"].filter(Boolean).join("; ") || undefined]) : [["Poziomy higieny", "–"]];
+      const protokoly = [["Mandat z kontroli", widelkiMandatu(R), "zależy od przeterminowanego towaru, wynajętej chłodni i higieny"],
+        ...(kontrole.length ? kontrole.map((k) => [`Tydzień ${k.runda}`, k.mandat > 0 ? `! mandat ${zlGr(k.mandat)}` : "✓ bez mandatu"]) : [["Kontrole do tej pory", "brak"]])];
+      return [
+        { x: 1004, y: 64, w: 202, h: 202, et: "Poziom higieny", teczka: { tytul: "Wybierz poziom higieny", okruszek: "tablica", wstep: "Wyższy poziom kosztuje co tydzień, ale zmniejsza ryzyko mandatu i zatrucia. <b class=\"strata\">! Poziom „brak”: sanepid nie odbierze lokalu.</b>", pola: higiena, decyzje: ["higiena"], ekran: "sanepid", funkcja: "urzedy" } },
+        { x: 650, y: 280, w: 340, h: 256, et: "Kontrole", ...(ostatni ? { stan: "!", opisStanu: "ostatnia kontrola skończyła się mandatem" } : {}), teczka: { tytul: "Protokoły kontroli i mandaty", okruszek: "biurko inspektora", wstep: "Co inspektor znalazł i ile to kosztowało.", pola: protokoly, ekran: "sanepid (historia)", funkcja: "urzedy" } },
+        { x: 404, y: 84, w: 242, h: 322, et: "Świeżość towaru", odsyla: { kto: "Inspektor", tekst: "Co leży w chłodni i do kiedy jest ważne, zobaczą Państwo u siebie, na zapleczu.", miejsce: "Mój kebab" } },
+      ];
+    },
     osoby: [{ x: 800, stopy: 540, s: 1.05, h: 130, imie: "Inspektor Pimko", tekst: "Czysto? To się okaże. Zapowiadam się rzadko, przychodzę częściej.", powitanie: true }],
   };
 }

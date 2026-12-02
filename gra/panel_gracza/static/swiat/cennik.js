@@ -124,17 +124,22 @@ export const dekorGrupa = (R, grupa) => {
 
 // ---- dostawcy (ceny i gazetka rundy z widoku drużyny: v.ceny_dostawcow, v.gazetki) ----
 
-/** Cena opakowania składnika u dostawcy w tej rundzie (jakość 1–3) albo null (np. runda 1: ceny jeszcze nie ma). */
-export const cenaDostawcy = (R, dostawca, zasob, jakosc = 2) => widok(R).ceny_dostawcow?.[dostawca]?.[zasob]?.[jakosc] ?? null;
+/** Oferta rundy; w rundzie 1 (bez zakupów) cennik startowy z v.cennik_startowy. */
+const oferta = (R) => {
+  const v = widok(R), s = v.cennik_startowy;
+  return s ? { ceny: s.ceny, gazetki: s.gazetki, info: s.info } : { ceny: v.ceny_dostawcow, gazetki: v.gazetki, info: v.dostawcy_info };
+};
+/** Cena opakowania składnika u dostawcy (jakość 1–3) albo null (dostawca bez oferty). */
+export const cenaDostawcy = (R, dostawca, zasob, jakosc = 2) => oferta(R).ceny?.[dostawca]?.[zasob]?.[jakosc] ?? null;
 /** Cena z groszami do napisu na cenówce („42,32”) albo „–”. */
 export const cenaNapis = (x) => (x == null ? "–" : liczba(x, 2, 2));
 /** Najniższa cena (wszystkie jakości) wśród składników u dostawcy albo null. */
 export function najnizszaCena(R, dostawca, zasoby) {
-  const w = zasoby.flatMap((z) => Object.values(widok(R).ceny_dostawcow?.[dostawca]?.[z] || {}));
+  const w = zasoby.flatMap((z) => Object.values(oferta(R).ceny?.[dostawca]?.[z] || {}));
   return w.length ? Math.min(...w) : null;
 }
 /** Gazetka dostawcy: [[składnik, rabat 0–1], …] od największego rabatu. */
-export const gazetkaDostawcy = (R, dostawca) => Object.entries(widok(R).gazetki?.[dostawca] || {}).sort((a, b) => b[1] - a[1]);
+export const gazetkaDostawcy = (R, dostawca) => Object.entries(oferta(R).gazetki?.[dostawca] || {}).sort((a, b) => b[1] - a[1]);
 /** Rabat jako napis z minusem: 0.25 → „−25%”; bez rabatu „–”. */
 export const rabatNapis = (r) => (r == null ? "–" : `−${Math.round(r * 100)}%`);
 
@@ -186,8 +191,37 @@ export function serwisySprzetu(R, nazwa) {
 
 /** Zasady dowozu dostawcy: koszt dowozu, próg darmowego, minimalne zamówienie (napisy; „–”, gdy brak danych). */
 export function zasadyDostawcy(R, dostawca) {
-  const i = widok(R).dostawcy_info?.[dostawca];
+  const i = oferta(R).info?.[dostawca];
   if (!i) return { dowoz: "–", darmowa: "–", minimum: "–" };
   return { dowoz: i.koszt_dostawy ? zl(i.koszt_dostawy) : "bez opłaty", darmowa: i.darmowa_od ? zl(i.darmowa_od) : "–",
     minimum: i.minimalne_zamowienie ? zl(i.minimalne_zamowienie) : "–" };
+}
+
+// ---- sanepid i podatki (kat.sanepid, kat.podatki z danych urzędu i podatków) ----
+
+/** Poziomy higieny: [{ id, nazwa, koszt (napis za lokal za tydzień), mandat (dodatek do mandatu albo null), odbior }]. */
+export const poziomyHigieny = (R) => (katalogi(R).sanepid?.poziomy || []).map((p) => ({ id: p.id, nazwa: p.nazwa,
+  koszt: p.koszt_rundy ? `${zlGr(p.koszt_rundy)} za lokal na tydzień` : "bez kosztu", mandat: p.mandat ? zl(p.mandat) : null, odbior: p.odbior }));
+/** Widełki mandatu sanepidu („300–3 000 zł”) albo „–”. */
+export function widelkiMandatu(R) {
+  const s = katalogi(R).sanepid;
+  return s?.mandat_min != null && s.mandat_max != null ? `${liczba(s.mandat_min)}–${zl(s.mandat_max)}` : "–";
+}
+const stawka = (x) => (x == null ? "–" : proc(x, 0, 1));
+/** Stawka domyślna i wyjątki zgrupowane po stawce: „8% (napój: 23%)”. */
+function stawkiZWyjatkami(domyslna, inne, nazwy) {
+  if (domyslna == null) return "–";
+  const grupy = {};
+  for (const [k, x] of Object.entries(inne || {})) if (x !== domyslna) (grupy[x] ||= []).push(nazwy(k));
+  const reszta = Object.entries(grupy).map(([x, kto]) => `${kto.join(", ")}: ${stawka(+x)}`);
+  return reszta.length ? `${stawka(domyslna)} (${reszta.join("; ")})` : stawka(domyslna);
+}
+/** Stawki podatków jako napisy: VAT sprzedaży i zakupu składników, PIT liniowy, zdrowotna („–”, gdy brak danych). */
+export function stawkiPodatkow(R) {
+  const p = katalogi(R).podatki;
+  return {
+    vatSprzedazy: stawkiZWyjatkami(p?.vat_sprzedazy, p?.vat_uslug, (u) => (katalogi(R).uslugi?.[u]?.nazwa || u).toLowerCase()),
+    vatZakupow: stawkiZWyjatkami(p?.vat_zasobow, p?.vat_zasobow_inne, (z) => z.toLowerCase()),
+    pit: stawka(p?.pit_liniowy), zdrowotna: stawka(p?.zdrowotna),
+  };
 }

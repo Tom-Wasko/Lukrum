@@ -10,7 +10,7 @@ import "./rekwizyty.js";
 import { kluczDymka, oznaczWidziany, rozlozSzyldy, ulozDymek, widziany } from "./nakladka.js";
 import { SCENY } from "./sceny/index.js";
 import { filtrAgencji } from "../zakladki/marketing.js";
-import { dostawcaSceny, otworzAuto, otworzSklep } from "../zakladki/dostawcy.js";
+import { dostawcaSceny, otworzAuto, otworzCennik, otworzSklep } from "../zakladki/dostawcy.js";
 import { otworzSprzet } from "../zakladki/inwestycje.js";
 import { oknoParku } from "../zakladki/zdarzenia.js";
 import { otworzListZDecyzjami } from "../pulpit/pulpit.js";
@@ -204,6 +204,7 @@ export function kliknijPunkt(i, ctx) {
         // nigdy ogólny ekran dostawców
         const dost = dostawcaSceny(c.v, ctx.def.dostawca);
         if (dost) return otworzSklep(c, { dost, dzialy: p.teczka.dzialy, widok: p.teczka.widok, tytul: `${ctx.def.tytul}: ${p.et}` });
+        if (c.v.cennik_startowy?.ceny?.[ctx.def.dostawca]) return otworzCennik(c, { dost: ctx.def.dostawca, dzialy: p.teczka.dzialy, widok: p.teczka.widok, tytul: `${ctx.def.tytul}: ${p.et}` });
         const od = c.v.auto_dostawca?.zasady?.od_rundy;   // sklep z późniejszym startem (Auchan po przebudowie)
         return dymek(ctx.def.tytul, "Obsługa", od && c.v.runda < od ? `Ten sklep otworzy się w tygodniu ${od}.`
           : "Ten sklep nie ma dziś oferty dla firm. Zajrzyj tu w jednym z następnych tygodni.");
