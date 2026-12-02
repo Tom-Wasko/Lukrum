@@ -6,12 +6,12 @@ Zadania: Z62, Z60, Z61
 Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze źródłami; szybsze wczytywanie przy słabej sieci (przed lekcją 7.12).
 
 ## Kryteria sukcesu (zatwierdzone przez szefa)
-- [ ] Nowe logo w nagłówku każdej strony
-- [ ] Favicona i ikony 180/192 nowe
-- [ ] „Dwa piętra” na ekranie logowania
-- [ ] Instrukcja, README, karty, plakaty z nowym logo
-- [ ] Stare logo usunięte
-- [ ] 3 palety × jasny/ciemny w zrzutach
+- [x] Nowe logo w nagłówku każdej strony
+- [x] Favicona i ikony 180/192 nowe
+- [x] „Dwa piętra” na ekranie logowania
+- [x] Instrukcja, README, karty, plakaty z nowym logo (generatora plakatów w grze nie ma)
+- [x] Stare logo usunięte
+- [x] 3 palety × jasny/ciemny w zrzutach
 - [ ] Sanepid, ratusz, hurtownie z kwotami (Z60)
 - [ ] Nowe liczby w YAML ze źródłem (Z60)
 - [ ] Mniej bajtów, kompresja działa (Z61)
@@ -21,7 +21,7 @@ Nowe logo LUKRUM wszędzie w grze; stare znaki usunięte; wnętrza z kwotami ze 
 ## Wątki
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
-| logo | wyko | `watek-logo.md` | w toku |
+| logo | wyko | `watek-logo.md` | scalony 02.12 |
 | liczby | wyko | `watek-liczby.md` | w toku |
 | wczytywanie | wyko | `watek-wczytywanie.md` | w toku |
 

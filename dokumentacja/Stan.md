@@ -3,7 +3,7 @@ Archi żył: 2026-12-02 20:01
 Tryb: komp od 17:17
 
 ## Podróż
-06-logo (start 01.12; Z62, Z60, Z61). Wątki w toku (wyko): `06/logo` (wznowiony 02.12), `06/liczby`, `06/wczytywanie`. Termin: lekcja pilotażowa 7.12.
+06-logo (start 01.12; Z62, Z60, Z61). Scalony: `06/logo`. Wątki w toku (wyko): `06/liczby`, `06/wczytywanie`. Termin: lekcja pilotażowa 7.12.
 Wznowione 02.12 po zatrzymaniu przez szefa (01.12).
 
 ## Czeka na szefa
